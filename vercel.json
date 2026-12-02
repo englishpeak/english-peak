@@ -35,6 +35,7 @@
     { "source": "/conversations/:path*", "destination": "/conversations/index.html" },
     { "source": "/debates",              "destination": "/index.html" },
     { "source": "/debates/",             "destination": "/index.html" },
+    { "source": "/images/set-5/:filename", "destination": "/images/debates/set-5/:filename" },
     { "source": "/thisorthat",          "destination": "/thisorthat/index.html" },
     { "source": "/thisorthat/:path*",   "destination": "/thisorthat/index.html" },
     { "source": "/general",         "destination": "/general/index.html" },
