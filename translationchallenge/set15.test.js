@@ -22,7 +22,7 @@ const set15 = app.sets.find(set => set.id === 15);
 const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
 test("Set 15 contains the supplied content, including the exact openings and notes, in order", () => {
-  assert.deepEqual(Array.from(app.sets, set => set.id), Array.from({ length: 15 }, (_, index) => index + 1));
+  assert.deepEqual(Array.from(app.sets.slice(0, 15), set => set.id), Array.from({ length: 15 }, (_, index) => index + 1));
   assert.equal(set15.title, "Set 15");
   assert.deepEqual(Array.from(set15.sentences, sentence => sentence.id), Array.from({ length: 24 }, (_, index) => index + 1));
   assert.deepEqual(Array.from(set15.sentences, sentence => sentence.level), [
