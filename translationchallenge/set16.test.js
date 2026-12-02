@@ -6,6 +6,9 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 const script = html.match(/<script>([\s\S]+?)<\/script>/)[1];
+const originalSet = vm.runInNewContext(`${script.slice(
+  script.indexOf("const sets="), script.indexOf("// Build out common, fully equivalent forms")
+)}\nsets.find(({ id }) => id === 16)`);
 const app = vm.runInNewContext(`${script.slice(0, script.lastIndexOf("render();"))}
   ({ sets, state, entry, currentUserAnswer, normalizeAnswer, stripPunctuationWords, valid })
 `, {
@@ -21,8 +24,16 @@ test("Set 16 registers the exact reviewed dataset and keeps the existing set len
   const counts = Object.fromEntries(["A1", "A2", "B1", "B2", "C1", "C2"].map(level =>
     [level, set.sentences.filter(sentence => sentence.level === level).length]));
   assert.deepEqual(counts, { A1: 4, A2: 4, B1: 6, B2: 6, C1: 4, C2: 0 });
-  const digest = createHash("sha256").update(JSON.stringify(set.sentences)).digest("hex");
+  const digest = createHash("sha256").update(JSON.stringify(originalSet.sentences)).digest("hex");
   assert.equal(digest, "4d8030b5cc3d93bcaf3a0cebd3c81b1956b8cb8cb1a75138d090c2688a921fb0");
+  for (const [index, sentence] of set.sentences.entries()) {
+    const original = originalSet.sentences[index];
+    const originalContent = {
+      ...sentence,
+      acceptedAnswers: sentence.acceptedAnswers.slice(0, original.acceptedAnswers.length)
+    };
+    assert.equal(JSON.stringify(originalContent), JSON.stringify(original), `Original content for item ${sentence.id}`);
+  }
 
   for (const [id, spanish, english] of [
     [1, "control remoto", "remote control"], [3, "rasguño", "scratch"],
@@ -31,6 +42,18 @@ test("Set 16 registers the exact reviewed dataset and keeps the existing set len
     const sentence = set.sentences[id - 1];
     assert.ok(sentence.spanish.includes(spanish));
     assert.ok(sentence.note.toLowerCase().includes(english));
+  }
+});
+
+test("Every Set 16 prompt gains alternatives, with more coverage for complex prompts", () => {
+  const minimumByLevel = { A1: 8, A2: 8, B1: 10, B2: 16, C1: 22 };
+  for (const [index, sentence] of set.sentences.entries()) {
+    const additions = sentence.acceptedAnswers.slice(originalSet.sentences[index].acceptedAnswers.length);
+    assert.ok(additions.length >= minimumByLevel[sentence.level], `Hard alternatives for item ${sentence.id}`);
+
+    const opening = sentence.mediumPrompt.slice(0, -3);
+    const mediumAdditions = additions.filter(answer => answer.startsWith(`${opening} `));
+    assert.ok(mediumAdditions.length >= 4, `Medium alternatives for item ${sentence.id}`);
   }
 });
 
