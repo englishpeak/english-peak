@@ -1145,6 +1145,774 @@ export const IDIOM_LESSON_CONTENT = {
       ],
       "spanish": "Cambiar las reglas a medio juego / Cambiar las condiciones sobre la marcha."
     }
+  ],
+  "7": [
+    {
+      "id": 1,
+      "idiom": "Read the room",
+      "question": "What does \"read the room\" mean?",
+      "options": [
+        "To identify who has the most influence in a group",
+        "To notice how people are feeling and adjust what you say or do",
+        "To check whether everyone understood your instructions",
+        "To guess what people were talking about before you arrived"
+      ],
+      "correct": 1,
+      "examples": [
+        "The joke fell flat because I hadn't read the room.",
+        "Read the room before you make jokes about the score in front of the losing team.",
+        "Nora read the room and switched to a lighter topic when everyone went quiet.",
+        "He's good at reading the room and knows when the audience needs a break."
+      ],
+      "spanish": "Captar el ambiente y actuar en consecuencia"
+    },
+    {
+      "id": 2,
+      "idiom": "Cut to the chase",
+      "question": "What does \"cut to the chase\" mean?",
+      "options": [
+        "To get to the main point without unnecessary details",
+        "To explain each step of a process in order",
+        "To bring up a less sensitive topic",
+        "To repeat an earlier point in simpler words"
+      ],
+      "correct": 0,
+      "examples": [
+        "We only have five minutes, so I'll cut to the chase.",
+        "Rosa cut to the chase and asked how much the repairs would cost.",
+        "The email cut to the chase by opening with the date of the store's closing.",
+        "Can you cut to the chase and tell me whether I got the apartment?"
+      ],
+      "spanish": "Ir al grano"
+    },
+    {
+      "id": 3,
+      "idiom": "Clear the air",
+      "question": "What does \"clear the air\" mean?",
+      "options": [
+        "To share news that others have been waiting for",
+        "To stop a discussion before anyone gets upset",
+        "To ask someone else to decide who was right",
+        "To talk openly about tension or a misunderstanding so people can move past it"
+      ],
+      "correct": 3,
+      "examples": [
+        "After arguing about the rent, the roommates sat down to clear the air.",
+        "I called Leo to clear the air about the joke I'd made at lunch.",
+        "A phone call cleared the air after our awkward exchange in the group chat.",
+        "We should clear the air before we work on another project together."
+      ],
+      "spanish": "Aclarar las cosas"
+    },
+    {
+      "id": 4,
+      "idiom": "Give someone a heads-up",
+      "question": "What does \"give someone a heads-up\" mean?",
+      "options": [
+        "To let someone know about something in advance",
+        "To ask someone to keep you updated",
+        "To give someone approval to go ahead",
+        "To ask someone for advice before making a choice"
+      ],
+      "correct": 0,
+      "examples": [
+        "Can you give me a heads-up before you bring guests over?",
+        "My supervisor gave us a heads-up that the building would close early.",
+        "I'll give the neighbors a heads-up about the road work next week.",
+        "Thanks for giving me a heads-up about the extra fees before I booked."
+      ],
+      "spanish": "Avisarle a alguien con antelación"
+    },
+    {
+      "id": 5,
+      "idiom": "Rub someone the wrong way",
+      "question": "What does \"rub someone the wrong way\" mean?",
+      "options": [
+        "To embarrass someone by repeating something they said in private",
+        "To make someone doubt their own judgment",
+        "To irritate someone, often because of the way you act or speak",
+        "To put pressure on someone to agree with you"
+      ],
+      "correct": 2,
+      "examples": [
+        "His habit of checking his phone while people talk rubs me the wrong way.",
+        "Her joke about my accent rubbed me the wrong way.",
+        "The new manager rubbed a few people the wrong way by interrupting them.",
+        "It rubs my dad the wrong way when people leave their carts in the parking lot."
+      ],
+      "spanish": "Caerle mal a alguien / Irritar a alguien"
+    },
+    {
+      "id": 6,
+      "idiom": "Get a word in edgewise",
+      "question": "What does \"get a word in edgewise\" mean?",
+      "options": [
+        "To express an opinion without taking sides",
+        "To manage to speak while others are talking a lot",
+        "To ask someone to explain an unfamiliar word",
+        "To mention a sensitive subject indirectly"
+      ],
+      "correct": 1,
+      "examples": [
+        "Everyone was talking at once, so I couldn't get a word in edgewise.",
+        "I barely got a word in edgewise on the call because my brother had so much news.",
+        "I finally got a word in edgewise when the host paused to take a sip of water.",
+        "Good luck getting a word in edgewise when my cousins start telling stories."
+      ],
+      "spanish": "Lograr decir algo cuando los demás no paran de hablar"
+    },
+    {
+      "id": 7,
+      "idiom": "In a nutshell",
+      "question": "What does \"in a nutshell\" mean?",
+      "options": [
+        "In the exact words someone used",
+        "In a way that avoids mentioning a sensitive topic",
+        "In the order that events happened",
+        "In a few words that capture the main idea"
+      ],
+      "correct": 3,
+      "examples": [
+        "In a nutshell, we're moving the event indoors because of the heat.",
+        "Can you tell me in a nutshell what the contractor is proposing?",
+        "The first paragraph explains the problem in a nutshell.",
+        "That's our plan in a nutshell, and I can send you the full schedule if you'd like."
+      ],
+      "spanish": "En pocas palabras"
+    },
+    {
+      "id": 8,
+      "idiom": "On the tip of your tongue",
+      "question": "What does \"on the tip of your tongue\" mean?",
+      "options": [
+        "Something you heard incorrectly",
+        "Something you've decided to keep secret",
+        "Something you can almost remember, such as a name or word",
+        "Something you say without thinking out of habit"
+      ],
+      "correct": 2,
+      "examples": [
+        "Her name is on the tip of my tongue.",
+        "The answer was on the tip of my tongue when the host moved on to the next question.",
+        "The name of that song is on the tip of my tongue, so play the chorus one more time.",
+        "Luis snapped his fingers like the word was right on the tip of his tongue."
+      ],
+      "spanish": "Tener algo en la punta de la lengua"
+    },
+    {
+      "id": 9,
+      "idiom": "Set the record straight",
+      "question": "What does \"set the record straight\" mean?",
+      "options": [
+        "To correct a false impression or inaccurate information",
+        "To announce a decision for the first time",
+        "To admit you were responsible for a mistake",
+        "To put events in order so people can follow them"
+      ],
+      "correct": 0,
+      "examples": [
+        "Let me set the record straight before this rumor spreads any further.",
+        "Nina set the record straight when she confirmed the club was still meeting on Fridays.",
+        "The school posted its schedule to set the record straight about the exam dates.",
+        "I want to set the record straight about who came up with the idea."
+      ],
+      "spanish": "Aclarar lo que realmente pasó / Corregir una versión equivocada"
+    },
+    {
+      "id": 10,
+      "idiom": "Speak of the devil",
+      "question": "What does \"speak of the devil\" mean?",
+      "options": [
+        "A warning that someone nearby might overhear a conversation",
+        "A joking remark when someone you've just been talking about appears or gets in touch",
+        "An expression of disbelief when someone tells a surprising story",
+        "A way to ask someone to stop criticizing a person who isn't there"
+      ],
+      "correct": 1,
+      "examples": [
+        "\"Speak of the devil,\" Maya said as the coworker we'd just mentioned walked in.",
+        "\"Speak of the devil,\" I said when my brother called while I was telling a story about him.",
+        "We'd just asked where Sam was when he appeared at the door and Rosa said, \"Speak of the devil!\"",
+        "\"Speak of the devil,\" Dad said when Nina joined the video call while we were talking about her."
+      ],
+      "spanish": "Hablando del rey de Roma"
+    }
+  ],
+  "8": [
+    {
+      "id": 1,
+      "idiom": "Get the ball rolling",
+      "question": "What does \"get the ball rolling\" mean?",
+      "options": [
+        "To speed up work that is already underway",
+        "To check whether a plan is producing results",
+        "To take the first steps to get something started",
+        "To hand over a task that has already begun"
+      ],
+      "correct": 2,
+      "examples": [
+        "I'll get the ball rolling by emailing everyone a few dates for the meeting.",
+        "A donation from a neighbor got the ball rolling on the library fundraiser.",
+        "Who wants to get the ball rolling with the first suggestion?",
+        "We can get the ball rolling on the move by asking a few companies for quotes."
+      ],
+      "spanish": "Poner algo en marcha"
+    },
+    {
+      "id": 2,
+      "idiom": "Pull your own weight",
+      "question": "What does \"pull your own weight\" mean?",
+      "options": [
+        "To volunteer for the hardest job in a group",
+        "To do your fair share of the work",
+        "To encourage others to help with a difficult task",
+        "To take over because someone else missed a deadline"
+      ],
+      "correct": 1,
+      "examples": [
+        "If we're going to share an apartment, everyone needs to pull their own weight with the chores.",
+        "Our class project went well because we all pulled our own weight.",
+        "I felt like I was finally pulling my own weight in the kitchen once I learned the menu.",
+        "Jamal pulls his own weight at the shop, even on busy Saturdays."
+      ],
+      "spanish": "Hacer la parte que a uno le toca"
+    },
+    {
+      "id": 3,
+      "idiom": "Think outside the box",
+      "question": "What does \"think outside the box\" mean?",
+      "options": [
+        "To look for creative solutions beyond the usual approaches",
+        "To identify a flaw in someone else's idea",
+        "To estimate how much time a plan will take",
+        "To follow a process that has worked in the past"
+      ],
+      "correct": 0,
+      "examples": [
+        "We had to think outside the box to fit a desk into such a small room.",
+        "The students thought outside the box and turned old T-shirts into tote bags.",
+        "Our budget is tight, so we're thinking outside the box about where to hold the party.",
+        "Maya thinks outside the box when she plans classes with limited supplies."
+      ],
+      "spanish": "Buscar soluciones poco convencionales"
+    },
+    {
+      "id": 4,
+      "idiom": "Drop the ball",
+      "question": "What does \"drop the ball\" mean?",
+      "options": [
+        "To give up a task after hearing negative feedback",
+        "To choose the least risky option when the outcome is uncertain",
+        "To let someone else make the final decision",
+        "To fail to take care of something you were responsible for"
+      ],
+      "correct": 3,
+      "examples": [
+        "I dropped the ball and forgot to send the invitations.",
+        "The repair shop dropped the ball by ordering the wrong part.",
+        "We can't drop the ball on renewing our permit this year.",
+        "The client had to call twice because we dropped the ball on following up."
+      ],
+      "spanish": "Descuidar algo que estaba a tu cargo"
+    },
+    {
+      "id": 5,
+      "idiom": "Have a lot on your plate",
+      "question": "What does \"have a lot on your plate\" mean?",
+      "options": [
+        "To have many responsibilities or problems to deal with",
+        "To have a larger budget to work with than expected",
+        "To have several job offers to choose from",
+        "To have a wide range of skills for a particular job"
+      ],
+      "correct": 0,
+      "examples": [
+        "I've got a lot on my plate with two exams and a weekend shift.",
+        "Do you have a lot on your plate right now, or could you help with the move?",
+        "She already had a lot on her plate when her manager asked her to train the new hire.",
+        "My parents have a lot on their plate while they're getting the house ready to sell."
+      ],
+      "spanish": "Tener mucho entre manos / Tener muchas cosas que atender"
+    },
+    {
+      "id": 6,
+      "idiom": "Pick up the slack",
+      "question": "What does \"pick up the slack\" mean?",
+      "options": [
+        "To give your own tasks to people who have more time",
+        "To do extra work to make up for what others can't or don't do",
+        "To improve the quality of work that's already finished",
+        "To schedule less work so people have time to rest"
+      ],
+      "correct": 1,
+      "examples": [
+        "When two servers called in sick, the rest of the staff picked up the slack.",
+        "Can you pick up the slack at the front desk while I train the new receptionist?",
+        "Our neighbors picked up the slack by organizing the carpool while we were away.",
+        "I've been picking up the slack by answering customer emails while Sam's on vacation."
+      ],
+      "spanish": "Hacerse cargo del trabajo que otros no alcanzan a hacer"
+    },
+    {
+      "id": 7,
+      "idiom": "Call the shots",
+      "question": "What does \"call the shots\" mean?",
+      "options": [
+        "To announce a decision someone else made",
+        "To predict how a group will vote",
+        "To be the person who makes the decisions",
+        "To speak on behalf of people who can't attend"
+      ],
+      "correct": 2,
+      "examples": [
+        "Our coach calls the shots when it comes to the lineup.",
+        "Who calls the shots on the renovation budget?",
+        "When my sister ran the store, she called the shots on hiring.",
+        "I like working for myself because I get to call the shots."
+      ],
+      "spanish": "Llevar la batuta / Tomar las decisiones"
+    },
+    {
+      "id": 8,
+      "idiom": "Ahead of the curve",
+      "question": "What does \"ahead of the curve\" mean?",
+      "options": [
+        "More advanced than others in adopting new ideas or responding to change",
+        "Certain to earn back the money spent on a new idea",
+        "Able to finish a routine task without supervision",
+        "Already committed to following a rule exactly as written"
+      ],
+      "correct": 0,
+      "examples": [
+        "The library was ahead of the curve in lending e-books.",
+        "We want to stay ahead of the curve by training our staff on tools that are just starting to catch on.",
+        "That small company was ahead of the curve on reusable packaging.",
+        "Our neighborhood was ahead of the curve in setting up a shared composting program."
+      ],
+      "spanish": "Ir un paso por delante de los demás"
+    },
+    {
+      "id": 9,
+      "idiom": "Wear many hats",
+      "question": "What does \"wear many hats\" mean?",
+      "options": [
+        "To train someone for a position they haven't started yet",
+        "To take on several different roles or responsibilities",
+        "To change jobs often in search of better pay",
+        "To share the same job with several other people"
+      ],
+      "correct": 1,
+      "examples": [
+        "As the owner of a food truck, I wear many hats, from cook to bookkeeper.",
+        "Elena wore many hats at the community theater, handling costumes, lights, and ticket sales.",
+        "If you join a small team, expect to wear many hats.",
+        "I've worn many hats on this project, including designer and translator."
+      ],
+      "spanish": "Desempeñar varias funciones"
+    },
+    {
+      "id": 10,
+      "idiom": "Think on your feet",
+      "question": "What does \"think on your feet\" mean?",
+      "options": [
+        "To prepare for a difficult conversation by rehearsing it",
+        "To get a more experienced person to deal with a problem",
+        "To delay an answer until you have more information",
+        "To think and respond quickly in an unexpected situation"
+      ],
+      "correct": 3,
+      "examples": [
+        "I had to think on my feet when the projector stopped working during my talk.",
+        "A good tour guide can think on their feet when a road is unexpectedly closed.",
+        "She thought on her feet and turned a tough interview question into a chance to explain her experience.",
+        "Working at the front desk taught me to think on my feet when several guests needed help at once."
+      ],
+      "spanish": "Reaccionar con rapidez e ingenio"
+    }
+  ],
+  "9": [
+    {
+      "id": 1,
+      "idiom": "A change of heart",
+      "question": "What does \"a change of heart\" mean?",
+      "options": [
+        "A sudden burst of confidence about a difficult task",
+        "A decision to hide your feelings from someone",
+        "A compromise between people who still disagree",
+        "A shift in how you feel about something that changes your mind"
+      ],
+      "correct": 3,
+      "examples": [
+        "I had a change of heart about selling the bike after one last ride.",
+        "Dad had a change of heart about moving when he realized how much he'd miss his neighbors.",
+        "The board's change of heart meant the community pool would stay open.",
+        "Her change of heart about hosting Thanksgiving surprised us all."
+      ],
+      "spanish": "Un cambio de parecer"
+    },
+    {
+      "id": 2,
+      "idiom": "Sleep on it",
+      "question": "What does \"sleep on it\" mean?",
+      "options": [
+        "To wait until the next day before making a decision",
+        "To forget about a problem once someone else has solved it",
+        "To make a quick decision so you can stop worrying",
+        "To turn down an offer without explaining why"
+      ],
+      "correct": 0,
+      "examples": [
+        "I'd like to sleep on it before I accept the offer.",
+        "We slept on it and called the landlord back in the morning.",
+        "Why don't you sleep on it and text me tomorrow with your decision?",
+        "After sleeping on it, Ana decided to keep her current car."
+      ],
+      "spanish": "Consultarlo con la almohada"
+    },
+    {
+      "id": 3,
+      "idiom": "Cross that bridge when you come to it",
+      "question": "What does \"cross that bridge when you come to it\" mean?",
+      "options": [
+        "To solve a problem before anyone else notices it",
+        "To deal with a possible problem when it actually arises",
+        "To abandon a plan at the first sign of trouble",
+        "To let someone else decide how to handle a problem"
+      ],
+      "correct": 1,
+      "examples": [
+        "If the hotel cancels our reservation, we'll cross that bridge when we come to it.",
+        "When I asked about a backup speaker, Omar said we'd cross that bridge when we came to it.",
+        "\"Let's cross that bridge when we get to it,\" Maya said when I asked what she'd do if the kids wanted a dog.",
+        "We don't know yet whether we'll need a bigger room, so let's cross that bridge when we come to it."
+      ],
+      "spanish": "Ocuparse de eso cuando llegue el momento"
+    },
+    {
+      "id": 4,
+      "idiom": "Put something on the back burner",
+      "question": "What does \"put something on the back burner\" mean?",
+      "options": [
+        "To ask someone else to take charge of a task",
+        "To finish an urgent task ahead of schedule",
+        "To give something lower priority for now",
+        "To give up on a plan for good"
+      ],
+      "correct": 2,
+      "examples": [
+        "I'm putting my travel plans on the back burner until I find a new job.",
+        "The committee put the website redesign on the back burner while it planned the annual fundraiser.",
+        "We had to put the kitchen remodel on the back burner after our car broke down.",
+        "He put his plan to run a marathon on the back burner to focus on recovering from an injury."
+      ],
+      "spanish": "Dejar algo en segundo plano por ahora"
+    },
+    {
+      "id": 5,
+      "idiom": "Go out on a limb",
+      "question": "What does \"go out on a limb\" mean?",
+      "options": [
+        "To take a risk by making a guess or taking a position others may not support",
+        "To ask for proof before supporting an idea",
+        "To wait to hear what others think before giving your opinion",
+        "To change your mind after hearing new evidence"
+      ],
+      "correct": 0,
+      "examples": [
+        "I'll go out on a limb and say our train will actually arrive early.",
+        "Jordan went out on a limb by recommending a candidate no one else knew.",
+        "They went out on a limb and backed the proposal when no one else was willing to support it.",
+        "Would you go out on a limb and vouch for someone you've only worked with once?"
+      ],
+      "spanish": "Arriesgarse a afirmar o defender algo"
+    },
+    {
+      "id": 6,
+      "idiom": "Get back on track",
+      "question": "What does \"get back on track\" mean?",
+      "options": [
+        "To start again from the beginning after a failed attempt",
+        "To make a stricter set of rules for a group",
+        "To finish more quickly than you originally planned",
+        "To return to making progress after a setback or interruption"
+      ],
+      "correct": 3,
+      "examples": [
+        "A shorter to-do list helped me get back on track after I took a week off.",
+        "We're getting back on track now that the replacement parts have arrived.",
+        "She got back on track with her training once her ankle healed.",
+        "To get back on track with our savings goal, we're cooking at home more often."
+      ],
+      "spanish": "Retomar el rumbo"
+    },
+    {
+      "id": 7,
+      "idiom": "A no-brainer",
+      "question": "What does \"a no-brainer\" mean?",
+      "options": [
+        "A decision that only an expert can make",
+        "A very easy decision because the best choice is obvious",
+        "A choice made randomly between two equally good options",
+        "A decision made under pressure with too little information"
+      ],
+      "correct": 1,
+      "examples": [
+        "Taking the free shuttle was a no-brainer once we saw the parking fees.",
+        "Given how worn those tires are, replacing them is a no-brainer.",
+        "The direct flight costs the same as the one with a layover, so it's a no-brainer.",
+        "For me, working from home on Fridays was a no-brainer because it saves me an hour of driving."
+      ],
+      "spanish": "Una decisión obvia"
+    },
+    {
+      "id": 8,
+      "idiom": "Take a step back",
+      "question": "What does \"take a step back\" mean?",
+      "options": [
+        "To pause and look at a situation more objectively",
+        "To undo the last change and restore the original version",
+        "To ask other people to support your plan",
+        "To make a decision before you have all the details"
+      ],
+      "correct": 0,
+      "examples": [
+        "Let's take a step back and ask what problem we're actually trying to solve.",
+        "I took a step back and realized how much the long commute was affecting my decision.",
+        "Taking a step back helped us see why the instructions were confusing for new students.",
+        "If you're getting frustrated with the budget, take a step back and look at what you can control."
+      ],
+      "spanish": "Tomar distancia para ver las cosas con más claridad"
+    },
+    {
+      "id": 9,
+      "idiom": "Meet someone halfway",
+      "question": "What does \"meet someone halfway\" mean?",
+      "options": [
+        "To complete part of a task before asking for help",
+        "To persuade someone to agree to everything you want",
+        "To compromise by agreeing to some of what the other person wants",
+        "To keep your opinion to yourself to avoid an argument"
+      ],
+      "correct": 2,
+      "examples": [
+        "The landlord met us halfway by letting us move out early if we helped find a new tenant.",
+        "Can you meet me halfway and take the morning shift if I cover the evening?",
+        "We met them halfway on the price and agreed to pay a little more in exchange for delivery.",
+        "I wanted to eat at six and she suggested eight, so we met each other halfway and had dinner at seven."
+      ],
+      "spanish": "Ceder un poco para llegar a un acuerdo"
+    },
+    {
+      "id": 10,
+      "idiom": "Go off without a hitch",
+      "question": "What does \"go off without a hitch\" mean?",
+      "options": [
+        "To end earlier than planned",
+        "To happen successfully without any problems",
+        "To keep going despite a major interruption",
+        "To happen with very little advance planning"
+      ],
+      "correct": 1,
+      "examples": [
+        "The outdoor concert went off without a hitch.",
+        "We tested the sound system twice so the ceremony would go off without a hitch.",
+        "I'm glad your first online workshop went off without a hitch.",
+        "With everyone chipping in, the fundraiser should go off without a hitch."
+      ],
+      "spanish": "Salir sin contratiempos"
+    }
+  ],
+  "10": [
+    {
+      "id": 1,
+      "idiom": "Around the corner",
+      "question": "What does \"around the corner\" mean?",
+      "options": [
+        "Going to happen very soon",
+        "Likely to happen again every few months",
+        "Expected to be delayed a long time",
+        "Already happening without anyone noticing"
+      ],
+      "correct": 0,
+      "examples": [
+        "With winter just around the corner, we should check the heater.",
+        "The application deadline is right around the corner.",
+        "It feels like summer just started, and the first day of school is already around the corner.",
+        "My lease is almost up, so moving day is just around the corner."
+      ],
+      "spanish": "Estar a la vuelta de la esquina"
+    },
+    {
+      "id": 2,
+      "idiom": "Foot the bill",
+      "question": "What does \"foot the bill\" mean?",
+      "options": [
+        "To calculate the total cost of something",
+        "To charge someone for a service you provided",
+        "To be the one who pays for something",
+        "To ask others to split a cost with you"
+      ],
+      "correct": 2,
+      "examples": [
+        "Our employer footed the bill for the training course.",
+        "Who'll foot the bill for the damage to the fence?",
+        "Grandma offered to foot the bill for our dinner.",
+        "The school is footing the bill for tickets so every student can go on the trip."
+      ],
+      "spanish": "Correr con los gastos"
+    },
+    {
+      "id": 3,
+      "idiom": "On the dot",
+      "question": "What does \"on the dot\" mean?",
+      "options": [
+        "Earlier than anyone had expected",
+        "At precisely the stated time",
+        "So late that everyone has already left",
+        "At approximately the time that was arranged"
+      ],
+      "correct": 1,
+      "examples": [
+        "The bus left at 7:30 on the dot.",
+        "Our sitter always arrives at six on the dot.",
+        "The store opens at nine on the dot, even on Saturdays.",
+        "The call was set for noon, and Mira joined right on the dot."
+      ],
+      "spanish": "En punto"
+    },
+    {
+      "id": 4,
+      "idiom": "On the house",
+      "question": "What does \"on the house\" mean?",
+      "options": [
+        "Provided free of charge by the business serving you",
+        "Offered at a lower price during certain hours",
+        "Paid for by another customer",
+        "Available only to customers who made a reservation"
+      ],
+      "correct": 0,
+      "examples": [
+        "Our server brought us dessert on the house for my birthday.",
+        "The hotel's coffee is on the house every morning.",
+        "After the long wait, the manager said our appetizers were on the house.",
+        "The barber told me the beard trim was on the house."
+      ],
+      "spanish": "Por cuenta de la casa"
+    },
+    {
+      "id": 5,
+      "idiom": "Buy some time",
+      "question": "What does \"buy some time\" mean?",
+      "options": [
+        "To pay more for faster service",
+        "To estimate how long a job will take",
+        "To finish early by skipping part of a task",
+        "To delay something so there is more time to act or decide"
+      ],
+      "correct": 3,
+      "examples": [
+        "Asking for an extension bought me some time to check the figures.",
+        "The crew covered the roof with a tarp to buy some time until the rain stopped.",
+        "We bought some time to review the contract by moving the vote to Friday.",
+        "I asked another question to buy some time while I thought of an answer."
+      ],
+      "spanish": "Ganar tiempo"
+    },
+    {
+      "id": 6,
+      "idiom": "Money down the drain",
+      "question": "What does \"money down the drain\" mean?",
+      "options": [
+        "Money you expect to get back after a short wait",
+        "Money wasted on something that brings no benefit",
+        "Money spent on a necessary repair that solved a problem",
+        "Money saved by waiting until something goes on sale"
+      ],
+      "correct": 1,
+      "examples": [
+        "Paying for an app I never use is money down the drain.",
+        "Buying another charger before checking whether mine works might be money down the drain.",
+        "That repair was money down the drain because the leak came back the next day.",
+        "If the show is canceled and we can't get a refund, those tickets will be money down the drain."
+      ],
+      "spanish": "Dinero tirado a la basura"
+    },
+    {
+      "id": 7,
+      "idiom": "Time flies",
+      "question": "What does \"time flies\" mean?",
+      "options": [
+        "A deadline is likely to change",
+        "A wait feels much longer than expected",
+        "Time seems to pass very quickly",
+        "There is plenty of time to finish"
+      ],
+      "correct": 2,
+      "examples": [
+        "Time flies when you're catching up with an old friend.",
+        "Time flew while we were putting together the photo album.",
+        "At my daughter's graduation, all I could think was how time flies.",
+        "Even on a slow train, time flies when you've got a good book."
+      ],
+      "spanish": "El tiempo vuela"
+    },
+    {
+      "id": 8,
+      "idiom": "A nest egg",
+      "question": "What does \"a nest egg\" mean?",
+      "options": [
+        "Money borrowed for a large purchase",
+        "Money saved to use in the future, often for retirement",
+        "Money set aside to pay this month's routine bills",
+        "Extra pay received for working overtime"
+      ],
+      "correct": 1,
+      "examples": [
+        "My parents spent years building a nest egg for retirement.",
+        "I put part of every paycheck into a savings account to build a nest egg.",
+        "She had a small nest egg to fall back on when the shop closed.",
+        "Their nest egg allowed them to take a few months off before starting their own business."
+      ],
+      "spanish": "Un colchón de ahorros / Un fondo para el futuro"
+    },
+    {
+      "id": 9,
+      "idiom": "In the long run",
+      "question": "What does \"in the long run\" mean?",
+      "options": [
+        "Over time, when the lasting effects become clear",
+        "At the start of a project that will take a long time",
+        "At regular intervals while something is happening",
+        "At the last possible moment before a deadline"
+      ],
+      "correct": 0,
+      "examples": [
+        "A well-made pair of boots can save you money in the long run.",
+        "In the long run, a shorter commute might make that job worth taking.",
+        "Backing up your photos regularly can save you a lot of trouble in the long run.",
+        "Learning to cook a few simple meals will make life easier in the long run."
+      ],
+      "spanish": "A la larga"
+    },
+    {
+      "id": 10,
+      "idiom": "Pinch pennies",
+      "question": "What does \"pinch pennies\" mean?",
+      "options": [
+        "To borrow small amounts from friends",
+        "To count your change before paying",
+        "To set aside a fixed amount of money each month",
+        "To spend as little money as possible"
+      ],
+      "correct": 3,
+      "examples": [
+        "We had to pinch pennies after the rent went up.",
+        "She's been pinching pennies by packing lunch instead of buying it at work.",
+        "My grandparents pinched pennies for years to afford a house.",
+        "I don't mind pinching pennies on groceries if it helps me pay for the trip."
+      ],
+      "spanish": "Ahorrar hasta el último centavo"
+    }
   ]
 };
 

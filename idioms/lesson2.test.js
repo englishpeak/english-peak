@@ -8,6 +8,8 @@ import { IDIOM_LESSONS } from './catalog.js';
 import { QuizRound } from './quiz.js';
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
+const publishedLessons = IDIOM_LESSONS.filter(lesson => lesson.published);
+const premiumLessons = publishedLessons.filter(lesson => lesson.access === 'premium');
 
 test('published lessons contain no duplicate idioms after normalising case and punctuation', () => {
   const seen = new Map();
@@ -72,7 +74,8 @@ function element() {
   };
 }
 
-for (const lessonId of [2, 3, 4, 5, 6]) {
+for (const lesson of premiumLessons) {
+  const lessonId = lesson.id;
   test(`Lesson ${lessonId} renders every item, reveals and hides details, scores, navigates and restarts independently`, () => {
     const nodes = new Map();
     const get = id => { if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); };
@@ -82,10 +85,10 @@ for (const lessonId of [2, 3, 4, 5, 6]) {
       window: { scrollTo() {} },
     };
     vm.runInNewContext(read('practice.js').replace(/^import .*;\n/, '').replace(/export /g, ''), sandbox);
-    sandbox.showPractice(IDIOM_LESSONS[lessonId - 1], IDIOM_LESSON_CONTENT[lessonId]);
+    sandbox.showPractice(lesson, IDIOM_LESSON_CONTENT[lessonId]);
     assert.equal(get('lessonTitle').textContent, `LESSON ${lessonId}`);
     for (const [index, item] of IDIOM_LESSON_CONTENT[lessonId].entries()) {
-      assert.equal(get('questionPrompt').textContent, item.question);
+      assert.equal(get('questionPrompt').textContent, item.question || 'What does this idiom mean?');
       assert.equal(get('idiom').textContent, '“' + item.idiom + '”');
       assert.equal(get('counter').textContent, (index + 1) + ' of 10');
       assert.equal(get('progress').attrs['aria-valuenow'], String(index + 1));
@@ -93,8 +96,11 @@ for (const lessonId of [2, 3, 4, 5, 6]) {
       assert.equal(get('nextBtn').disabled, true);
       assert.deepEqual(get('answers').children.map(button => button.children[1].textContent).sort(), [...item.options].sort());
       assert.deepEqual(get('exampleList').children.map(li => li.textContent), item.examples);
-      assert.equal(get('spanishText').textContent, item.spanish);
-      for (const [buttonId, panelId] of [['exampleBtn', 'examplesPanel'], ['spanishBtn', 'spanishPanel']]) {
+      assert.equal(get('spanishText').textContent, item.spanish || '');
+      assert.equal(get('spanishBtn').classList.contains('hidden'), !item.spanish);
+      const details = [['exampleBtn', 'examplesPanel']];
+      if (item.spanish) details.push(['spanishBtn', 'spanishPanel']);
+      for (const [buttonId, panelId] of details) {
         assert.equal(get(panelId).classList.contains('hidden'), true);
         get(buttonId).click();
         assert.equal(get(panelId).classList.contains('hidden'), false);
@@ -123,12 +129,13 @@ for (const lessonId of [2, 3, 4, 5, 6]) {
     assert.equal(get('counter').textContent, '1 of 10');
     assert.equal(get('nextBtn').disabled, true);
     assert.equal(get('answers').children.every(button => !button.disabled), true);
-    for (const targetId of [1, 2, 3, 4, 5, 6]) {
+    for (const target of publishedLessons) {
+      const targetId = target.id;
       sandbox.clearPractice();
-      sandbox.showPractice(IDIOM_LESSONS[targetId - 1], IDIOM_LESSON_CONTENT[targetId]);
+      sandbox.showPractice(target, IDIOM_LESSON_CONTENT[targetId]);
       assert.equal(get('lessonTitle').textContent, `LESSON ${targetId}`);
-      assert.equal(get('questionPrompt').textContent, targetId === 1
-        ? 'What does this idiom mean?' : IDIOM_LESSON_CONTENT[targetId][0].question);
+      assert.equal(get('questionPrompt').textContent,
+        IDIOM_LESSON_CONTENT[targetId][0].question || 'What does this idiom mean?');
       assert.equal(get('counter').textContent, '1 of 10');
       assert.equal(get('nextBtn').disabled, true);
       const firstChoice = get('answers').children[0];
@@ -139,7 +146,7 @@ for (const lessonId of [2, 3, 4, 5, 6]) {
   });
 }
 
-test('Lessons 2–6 unlock only for eligible accounts', () => {
+test('published premium lessons unlock only for eligible accounts', () => {
   const source = read('app.js');
   const buildGrid = source.slice(source.indexOf('function buildGrid()'), source.indexOf('function closeModal()'));
   for (const plusAccess of [false, true]) {
@@ -148,15 +155,15 @@ test('Lessons 2–6 unlock only for eligible accounts', () => {
     const sandbox = { IDIOM_LESSONS, plusAccess, checking: false, $: () => grid,
       document: { createElement: element }, openLesson: id => opened.push(id) };
     vm.runInNewContext(buildGrid + '\nbuildGrid();', sandbox);
-    assert.equal(grid.children.length, 6);
-    for (const lessonId of [2, 3, 4, 5, 6]) {
-      const button = grid.children[lessonId - 1];
+    assert.equal(grid.children.length, IDIOM_LESSONS.length);
+    for (const lesson of premiumLessons) {
+      const button = grid.children[IDIOM_LESSONS.indexOf(lesson)];
       assert.equal(button.className.includes('locked'), !plusAccess);
       assert.equal(button.innerHTML.includes('COMING SOON'), false);
       assert.equal(button.innerHTML.includes('circle lock'), !plusAccess);
       button.click();
     }
-    assert.deepEqual(opened, [2, 3, 4, 5, 6]);
+    assert.deepEqual(opened, premiumLessons.map(lesson => lesson.id));
   }
   const html = read('index.html');
   const index = html.slice(0, html.indexOf('id="lessonView"'));

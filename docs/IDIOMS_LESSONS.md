@@ -16,7 +16,7 @@ handlers and routes and are now listed once under General English.
   display headings). Shared brand tokens are imported; the explicitly approved
   prototype values take precedence over the general branding defaults.
 - `idioms/catalog.js`: public lesson metadata (`id`, title, subtitle, kicker,
-  `access`, `published`). Lessons 2–6 are published for ePeak+.
+  `access`, `published`). Lessons 2–10 are published for ePeak+.
 - `api/idioms.js`: server-only `IDIOM_LESSON_CONTENT`, keyed by lesson ID, and
   protected catalog/lesson endpoint. Lesson 1 preserves all ten original idioms,
   choices, correct answers, examples and Spanish equivalents verbatim.
@@ -25,8 +25,8 @@ handlers and routes and are now listed once under General English.
   `app.js` handles lesson selection, access checks and account changes.
 
 To add a lesson, put exactly ten records in `IDIOM_LESSON_CONTENT[lessonId]`
-and mark its catalog entry `published: true`. Add another catalog entry to
-extend the index beyond six lessons; no UI or routing changes are needed.
+and add or update its catalog entry with `published: true`. The catalog drives
+the lesson index.
 Each record has a unique `id`, `idiom`, four `options`, a zero-based `correct`
 index, an optional exact `question`, four `examples`, and optional `spanish`. Omit `spanish` when there is no
 natural equivalent; the UI omits that reveal button. Never place learning
