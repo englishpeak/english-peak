@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { IDIOM_LESSON_CONTENT } from '../api/idioms.js';
 import { IDIOM_LESSONS } from './catalog.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -30,6 +31,16 @@ test('extensionless /idioms serves the shell with no static lesson content or se
   }
   const sources = ['index.html', 'app.js', 'practice.js', 'quiz.js', 'catalog.js'].map(read).join('\n');
   assert.doesNotMatch(sources, /Break the ice|Romper el hielo|Tomarle el pelo|To joke with someone|Leer entre líneas|To understand a hidden or implied meaning|Out of the blue|Suddenly and completely unexpectedly|Llegar a fin de mes|Go with the flow|Dejarse llevar|Just before it becomes too late|Sweep something under the rug|Cambiar las reglas a medio juego|SUPABASE_SERVICE_ROLE_KEY/);
+  const shell = read('../index.html');
+  for (const { id } of IDIOM_LESSONS.filter(lesson => lesson.published && lesson.id >= 7)) {
+    for (const item of IDIOM_LESSON_CONTENT[id]) {
+      const content = [item.idiom, item.question, item.spanish, ...item.options, ...item.examples];
+      for (const value of content.filter(Boolean)) {
+        assert.ok(!sources.includes(value) && !shell.includes(value),
+          `Lesson ${id} content for "${item.idiom}" is exposed in the client`);
+      }
+    }
+  }
   assert.match(read('index.html'), /type="module" src="\/idioms\/app.js"/);
   assert.match(read('app.js'), /storageKey: 'ep-auth-token'/);
   assert.match(read('app.js'), /Authorization: `Bearer \$\{token\}`/);
@@ -66,7 +77,11 @@ test('Idioms content removes its own top bar and delegates login and upgrades to
 test('dashboard entry and direct lesson URLs mount one content frame without loading a nested shell', () => {
   const app = read('../index.html');
   const source = app.slice(app.indexOf('function openIdioms()'), app.indexOf('function openCollocations()'));
-  for (const url of ['https://epeak.app/', 'https://epeak.app/idioms', 'https://epeak.app/idioms/?lesson=1', 'https://epeak.app/idioms?lesson=3', 'https://epeak.app/idioms?lesson=4', 'https://epeak.app/idioms?lesson=5', 'https://epeak.app/idioms?lesson=6']) {
+  const urls = [
+    'https://epeak.app/', 'https://epeak.app/idioms', 'https://epeak.app/idioms/?lesson=1',
+    ...IDIOM_LESSONS.slice(1).map(lesson => `https://epeak.app/idioms?lesson=${lesson.id}`),
+  ];
+  for (const url of urls) {
     const nodes = new Map();
     const get = id => {
       if (!nodes.has(id)) nodes.set(id, { classList: { add() {} } });
@@ -109,25 +124,16 @@ test('only navigation messages from the active same-origin Idioms iframe update 
   assert.deepEqual(urls, []);
   active = true;
   await listener(valid);
+  await listener({ ...valid, data: { type: 'idiomsNavigation', lessonId: 10 } });
   await listener({ ...valid, data: { type: 'idiomsNavigation', lessonId: null } });
-  assert.deepEqual(urls, ['/idioms?lesson=1', '/idioms']);
+  assert.deepEqual(urls, ['/idioms?lesson=1', '/idioms?lesson=10', '/idioms']);
 });
 
-test('catalog publishes Lessons 1–6 with premium access after Lesson 1', () => {
-  assert.deepEqual(IDIOM_LESSONS.map(item => item.id), [1, 2, 3, 4, 5, 6]);
-  assert.equal(IDIOM_LESSONS[0].published, true);
-  assert.equal(IDIOM_LESSONS[0].access, 'free');
-  assert.equal(IDIOM_LESSONS[1].published, true);
-  assert.equal(IDIOM_LESSONS[1].access, 'premium');
-  assert.equal(IDIOM_LESSONS[2].published, true);
-  assert.equal(IDIOM_LESSONS[2].access, 'premium');
-  assert.equal(IDIOM_LESSONS[3].published, true);
-  assert.equal(IDIOM_LESSONS[3].access, 'premium');
-  assert.equal(IDIOM_LESSONS[4].published, true);
-  assert.equal(IDIOM_LESSONS[4].access, 'premium');
-  for (const item of IDIOM_LESSONS.slice(5)) {
-    assert.equal(item.access, 'premium');
-    assert.equal(item.published, true);
-    assert.equal(item.items, undefined);
+test('catalog publishes Lessons 1–10 with premium access after Lesson 1 and metadata only', () => {
+  assert.deepEqual(IDIOM_LESSONS.map(item => item.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  for (const lesson of IDIOM_LESSONS) {
+    assert.equal(lesson.access, lesson.id === 1 ? 'free' : 'premium');
+    assert.equal(lesson.published, true);
+    assert.deepEqual(Object.keys(lesson).sort(), ['access', 'id', 'kicker', 'published', 'subtitle', 'title']);
   }
 });

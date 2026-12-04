@@ -22,6 +22,15 @@ const verbs = Object.fromEntries([
   'give gives gave given giving', 'put puts putting', 'let lets letting',
   'sweep sweeps swept sweeping', 'stick sticks stuck sticking',
   'move moves moved moving',
+  'clear clears cleared clearing', 'rub rubs rubbed rubbing',
+  'set sets setting', 'speak speaks spoke spoken speaking',
+  'think thinks thought thinking', 'drop drops dropped dropping',
+  'have has had having', 'pick picks picked picking',
+  'wear wears wore worn wearing', 'sleep sleeps slept sleeping',
+  'cross crosses crossed crossing', 'come comes came coming',
+  'meet meets met meeting', 'foot foots footed footing',
+  'buy buys bought buying', 'fly flies flew flown flying',
+  'pinch pinches pinched pinching',
 ].flatMap(group => {
   const [lemma, ...forms] = group.split(' ');
   return forms.map(form => [form, lemma]);
@@ -29,12 +38,13 @@ const verbs = Object.fromEntries([
 
 function normaliseIdiom(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[’']/g, '')
-    .replace(/\bher(?= (?:leg|chest|chin|court|bridges|wires|foot|mouth|guns)\b)/g, 'possessive')
+    .replace(/\bher(?= (?:leg|chest|chin|court|bridges|wires|foot|mouth|guns|tongue|own|plate|feet)\b)/g, 'possessive')
     .replace(/\b(?:someones|ones|my|your|his|its|our|their)\b/g, 'possessive')
-    .replace(/\b(?:someone|somebody|me|you|him|her|us|them)\b/g, 'person')
+    .replace(/\b(?:someone|somebody|i|me|you|he|him|she|her|we|us|they|them)\b/g, 'person')
     .replace(/\b(?:something|it|everything)\b/g, 'thing')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/)
-    .map(word => verbs[word] || word).join(' ').replace(/^(?:(?:to|be) )+/, '');
+    .map(word => verbs[word] || word).join(' ').replace(/^(?:(?:to|be) )+/, '')
+    .replace(/^buy (?:person )?(?:some )?time$/, 'buy time');
 }
 
 test('all published idioms remain unique across lessons, pronouns and known verb forms', () => {
@@ -84,11 +94,31 @@ test('duplicate detection catches pronoun and verb variants without merging dist
     ['Put your foot in your mouth', 'Putting her foot in her mouth'],
     ['Stick to your guns', 'Stuck to their guns'],
     ['Move the goalposts', 'Moving the goalposts'],
+    ['Clear the air', 'Cleared the air'],
+    ['Give someone a heads-up', 'Gave them a heads up'],
+    ['Rub someone the wrong way', 'Rubbed him the wrong way'],
+    ['On the tip of your tongue', 'On the tip of her tongue'],
+    ['Set the record straight', 'Setting the record straight'],
+    ['Speak of the devil', 'Speaking of the devil'],
+    ['Pull your own weight', 'Pulled her own weight'],
+    ['Drop the ball', 'Dropped the ball'],
+    ['Have a lot on your plate', 'Had a lot on her plate'],
+    ['Pick up the slack', 'Picked up the slack'],
+    ['Wear many hats', 'Wore many hats'],
+    ['Think on your feet', 'Thought on her feet'],
+    ['Sleep on it', 'Slept on it'],
+    ['Cross that bridge when you come to it', 'Crossed that bridge when she came to it'],
+    ['Meet someone halfway', 'Met us halfway'],
+    ['Foot the bill', 'Footed the bill'],
+    ['Buy some time', 'Bought us time'],
+    ['Time flies', 'Time flew'],
+    ['Pinch pennies', 'Pinching pennies'],
   ]) {
     assert.equal(normaliseIdiom(original), normaliseIdiom(variant));
   }
   assert.notEqual(normaliseIdiom('On the same page'), normaliseIdiom('See eye to eye'));
   assert.notEqual(normaliseIdiom('Once in a blue moon'), normaliseIdiom('Out of the blue'));
+  assert.notEqual(normaliseIdiom('Get the ball rolling'), normaliseIdiom('Drop the ball'));
 });
 
 for (const [lessonId, sequence] of [
@@ -117,7 +147,35 @@ test('Lesson 4 and future lessons balance answers and avoid repeated or cyclic p
   }
 });
 
-for (const lessonId of [4, 5, 6]) {
+for (const lessonId of [7, 8, 9, 10]) {
+  test(`Lesson ${lessonId} has ten complete items and A/B/C/D counts of 3/3/2/2`, () => {
+    const items = IDIOM_LESSON_CONTENT[lessonId];
+    assert.equal(items.length, 10);
+    assert.equal(new Set(items.map(item => item.id)).size, 10);
+    const counts = [0, 0, 0, 0];
+    for (const item of items) {
+      assert.ok(Number.isInteger(item.id) && item.id > 0);
+      for (const field of ['idiom', 'question', 'spanish']) {
+        assert.match(item[field], /\p{L}/u, `Item ${item.id} needs a nonempty ${field}`);
+      }
+      for (const field of ['options', 'examples']) {
+        const values = item[field];
+        assert.ok(Array.isArray(values) && values.length === 4, `"${item.idiom}" needs four ${field}`);
+        assert.ok(values.every(value => typeof value === 'string' && /\p{L}/u.test(value)),
+          `"${item.idiom}" needs nonempty ${field}`);
+        const distinctValues = new Set(values.map(value => value.trim().toLowerCase().replace(/[.!?]+$/, '')));
+        assert.equal(distinctValues.size, 4, `"${item.idiom}" needs distinct ${field}`);
+      }
+      assert.ok(Number.isInteger(item.correct) && item.correct >= 0 && item.correct < 4, item.idiom);
+      counts[item.correct]++;
+    }
+    assert.deepEqual(counts, [3, 3, 2, 2]);
+    assert.doesNotMatch(JSON.stringify(items), /✅/);
+  });
+}
+
+for (const lesson of IDIOM_LESSONS.filter(item => item.published && item.id >= 4)) {
+  const lessonId = lesson.id;
   test(`direct Lesson ${lessonId} access reuses sign-in, upgrade and verified practice flows`, async () => {
     const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
     const source = app.slice(app.indexOf('async function verifyAccess('), app.indexOf('async function refreshAccess('));
@@ -140,7 +198,7 @@ for (const lessonId of [4, 5, 6]) {
           assert.equal(options.headers.Authorization, 'Bearer session-token');
           assert.equal(options.cache, 'no-store');
           const payload = { userId: 'verified-user', plusAccess: scenario === 'premium' };
-          if (scenario === 'premium') Object.assign(payload, { lesson: IDIOM_LESSONS[lessonId - 1], items: IDIOM_LESSON_CONTENT[lessonId] });
+          if (scenario === 'premium') Object.assign(payload, { lesson, items: IDIOM_LESSON_CONTENT[lessonId] });
           return { status: statusCode, ok: statusCode === 200, async json() { return payload; } };
         },
       };
