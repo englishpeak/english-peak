@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Confirm your email | ePeak</title>
+  <link rel="stylesheet" href="/styles/brand-tokens.css">
+  <style>
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+    main { width: min(420px, calc(100% - 32px)); box-sizing: border-box; padding: 32px; box-shadow: var(--ep-shadow-card); }
+    h1 { margin: 0; font-size: 2rem; }
+    p { margin: 12px 0 24px; line-height: 1.5; }
+    button { cursor: pointer; }
+    a { display: inline-block; margin-top: 16px; color: var(--ep-navy); }
+  </style>
+</head>
+<body class="ep-brand-scope">
+  <main class="ep-card" aria-labelledby="confirmationTitle">
+    <h1 class="ep-heading" id="confirmationTitle">Confirm your email</h1>
+    <p id="confirmationMessage">Open this page using the link in your ePeak confirmation email.</p>
+    <button class="ep-btn-primary" type="button" id="confirmEmail" hidden>Confirm email</button>
+    <div><a href="/">Back to ePeak</a></div>
+  </main>
+
+  <script>
+    const supabaseOrigin = 'https://jnqekougzmihjqffhuva.supabase.co';
+    const confirmationLink = new URLSearchParams(location.hash.slice(1)).get('confirmation_url');
+
+    if (confirmationLink) {
+      // Keep the single-use link out of subsequent history and referrers.
+      history.replaceState(null, '', location.pathname);
+
+      let receivedUrl;
+      try {
+        receivedUrl = new URL(confirmationLink);
+      } catch {
+        // The message above directs users back to the original email.
+      }
+
+      if (receivedUrl?.origin === supabaseOrigin && receivedUrl.pathname === '/auth/v1/verify') {
+        const token = receivedUrl.searchParams.get('token');
+        const type = receivedUrl.searchParams.get('type');
+        if (token && (type === 'signup' || type === 'email')) {
+          const verificationUrl = new URL('/auth/v1/verify', supabaseOrigin);
+          verificationUrl.searchParams.set('token', token);
+          verificationUrl.searchParams.set('type', type);
+          verificationUrl.searchParams.set('redirect_to', 'https://epeak.app/');
+
+          const confirmButton = document.getElementById('confirmEmail');
+          document.getElementById('confirmationMessage').textContent = 'Confirm this address to finish setting up your ePeak account.';
+          confirmButton.addEventListener('click', () => {
+            confirmButton.disabled = true;
+            location.replace(verificationUrl.href);
+          }, { once: true });
+          confirmButton.hidden = false;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

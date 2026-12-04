@@ -99,3 +99,60 @@ test('a password reset reports the shared email throttle without claiming a link
   assert.equal(getElementById('forgotSuccess').style.display, 'none');
   assert.equal(getElementById('forgotBtn').disabled, false);
 });
+
+const confirmationPage = readFileSync(new URL('./confirm-signup.html', import.meta.url), 'utf8');
+const confirmationScript = new vm.Script(confirmationPage.match(/<script>([\s\S]+?)<\/script>/)[1]);
+
+function openConfirmationPage(confirmationUrl) {
+  const navigations = [];
+  const historyUpdates = [];
+  const button = {
+    hidden: true,
+    addEventListener(event, callback) {
+      assert.equal(event, 'click');
+      this.click = callback;
+    }
+  };
+  confirmationScript.runInNewContext({
+    URL,
+    URLSearchParams,
+    location: {
+      hash: `#${new URLSearchParams({ confirmation_url: confirmationUrl })}`,
+      pathname: '/confirm-signup.html',
+      replace(url) { navigations.push(url); }
+    },
+    history: { replaceState(_state, _title, url) { historyUpdates.push(url); } },
+    document: { getElementById(id) { return id === 'confirmEmail' ? button : {}; } }
+  });
+  return { button, historyUpdates, navigations };
+}
+
+test('opening a signup email waits for a click before handing off to Supabase', () => {
+  const { button, historyUpdates, navigations } = openConfirmationPage(
+    'https://jnqekougzmihjqffhuva.supabase.co/auth/v1/verify?token=test-token&type=signup&redirect_to=https%3A%2F%2Finvalid.example%2F'
+  );
+  assert.deepEqual(historyUpdates, ['/confirm-signup.html']);
+  assert.equal(button.hidden, false);
+  assert.deepEqual(navigations, []);
+
+  button.click();
+  const [destination] = navigations.map(url => new URL(url));
+  assert.equal(destination.origin, 'https://jnqekougzmihjqffhuva.supabase.co');
+  assert.equal(destination.pathname, '/auth/v1/verify');
+  assert.equal(destination.searchParams.get('token'), 'test-token');
+  assert.equal(destination.searchParams.get('type'), 'signup');
+  assert.equal(destination.searchParams.get('redirect_to'), 'https://epeak.app/');
+});
+
+test('the signup confirmation page ignores other hosts, recovery links, and malformed links', () => {
+  const links = [
+    'https://invalid.example/auth/v1/verify?token=test-token&type=signup',
+    'https://jnqekougzmihjqffhuva.supabase.co/auth/v1/verify?token=test-token&type=recovery',
+    'broken-link'
+  ];
+  for (const link of links) {
+    const { button, navigations } = openConfirmationPage(link);
+    assert.equal(button.hidden, true);
+    assert.deepEqual(navigations, []);
+  }
+});

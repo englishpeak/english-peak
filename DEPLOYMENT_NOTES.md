@@ -58,6 +58,18 @@ Supabase Auth sends these emails. Its [built-in sender](https://supabase.com/doc
 3. Keep **Confirm email** enabled and verify that `https://epeak.app/` is an allowed redirect in [URL Configuration](https://supabase.com/dashboard/project/jnqekougzmihjqffhuva/auth/url-configuration).
 4. From the live site in a private window, register with an external test inbox you control. Confirm that the email arrives, the link returns to ePeak, and email/password sign-in works. Request a password reset for that test account and verify that the email arrives too.
 
+### Use epeak.app in new signup confirmation emails
+
+Deploy `confirm-signup.html` and verify it opens at [epeak.app/confirm-signup.html](https://epeak.app/confirm-signup.html) before updating the [Confirm sign up template](https://supabase.com/dashboard/project/jnqekougzmihjqffhuva/auth/templates). Use this confirmation email body.
+
+```html
+<h2>Confirm your ePeak email</h2>
+<p>Follow the link below to finish creating your ePeak account.</p>
+<p><a href="https://epeak.app/confirm-signup.html#confirmation_url={{ .ConfirmationURL | urlquery }}">Confirm email address</a></p>
+```
+
+The ePeak page waits for the recipient to click **Confirm email** before opening the single-use Supabase verification URL. Test a fresh signup after saving the template. [Supabase guidance for confirmation pages](https://supabase.com/docs/guides/auth/auth-email-templates#email-prefetching)
+
 ## Multiple open pay days
 
 Before deploying the updated `/teachers` application, apply
