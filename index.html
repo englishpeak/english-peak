@@ -977,8 +977,8 @@ body.download-preview-lock{overflow:hidden}
         <div class="auth-input-group"><label>Email</label><input type="email" id="registerEmail" placeholder="you@example.com"></div>
         <div class="auth-input-group"><label>Password</label><input type="password" id="registerPassword" placeholder="At least 6 characters"></div>
         <button class="auth-btn" id="registerBtn" onclick="doRegister()">Create free account</button>
-        <div class="auth-error" id="registerError"></div>
-        <div class="auth-success" id="registerSuccess"></div>
+        <div class="auth-error" id="registerError" role="alert"></div>
+        <div class="auth-success" id="registerSuccess" role="status"></div>
       </div>
       <!-- FORGOT PASSWORD -->
       <div id="authPanelForgot" style="display:none">
@@ -986,8 +986,8 @@ body.download-preview-lock{overflow:hidden}
         <div class="auth-sub">Enter your email and we'll send you a reset link.</div>
         <div class="auth-input-group"><label>Email</label><input type="email" id="forgotEmail" placeholder="you@example.com"></div>
         <button class="auth-btn" id="forgotBtn" onclick="doForgotPassword()">Send reset link</button>
-        <div class="auth-error" id="forgotError"></div>
-        <div class="auth-success" id="forgotSuccess"></div>
+        <div class="auth-error" id="forgotError" role="alert"></div>
+        <div class="auth-success" id="forgotSuccess" role="status"></div>
         <div style="text-align:center;margin-top:14px;"><span onclick="switchAuthTab('login')" style="font-size:0.78rem;color:var(--navy);cursor:pointer;text-decoration:underline">← Back to sign in</span></div>
       </div>
     </div>
@@ -1001,6 +1001,7 @@ body.download-preview-lock{overflow:hidden}
 // ═══════════════════════════════════════
 const SUPABASE_URL = 'https://jnqekougzmihjqffhuva.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_CbFnopBPwmFgfKfgQJGa8g_Qpbh6C5i';
+const AUTH_EMAIL_REDIRECT_URL = 'https://epeak.app/';
 const { createClient } = supabase;
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
@@ -1449,13 +1450,28 @@ async function doLogin() {
   }
 }
 
+function authEmailErrorMessage(error, fallback) {
+  if (error.code === 'over_email_send_rate_limit' ||
+      error.code === 'email_address_not_authorized' ||
+      error.message?.toLowerCase() === 'email rate limit exceeded') {
+    return 'Email delivery is temporarily unavailable. Please wait and try again.';
+  }
+  if (error.code === 'over_request_rate_limit') {
+    return 'Too many attempts. Please wait a few minutes and try again.';
+  }
+  if (error.status >= 500 || error.name === 'AuthRetryableFetchError') return fallback;
+  return error.message || fallback;
+}
+
 async function doRegister() {
   var name  = document.getElementById('registerName').value.trim();
   var email = document.getElementById('registerEmail').value.trim();
-  var pwd   = document.getElementById('registerPassword').value;
+  var passwordInput = document.getElementById('registerPassword');
+  var pwd   = passwordInput.value;
   var btn   = document.getElementById('registerBtn');
   var err   = document.getElementById('registerError');
   var succ  = document.getElementById('registerSuccess');
+  if (btn.disabled) return;
   err.style.display = 'none'; succ.style.display = 'none';
 
   if (!name || !email || !pwd) {
@@ -1467,20 +1483,32 @@ async function doRegister() {
     err.style.display = 'block'; return;
   }
 
+  var fallback = 'Could not create your account. Please try again.';
   btn.disabled = true; btn.textContent = 'Creating account...';
-  var result = await sb.auth.signUp({
-    email: email,
-    password: pwd,
-    options: { data: { full_name: name } }
-  });
-  btn.disabled = false; btn.textContent = 'Create free account';
-
-  if (result.error) {
-    err.textContent = result.error.message;
-    err.style.display = 'block'; return;
+  try {
+    var { data, error } = await sb.auth.signUp({
+      email: email,
+      password: pwd,
+      options: { emailRedirectTo: AUTH_EMAIL_REDIRECT_URL, data: { full_name: name } }
+    });
+    if (error) {
+      err.textContent = authEmailErrorMessage(error, fallback);
+      err.style.display = 'block';
+      return;
+    }
+    passwordInput.value = '';
+    if (data.session) {
+      closeAuthModal();
+      return;
+    }
+    succ.textContent = 'Check your email for a link to confirm your account. If it doesn’t arrive, check your spam folder.';
+    succ.style.display = 'block';
+  } catch {
+    err.textContent = fallback;
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Create free account';
   }
-  succ.textContent = '✅ Account created! Check your email to confirm, then sign in.';
-  succ.style.display = 'block';
 }
 
 async function doForgotPassword() {
@@ -1488,16 +1516,26 @@ async function doForgotPassword() {
   var btn   = document.getElementById('forgotBtn');
   var err   = document.getElementById('forgotError');
   var succ  = document.getElementById('forgotSuccess');
+  if (btn.disabled) return;
   err.style.display = 'none'; succ.style.display = 'none';
   if (!email) { err.textContent = 'Please enter your email.'; err.style.display = 'block'; return; }
+  var fallback = 'Could not send a reset link. Please try again.';
   btn.disabled = true; btn.textContent = 'Sending...';
-  var { error } = await sb.auth.resetPasswordForEmail(email, {
-    redirectTo: 'https://epeak.app/'
-  });
-  btn.disabled = false; btn.textContent = 'Send reset link';
-  if (error) { err.textContent = error.message; err.style.display = 'block'; return; }
-  succ.textContent = '✅ Check your email for the reset link.';
-  succ.style.display = 'block';
+  try {
+    var { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: AUTH_EMAIL_REDIRECT_URL });
+    if (error) {
+      err.textContent = authEmailErrorMessage(error, fallback);
+      err.style.display = 'block';
+      return;
+    }
+    succ.textContent = 'If an account uses this email address, you’ll receive a reset link.';
+    succ.style.display = 'block';
+  } catch {
+    err.textContent = fallback;
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Send reset link';
+  }
 }
 
 function returnToSpellingBeeAfterGoogle() {

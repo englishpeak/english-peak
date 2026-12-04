@@ -49,6 +49,27 @@ reloading the PostgREST schema cache.
 
 Apply `supabase/migrations/202607300001_account_closure.sql` before deploying the profile account-closure UI and `/api/close-account`. The endpoint uses the existing `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `STRIPE_SECRET_KEY` environment variables. Keep the service-role key server-side: the migration only grants its cleanup function to `service_role`.
 
+## Production signup and password-reset emails
+
+Supabase Auth sends these emails. Its [built-in sender](https://supabase.com/docs/guides/auth/testing-auth-flows#test-email-flows-on-a-hosted-project) is limited to two emails per project per hour and sends only to project team members. A website deployment cannot increase that quota.
+
+1. In [ePeak’s Supabase SMTP settings](https://supabase.com/dashboard/project/jnqekougzmihjqffhuva/auth/smtp), check which sender is active. If Auth uses the built-in sender, enable custom SMTP with a transactional provider and a verified sending domain. Enter the SMTP credentials in Supabase and disable provider click tracking for Auth emails. [Supabase SMTP setup](https://supabase.com/docs/guides/auth/auth-smtp)
+2. In [Auth Rate Limits](https://supabase.com/dashboard/project/jnqekougzmihjqffhuva/auth/rate-limits), set the email quota based on peak signup and password-reset traffic and the provider’s sending limits. Supabase starts custom SMTP at 30 emails per hour.
+3. Keep **Confirm email** enabled and verify that `https://epeak.app/` is an allowed redirect in [URL Configuration](https://supabase.com/dashboard/project/jnqekougzmihjqffhuva/auth/url-configuration).
+4. From the live site in a private window, register with an external test inbox you control. Confirm that the email arrives, the link returns to ePeak, and email/password sign-in works. Request a password reset for that test account and verify that the email arrives too.
+
+### Use epeak.app in new signup confirmation emails
+
+Deploy `confirm-signup.html` and verify it opens at [epeak.app/confirm-signup.html](https://epeak.app/confirm-signup.html) before updating the [Confirm sign up template](https://supabase.com/dashboard/project/jnqekougzmihjqffhuva/auth/templates). Use this confirmation email body.
+
+```html
+<h2>Confirm your ePeak email</h2>
+<p>Follow the link below to finish creating your ePeak account.</p>
+<p><a href="https://epeak.app/confirm-signup.html#confirmation_url={{ .ConfirmationURL | urlquery }}">Confirm email address</a></p>
+```
+
+The ePeak page waits for the recipient to click **Confirm email** before opening the single-use Supabase verification URL. Test a fresh signup after saving the template. [Supabase guidance for confirmation pages](https://supabase.com/docs/guides/auth/auth-email-templates#email-prefetching)
+
 ## Multiple open pay days
 
 Before deploying the updated `/teachers` application, apply
