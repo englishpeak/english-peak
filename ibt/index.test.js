@@ -19,7 +19,7 @@ vm.runInNewContext(`${scripts.join('\n')}\nglobalThis.practiceTests = testData; 
 const {
   'Test 31': test31, 'Test 32': test32, 'Test 33': test33, 'Test 39': test39,
 } = sandbox.practiceTests;
-const updatedTestKeys = Array.from({ length: 9 }, (_, index) => `Test ${index + 31}`);
+const updatedTestKeys = Array.from({ length: 10 }, (_, index) => `Test ${index + 31}`);
 const test30Source = html.match(/"Test 30": \[([\s\S]*?)\n\s*\],/);
 
 assert.ok(test30Source, 'Test 30 should be present in ibt/index.html');
@@ -108,10 +108,10 @@ function parentIBTAccess(tier) {
   return { allowed: [...parentSandbox.allowed], frameSrc: element('frame-ibt').src };
 }
 
-test('every full-access tier sends Tests 31–39 in the iframe allowed parameter', () => {
+test('every full-access tier sends Tests 31–40 in the iframe allowed parameter', () => {
   for (const tier of ['admin', 'premium', 'teacher', 'student', 'courtesy']) {
     const access = parentIBTAccess(tier);
-    assert.equal(access.allowed.length, 39, tier);
+    assert.equal(access.allowed.length, 40, tier);
     assert.deepEqual(access.allowed.slice(-updatedTestKeys.length), updatedTestKeys, tier);
     assert.deepEqual(new URLSearchParams(access.frameSrc.split('?')[1]).get('allowed').split(',').slice(-updatedTestKeys.length), updatedTestKeys, tier);
   }
@@ -146,7 +146,7 @@ test('Test 37 catalog control opens for full access and remains locked without a
   assert.deepEqual(locked.upgrades, ['Test 37']);
 });
 
-for (const key of ['Test 38', 'Test 39']) {
+for (const key of ['Test 38', 'Test 39', 'Test 40']) {
   test(`${key} catalog control opens for full access and remains locked without access`, () => {
     const allowed = catalogControl({ allowedTests: [key], populatedTests: [key], key });
     assert.equal(allowed.control.disabled, false);

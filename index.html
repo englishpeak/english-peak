@@ -1589,7 +1589,7 @@ function loadFrame(frameId, b64, replacements) {
 // ─── Configuración de acceso por tier ─────────────────────────────────────────
 // SOLO EDITA ESTAS 3 LÍNEAS cuando agregues tests nuevos:
 var ITP_TOTAL = 40;   // Total de tests ITP que existen
-var IBT_TOTAL = 39;   // Tests shown in the iBT library (Tests 31–39 use the updated format)
+var IBT_TOTAL = 40;   // Tests shown in the iBT library (Tests 31–40 use the updated format)
 var GEN_TOTAL = 10;   // ← Cambia este número al agregar nuevos General English tests
 var READING_TOTAL = 12; // Total de Reading tests that exist
 var LISTENING_TOTAL = 12; // Auto-synced from listening/index.html; fallback if fetch is unavailable
@@ -2715,7 +2715,7 @@ function showToast(msg, isError) {
   if (!t) {
     t = document.createElement('div');
     t.id = '_debugToast';
-    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:999999;padding:12px 20px;border-radius:10px;font-family:Outfit,sans-serif;font-size:0.85rem;font-weight:600;max-width:340px;box-shadow:0 4px 20px rgba(0,0,0,0.15);transition:opacity .4s';
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:999999;padding:12px 20px;border-radius:10px;font-family:Outfit,sans-serif;font-size:0.85rem;font-weight:600;max-width:340px;box-shadow:0 4px 20px rgba(0,0,0,0.15);transition:opacity .4s;pointer-events:none';
     document.body.appendChild(t);
   }
   t.style.background = isError ? '#c0392b' : '#1a7a4a';

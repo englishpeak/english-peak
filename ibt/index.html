@@ -174,7 +174,7 @@ var testCollections = [
     id: 'updated-toefl-practice',
     title: 'UPDATED TOEFL PRACTICE',
     description: 'Practice with the task types and format introduced in the updated TOEFL iBT.',
-    tests: ['Test 31', 'Test 32', 'Test 33', 'Test 34', 'Test 35', 'Test 36', 'Test 37', 'Test 38', 'Test 39']
+    tests: ['Test 31', 'Test 32', 'Test 33', 'Test 34', 'Test 35', 'Test 36', 'Test 37', 'Test 38', 'Test 39', 'Test 40']
   }
 ];
 
@@ -7469,6 +7469,765 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
           "When you discover information online, how do you decide whether the source is trustworthy?",
           "When trying to understand a difficult subject, do you prefer asking someone with experience or researching it independently? Why?",
           "Some educators believe that every university student should take a course on evaluating online information and identifying misleading claims. Do you think such a course should be required? Why or why not?"
+        ]
+      }
+    ];
+
+    testData["Test 40"] = [
+      {
+        "section": "Reading",
+        "type": "complete-words",
+        "taskFamily": "Complete the Words",
+        "title": "Task 1: How Composting Works",
+        "instruction": "Complete the words in the passage.",
+        "text": "Composting turns food scraps and garden waste into a material that can improve soil. When microor[7] break down org[4] matter, they release heat as they consume available nutr[5]. A healthy compost pile needs enough mois[4] and oxygen for these organisms to remain active. Turn[3] the pile intro[5] fresh air and distributes materials more even[2]. If a pile becomes too wet, oxygen levels may fall and decom[8] can slow. Dry leaves or shred[3] paper can help restore the balance. Once the original scraps are no longer recog[7], the finished compost can be mixed into garden soil to support plant growth.",
+        "answers": [
+          "ganisms",
+          "anic",
+          "ients",
+          "ture",
+          "ing",
+          "duces",
+          "ly",
+          "position",
+          "ded",
+          "nizable"
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "complete-words",
+        "taskFamily": "Complete the Words",
+        "title": "Task 2: Why Iron Rusts",
+        "instruction": "Complete the words in the passage.",
+        "text": "Rust is a reddish-brown material that can form when iron reacts with water and oxygen. During this reaction, the metal grad[5] changes into comp[5] called iron oxides. Hum[2] conditions accel[5] the process because moisture helps chemical reactions occur. Salt can increase corro[4], which is why bridges near the sea often require addi[6] protection. Paint creates a bar[4] between iron and its surro[7], while certain coatings offer another defense. Engineers regu[5] inspect structures to identify damage before it affects their strength. Stainless steel resists rust because it contains elements that form a thin, protec[4] surface layer.",
+        "answers": [
+          "ually",
+          "ounds",
+          "id",
+          "erate",
+          "sion",
+          "tional",
+          "rier",
+          "undings",
+          "larly",
+          "tive"
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 3: Campus Plant Swap",
+        "instruction": "Read a notice about an upcoming campus event.",
+        "text": "CAMPUS PLANT SWAP\n\nFRIDAY\n12:00–3:00 p.m.\n\nLocation:\nUniversity Greenhouse\n\nSCHEDULE:\n\n12:00–12:30 p.m.\nPlant Drop-Off\n\n12:30–2:15 p.m.\nPlant Exchange\n\n2:15–3:00 p.m.\nRepotting Workshop\n\nIMPORTANT INFORMATION:\n\n- Plants must be healthy and free from visible pests.\n- Visitors may take up to two plants, even if they do not bring a plant to exchange.\n- The repotting workshop requires advance registration.\n- Workshop registration closes Thursday at 5:00 p.m.\n- Any plants remaining after the event will be donated to the university ecology club.",
+        "questions": [
+          {
+            "q": "Which activity requires advance registration?",
+            "options": [
+              "Dropping off healthy plants",
+              "Visiting the greenhouse at noon",
+              "Participating in the plant exchange",
+              "Attending the repotting workshop"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "What happens to plants remaining after the event?",
+            "options": [
+              "They are returned to their original owners.",
+              "They are donated to the university ecology club.",
+              "They are sold at the greenhouse the next morning.",
+              "They are shipped to another university."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 4: Campus Bookstore Pickup Confirmation",
+        "instruction": "Read an online order confirmation.",
+        "text": "CAMPUS BOOKSTORE\n\nORDER READY FOR PICKUP\n\nOrder Number:\nBK-48291\n\nItems:\nIntroduction to Environmental Economics\n1 notebook\n2 highlighters\n\nPickup Location:\nGround Floor — Online Orders Counter\n\nPickup Deadline:\nFriday at 6:00 p.m.\n\nPLEASE BRING:\n\n- Your order confirmation QR code\n- A valid photo ID\n\nA designated friend may collect the order if they have the QR code and their own photo ID.\n\nOrders not collected by the deadline will be canceled and refunded to the original payment method.\n\nExchanges cannot be completed at the pickup counter.\nPlease contact customer service for exchange requests.",
+        "questions": [
+          {
+            "q": "What must someone present to collect the order?",
+            "options": [
+              "A copy of the course syllabus and student schedule",
+              "The payment card used to place the order",
+              "The confirmation QR code and valid photo ID",
+              "Written approval from the bookstore manager"
+            ],
+            "correct": 2
+          },
+          {
+            "q": "What will happen if the order is not collected by Friday at 6:00 p.m.?",
+            "options": [
+              "The order will be canceled and refunded.",
+              "The order will be delivered to the student's home.",
+              "The bookstore will hold it for another week.",
+              "The customer will receive additional store credit."
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 5: Group Chat: Family Astronomy Event",
+        "instruction": "Read a group-message conversation about a public event.",
+        "text": "JUNE — 4:03 p.m.\nAre we still holding Saturday's family astronomy event at the park pavilion?\n\nARI — 4:05 p.m.\nNo, the pavilion is closed for maintenance. The weather forecast isn't looking great either.\n\nMEI — 4:07 p.m.\nThe planetarium offered us its classroom instead. It has a projector, so we could still show the night-sky presentation.\n\nJUNE — 4:10 p.m.\nGreat. Let's keep the seven o'clock starting time. We just need to tell the registered families about the new location.\n\nARI — 4:12 p.m.\nI'll email everyone tonight. I was going to bring the telescope, but we won't need it indoors.\n\nMEI — 4:14 p.m.\nI'll upload the digital sky map by Friday so we can use it in the presentation.",
+        "questions": [
+          {
+            "q": "Why can the event no longer take place at the park pavilion?",
+            "options": [
+              "The planetarium requires the organizers to use its classroom.",
+              "The pavilion is closed for maintenance.",
+              "The registered families requested an indoor event.",
+              "The event has been moved to an earlier date."
+            ],
+            "correct": 1
+          },
+          {
+            "q": "What has happened to the event's starting time?",
+            "options": [
+              "It has been moved to 4:00 p.m.",
+              "It has been postponed until Sunday.",
+              "It will begin one hour earlier.",
+              "It will remain at 7:00 p.m."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "What has Mei agreed to do?",
+            "options": [
+              "Send the location update to families.",
+              "Bring the original telescope.",
+              "Upload a digital sky map.",
+              "Reserve the park pavilion for another date."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "academic-reading",
+        "taskFamily": "Read an Academic Passage",
+        "title": "Task 6: Tidal Marshes and Coastal Flooding",
+        "instruction": "Read the passage and answer the questions.",
+        "text": "<p>Salt marshes occupy low-lying coastal areas that are flooded periodically by tidal water. Their dense grasses and muddy surfaces can reduce the speed of water moving inland during storms. This does not mean they can stop every flood, but they may lessen wave energy and slow the movement of some floodwaters.</p><p>Plants also help trap suspended sediment as tides rise and fall. As sediment settles, the marsh surface can gradually gain elevation. Root systems bind some of that material together, making it less likely to be washed away. However, marshes need a continued supply of sediment, and an increase in sea level can place them under stress. If the water rises faster than new material accumulates, vegetation may become submerged too frequently to survive.</p><p>Researchers measure changes in marsh height, plant cover, and water movement to understand these processes. They sometimes compare shorelines with intact marshes to nearby coastlines where wetland vegetation has been removed. Such studies help planners determine where restoration may reduce coastal risks. Because storms vary in intensity and coastal conditions differ, marsh conservation is generally considered one part of flood management rather than a complete substitute for engineered defenses.</p>",
+        "questions": [
+          {
+            "q": "What is the passage mainly about?",
+            "options": [
+              "How tidal marshes can reduce coastal flooding and what limits their effectiveness",
+              "Why all coastal floods can be prevented by planting grass",
+              "How salt marshes eliminate the need for coastal planning",
+              "Why sediment cannot accumulate in tidal environments"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "How can grasses in a salt marsh help protect a coastline during storms?",
+            "options": [
+              "They prevent all seawater from entering the marsh.",
+              "They increase the speed of moving floodwaters.",
+              "They can slow water movement and reduce wave energy.",
+              "They stop storms from forming above the ocean."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "The word \"accumulates\" in paragraph 2 is closest in meaning to",
+            "options": [
+              "disappears",
+              "builds up",
+              "moves away",
+              "breaks apart"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "What may happen if sea level rises faster than a marsh can gain elevation?",
+            "options": [
+              "The marsh automatically becomes more resistant to flooding.",
+              "All sediment is immediately transported inland.",
+              "Marsh plants begin growing without sunlight.",
+              "Vegetation may remain submerged too frequently to survive."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Why do researchers compare shorelines with intact marshes to those where vegetation has been removed?",
+            "options": [
+              "To investigate how wetland vegetation affects coastal water movement and flood risks",
+              "To prove that all coastlines have identical conditions",
+              "To determine the age of ocean water near the shore",
+              "To show that engineered defenses are never necessary"
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "academic-reading",
+        "taskFamily": "Read an Academic Passage",
+        "title": "Task 7: Ancient Coins as Historical Evidence",
+        "instruction": "Read the passage and answer the questions.",
+        "text": "<p>Archaeologists often discover ancient coins far from the places where they were made. Because coins can carry names, portraits, symbols, and marks identifying a mint, they offer clues about the governments and economies that produced them. A ruler's name may help establish an approximate date for a coin's manufacture, while a mint mark can indicate where it was struck.</p><p>Coins can also offer evidence about connections among settlements. For example, coins from multiple regions found at a trading site may suggest that people or goods moved between those areas. However, a coin found in a particular location does not prove it was used there immediately after it was made. Coins could circulate for many years, be kept as possessions, or be transported much later.</p><p>The surrounding archaeological context is therefore crucial. A coin recovered from a securely dated layer may provide evidence about when objects in that layer were deposited, but it cannot by itself explain every event that took place there. Researchers compare coin finds with pottery, written records, and patterns of settlement. This combination of sources helps them draw careful conclusions about trade, political influence, and everyday life in the past.</p>",
+        "questions": [
+          {
+            "q": "What is the passage mainly about?",
+            "options": [
+              "Why ancient coins were used exclusively for trade",
+              "How archaeologists determine the prices of ancient objects",
+              "How ancient coins provide historical evidence and why their context matters",
+              "Why all coins from the same period look identical"
+            ],
+            "correct": 2
+          },
+          {
+            "q": "What information can a mint mark on a coin provide?",
+            "options": [
+              "The amount of money owned by its final user",
+              "The location where the coin was produced",
+              "The number of years a coin remained in circulation",
+              "The exact date when the coin was lost"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "Why does finding a coin at an archaeological site not prove it was used there immediately after manufacture?",
+            "options": [
+              "Coins could only be used in their original city.",
+              "Ancient coins never carried dates or symbols.",
+              "All ancient coins were buried as soon as they were made.",
+              "Coins could circulate or be transported long after they were produced."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "What might coins from several regions at a trading site suggest?",
+            "options": [
+              "Connections involving the movement of people or goods between different areas",
+              "The complete absence of trade in the settlement",
+              "That every coin found there was made locally",
+              "That the site was occupied for exactly one year"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Why do researchers examine coins alongside pottery, written records, and settlement patterns?",
+            "options": [
+              "Coins cannot provide any useful historical information.",
+              "Pottery always gives more precise dates than coins.",
+              "Combining evidence supports more reliable interpretations of historical activity.",
+              "Coin markings become impossible to read after excavation."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 8: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-40/task-8.mp3",
+        "script": "I thought the train left at half past eight, but it's actually leaving in ten minutes.",
+        "question": "Choose the best response.",
+        "options": [
+          "We'd better hurry to the platform, then.",
+          "The train station has recently been renovated.",
+          "I bought a ticket for next weekend.",
+          "The journey usually takes about an hour."
+        ],
+        "correct": 0
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 9: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-40/task-9.mp3",
+        "script": "Could you hold the door while I carry these display boards inside?",
+        "question": "Choose the best response.",
+        "options": [
+          "The displays were designed last month.",
+          "The entrance is on the opposite side.",
+          "Sure, I'll hold it open for you.",
+          "The boards belong to the art department."
+        ],
+        "correct": 2
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 10: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-40/task-10.mp3",
+        "script": "I expected the guest lecture to be really technical, but it was surprisingly easy to follow.",
+        "question": "Choose the best response.",
+        "options": [
+          "The lecture hall has new projectors.",
+          "Technical subjects are offered every semester.",
+          "The guest speaker arrived early.",
+          "That's great. It sounds like the speaker explained things clearly."
+        ],
+        "correct": 3
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 11: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-40/task-11.mp3",
+        "script": "The online application won't let me save my progress unless I fill in every section.",
+        "question": "Choose the best response.",
+        "options": [
+          "The application deadline was extended yesterday.",
+          "Maybe you could draft your answers in a separate document until you're ready to complete the form.",
+          "The university offers several online courses.",
+          "I submitted my application last week."
+        ],
+        "correct": 1
+      },
+      {
+        "section": "Listening",
+        "type": "listen-conversation",
+        "taskFamily": "Listen to a Conversation",
+        "title": "Task 15: University Recording Booth",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-40/task-15.mp3",
+        "script": "Narrator:\nListen to a conversation at a university media center.\n\nWoman:\nHi. I've booked a recording booth for tomorrow morning. I'm interviewing someone for my oral history class, and I wanted to check whether the room comes with microphones.\n\nMan:\nThe reservation includes the booth and a computer, but microphones have to be reserved separately at the equipment desk.\n\nWoman:\nOh, I didn't realize that. I'll need two microphones, one for me and one for the person I'm interviewing.\n\nMan:\nWe have recording kits with two microphones. Let me check availability. Yes, there's still one available tomorrow morning.\n\nWoman:\nGreat. My guest is arriving at ten. Can I reserve the kit now?\n\nMan:\nAbsolutely. You can collect it fifteen minutes before your booth reservation begins. Just bring your student ID.\n\nWoman:\nPerfect. And will the computer save my recording automatically?\n\nMan:\nIt can save your work temporarily, but you'll need to export the files before you leave. We clear temporary files from the computers every night.\n\nWoman:\nGood thing I asked! I'll bring my external drive.",
+        "questions": [
+          {
+            "q": "What does the student's existing reservation NOT include?",
+            "options": [
+              "Access to a recording booth",
+              "Use of a computer in the booth",
+              "Permission to record an interview",
+              "Microphones for the interview"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Why should the student export the recording files before leaving?",
+            "options": [
+              "The equipment desk will close immediately.",
+              "Her interview must be submitted on the same day.",
+              "Temporary computer files are cleared each night.",
+              "The microphones cannot record files longer than an hour."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-conversation",
+        "taskFamily": "Listen to a Conversation",
+        "title": "Task 16: Studying Bird Songs Near Roads",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-40/task-16.mp3",
+        "script": "Narrator:\nListen to a conversation between a student and his ecology professor.\n\nMan:\nProfessor Wright, I've been analyzing the bird recordings from my field project, and I noticed something interesting.\n\nWoman:\nWhat did you find?\n\nMan:\nI recorded far fewer bird calls near the main road than in the nature reserve. I think that means fewer birds live near busy roads.\n\nWoman:\nThat's one possibility, but we need to be careful. Does recording fewer bird calls necessarily mean there are fewer birds?\n\nMan:\nWell, I suppose some birds might just be quieter.\n\nWoman:\nExactly. And there's another issue. Traffic noise can make bird calls harder for your recording equipment to detect.\n\nMan:\nI hadn't considered that. So the difference might be caused by the background noise rather than the number of birds?\n\nWoman:\nPossibly. I'd suggest recording background noise levels and conducting visual observations at both locations. Try collecting the data at similar times of day, too.\n\nMan:\nThat would give me a better idea of whether the actual bird populations are different.\n\nWoman:\nRight. You'll have more reliable evidence before drawing conclusions about the effects of traffic.\n\nMan:\nI'll adjust my research plan this week.",
+        "questions": [
+          {
+            "q": "Why does the professor question the student's initial conclusion?",
+            "options": [
+              "Bird populations cannot be studied through observations.",
+              "Traffic noise may make bird calls harder to detect, even when birds are present.",
+              "The student's recordings were made in the wrong season.",
+              "Birds near roads always produce more calls than birds in nature reserves."
+            ],
+            "correct": 1
+          },
+          {
+            "q": "What does the professor recommend?",
+            "options": [
+              "Recording background noise and making visual observations at comparable times",
+              "Recording only the birds in the nature reserve",
+              "Replacing all audio recordings with written surveys",
+              "Collecting data from different seasons without recording the location"
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-announcement-updated",
+        "taskFamily": "Listen to an Announcement",
+        "title": "Task 18: Campus Climbing Wall",
+        "instruction": "Listen and answer the question.",
+        "audioUrl": "../audio/ibt/test-40/task-18.mp3",
+        "script": "Narrator:\nListen to an announcement at a university recreation center.\n\nWoman:\nBeginning Saturday, students using the indoor climbing wall for the first time must attend a short safety orientation before they can begin climbing. The orientations will take place every hour, starting at ten in the morning. Students who have already completed the orientation this semester do not need to repeat it. Climbing shoes and safety equipment will still be available at the equipment counter, and regular opening hours will remain unchanged.",
+        "questions": [
+          {
+            "q": "What must students do if they are using the climbing wall for the first time?",
+            "options": [
+              "Purchase their own climbing shoes.",
+              "Reserve a private instructor for the entire session.",
+              "Attend a safety orientation before climbing.",
+              "Submit an application one week in advance."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-announcement-updated",
+        "taskFamily": "Listen to an Announcement",
+        "title": "Task 19: Marine Biology Field Trip",
+        "instruction": "Listen and answer the question.",
+        "audioUrl": "../audio/ibt/test-40/task-19.mp3",
+        "script": "Narrator:\nListen to an announcement in a marine biology class.\n\nMan:\nA quick reminder about tomorrow's tide-pool field trip. We're leaving campus thirty minutes earlier than originally planned because low tide will occur shortly after seven in the morning. Please meet outside the science building at six forty-five. Bring shoes with good traction, since the rocks may be slippery. We'll provide the sampling containers and other research equipment. The return time hasn't changed, so we'll still be back on campus before noon.",
+        "questions": [
+          {
+            "q": "Why has the field trip departure time changed?",
+            "options": [
+              "The science building will close earlier.",
+              "The sampling equipment needs additional preparation.",
+              "The return trip will take longer than expected.",
+              "Low tide will occur earlier in the morning."
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-academic-talk",
+        "taskFamily": "Listen to an Academic Talk",
+        "title": "Task 20: How Mountains Create Rain Shadows",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-40/task-20.mp3",
+        "script": "Narrator:\nListen to part of a talk about physical geography.\n\nMan:\nImagine two towns located on opposite sides of the same mountain range. One receives abundant rainfall and is surrounded by green vegetation. The other is much drier, even though the towns are relatively close together.\n\nHow can we explain such a dramatic difference?\n\nOne possible explanation is a phenomenon called the rain-shadow effect.\n\nLet's begin with moist air moving inland from the ocean. When this air encounters a mountain range, it's forced upward along the slope.\n\nAs the air rises, the surrounding atmospheric pressure decreases. The rising air expands and cools. If it cools sufficiently, water vapor begins to condense, forming clouds and, under suitable conditions, precipitation.\n\nAs a result, the side of the mountain facing the incoming moist air, known as the windward side, may receive substantial rainfall.\n\nBut something different happens on the opposite side.\n\nAfter crossing the mountain, the air begins to descend. As it moves into areas of higher pressure, it compresses and warms. This warming lowers its relative humidity, making cloud formation and precipitation less likely.\n\nThe region on this side is called the rain shadow.\n\nOver time, these conditions can contribute to the development of dry grasslands or even deserts.\n\nHowever, not every desert is created by mountains. Global wind patterns, ocean currents, and latitude also influence regional climates.\n\nAnd the strength of a rain shadow depends on factors such as the height of the mountains and the direction of prevailing winds.\n\nSo mountain ranges don't simply divide landscapes geographically. They can also create striking differences in climate over relatively short distances.",
+        "questions": [
+          {
+            "q": "What is the main purpose of the talk?",
+            "options": [
+              "To explain why mountain slopes always receive identical amounts of precipitation",
+              "To explain how mountains can create differences in rainfall on opposite sides of a range",
+              "To describe how oceans gradually become deserts",
+              "To argue that mountains are the only cause of dry climates"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "Why may moist air produce precipitation as it rises along a mountain slope?",
+            "options": [
+              "Rising air expands and cools, allowing water vapor to condense.",
+              "Rising air becomes warmer and can never hold moisture.",
+              "Mountain rocks release water vapor directly into clouds.",
+              "Air pressure increases as air rises along the slope."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Why does descending air on the opposite side tend to become relatively drier?",
+            "options": [
+              "It stops moving after crossing the mountain.",
+              "It becomes cooler as atmospheric pressure increases.",
+              "Its water vapor is converted entirely into ice.",
+              "It compresses and warms, lowering its relative humidity."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Which factor can influence the strength of a rain-shadow effect?",
+            "options": [
+              "The color of vegetation along nearby roads",
+              "The number of cities on the coastline",
+              "Mountain height and the direction of prevailing winds",
+              "The number of rivers crossing the mountain range"
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-academic-talk",
+        "taskFamily": "Listen to an Academic Talk",
+        "title": "Task 21: How Astronomers Detect Exoplanets",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-40/task-21.mp3",
+        "script": "Narrator:\nListen to part of a talk about astronomy.\n\nWoman:\nFor centuries, people wondered whether planets existed around stars other than our Sun. Today, astronomers have discovered thousands of these worlds, which we call exoplanets.\n\nBut finding them is surprisingly difficult.\n\nMost exoplanets are too faint and too close to their bright host stars to be observed directly with ordinary telescopes.\n\nSo how do scientists detect them?\n\nOne important technique is known as the transit method.\n\nImagine observing a distant star for several weeks. Its brightness appears nearly constant, but every few days you notice a small, temporary decrease in the amount of light reaching your telescope.\n\nOne possible explanation is that a planet is passing in front of the star from our point of view, blocking a small fraction of its light.\n\nIf these decreases occur at regular intervals, they may provide evidence of an orbiting planet. The time between successive transits can help astronomers determine the planet's orbital period.\n\nThe depth of the brightness decrease also provides information about the planet's size relative to its star.\n\nHowever, the transit method has important limitations.\n\nA planet's orbit must be aligned appropriately with our line of sight for a transit to be visible. Many planets never pass in front of their stars from Earth's perspective.\n\nAlso, changes in a star's own brightness or other astronomical objects can sometimes produce signals that resemble planetary transits.\n\nThat's why astronomers often look for repeated observations and additional evidence.\n\nFor example, they may study slight changes in a star's motion caused by the gravitational influence of an orbiting planet.\n\nBy combining different techniques, scientists can develop a more reliable picture of distant planetary systems.\n\nSo even when we cannot see an exoplanet directly, we can learn a remarkable amount about it by studying the light and behavior of its star.",
+        "questions": [
+          {
+            "q": "According to the speaker, what happens during a planetary transit?",
+            "options": [
+              "The planet causes its host star to become hotter.",
+              "A planet passes in front of its star, causing a temporary decrease in observed brightness.",
+              "The star stops producing light for several hours.",
+              "The planet moves permanently away from its star."
+            ],
+            "correct": 1
+          },
+          {
+            "q": "What can the time between repeated transits help astronomers determine?",
+            "options": [
+              "The chemical composition of the planet's atmosphere",
+              "The exact age of the star",
+              "The planet's surface temperature",
+              "The planet's orbital period"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Why can the transit method fail to detect some planets?",
+            "options": [
+              "Their orbital alignment may not produce a visible transit from Earth's perspective.",
+              "All planets orbiting distant stars are too small to influence their stars.",
+              "The method can only be used for planets in our own solar system.",
+              "Planets stop orbiting their stars when they are being observed."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Why do astronomers sometimes combine the transit method with other techniques?",
+            "options": [
+              "Repeated brightness measurements cannot provide any useful information.",
+              "Every dip in a star's brightness proves that a planet exists.",
+              "Additional evidence helps distinguish genuine planetary signals from other possible causes.",
+              "The transit method directly measures every characteristic of a planet."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 1: Build a Sentence",
+        "context": "Speaker A: “Has the room booking been confirmed?”",
+        "scaffold": "It ______ ______ ______ ______.",
+        "words": [
+          "by the office",
+          "confirming",
+          "this morning",
+          "should have",
+          "been confirmed"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "should have",
+          "been confirmed",
+          "by the office",
+          "this morning"
+        ],
+        "distractor": "confirming",
+        "completedSentence": "It should have been confirmed by the office this morning."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 2: Build a Sentence",
+        "context": "Speaker A: “Why did you revise the budget?”",
+        "scaffold": "I wanted ______ ______ ______ ______.",
+        "words": [
+          "the figures",
+          "making",
+          "were accurate",
+          "to make",
+          "sure that"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "to make",
+          "sure that",
+          "the figures",
+          "were accurate"
+        ],
+        "distractor": "making",
+        "completedSentence": "I wanted to make sure that the figures were accurate."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 3: Build a Sentence",
+        "context": "Speaker A: “What did the supervisor recommend?”",
+        "scaffold": "She suggested ______ ______ ______ ______.",
+        "words": [
+          "different locations",
+          "collecting",
+          "that we",
+          "from several",
+          "collect samples"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "that we",
+          "collect samples",
+          "from several",
+          "different locations"
+        ],
+        "distractor": "collecting",
+        "completedSentence": "She suggested that we collect samples from several different locations."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 4: Build a Sentence",
+        "context": "Speaker A: “When should we announce the results?”",
+        "scaffold": "We should wait ______ ______ ______ ______.",
+        "words": [
+          "reviewing",
+          "final report",
+          "reviewed",
+          "until the",
+          "has been"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "until the",
+          "final report",
+          "has been",
+          "reviewed"
+        ],
+        "distractor": "reviewing",
+        "completedSentence": "We should wait until the final report has been reviewed."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 5: Build a Sentence",
+        "context": "Speaker A: “Why isn't the artwork on display?”",
+        "scaffold": "The museum decided ______ ______ ______ ______.",
+        "words": [
+          "until the frame",
+          "repairing",
+          "it in storage",
+          "is repaired",
+          "to keep"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "to keep",
+          "it in storage",
+          "until the frame",
+          "is repaired"
+        ],
+        "distractor": "repairing",
+        "completedSentence": "The museum decided to keep it in storage until the frame is repaired."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 6: Build a Sentence",
+        "context": "Speaker A: “Do you have the updated instructions?”",
+        "scaffold": "Yes, they ______ ______ ______ ______.",
+        "words": [
+          "before the",
+          "mailing",
+          "were emailed",
+          "first session",
+          "to all participants"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "were emailed",
+          "to all participants",
+          "before the",
+          "first session"
+        ],
+        "distractor": "mailing",
+        "completedSentence": "Yes, they were emailed to all participants before the first session."
+      },
+      {
+        "section": "Writing",
+        "type": "writing-email",
+        "taskFamily": "Write an Email",
+        "title": "Write an Email",
+        "instruction": "Write as much as you can and in complete sentences.",
+        "time": 420,
+        "text": "<p>You ordered a textbook from your university bookstore for an upcoming class.</p><p>The book arrived yesterday, but several pages in the middle are missing because of a printing defect.</p><p>Your instructor has assigned a reading from those pages for next week's class.</p><p>Write an email to Ms. Bennett, the bookstore customer service manager.</p><p>In your email:</p><ul><li>identify the book and explain when you received it;</li><li>describe the printing defect and how it affects your coursework;</li><li>request a replacement or another suitable solution before your assignment is due; and</li><li>ask whether you need to return the defective copy.</li></ul>"
+      },
+      {
+        "section": "Writing",
+        "type": "academic-discussion",
+        "taskFamily": "Write for an Academic Discussion",
+        "title": "Write for an Academic Discussion",
+        "time": 600,
+        "professor": "Professor Mitchell",
+        "professorPrompt": "<p>Some universities require students to complete community service before graduation.</p><p>Supporters argue that this gives students practical experience, encourages social responsibility, and allows them to contribute to their communities.</p><p>Others believe volunteering should remain a personal choice, particularly because some students already have demanding work and family responsibilities.</p><p>Should universities require students to complete community service before graduating, or should participation be voluntary? Why?</p>",
+        "studentAName": "Sophia",
+        "studentA": "I think community service should be required, as long as universities offer different ways to participate. Students could help with environmental projects, educational programs, or local nonprofit organizations. These experiences can teach cooperation and problem-solving skills that students might not develop in the classroom. They can also help students understand the needs of people in their communities.",
+        "studentBName": "Marcus",
+        "studentB": "I would prefer voluntary community service. Many students already balance university work with part-time jobs or responsibilities at home. A mandatory requirement could be particularly difficult for those students. I think universities should encourage volunteering by offering flexible opportunities and recognizing students who participate, rather than making it a condition for graduation.",
+        "studentInstruction": "Write a response to the professor's question.<br><br>In your response:<br><br>- express and support your own opinion;<br>- make a meaningful contribution to the discussion; and<br>- use your own words.<br><br>An effective response will contain at least 100 words."
+      },
+      {
+        "section": "Speaking",
+        "type": "listen-repeat-updated",
+        "taskFamily": "Listen and Repeat",
+        "title": "Listen and Repeat",
+        "scenario": "You are visiting the university weather monitoring station. Listen and repeat what the station representative says.",
+        "sentences": [
+          {
+            "script": "Welcome to the university weather monitoring station.",
+            "text": "Welcome to the university weather monitoring station.",
+            "audio": "../audio/ibt/test-40/sentence-1.mp3"
+          },
+          {
+            "script": "Please stay on the marked paths near the measuring equipment.",
+            "text": "Please stay on the marked paths near the measuring equipment.",
+            "audio": "../audio/ibt/test-40/sentence-2.mp3"
+          },
+          {
+            "script": "Each group will receive a compass, a field notebook, and a small handheld weather meter.",
+            "text": "Each group will receive a compass, a field notebook, and a small handheld weather meter.",
+            "audio": "../audio/ibt/test-40/sentence-3.mp3"
+          },
+          {
+            "script": "Before taking any measurements, check the instrument's display and record the exact time.",
+            "text": "Before taking any measurements, check the instrument's display and record the exact time.",
+            "audio": "../audio/ibt/test-40/sentence-4.mp3"
+          },
+          {
+            "script": "If wind conditions change suddenly, secure the equipment and notify the instructor before continuing.",
+            "text": "If wind conditions change suddenly, secure the equipment and notify the instructor before continuing.",
+            "audio": "../audio/ibt/test-40/sentence-5.mp3"
+          },
+          {
+            "script": "The observations collected during today's survey will be compared with regional records to identify differences in local weather conditions.",
+            "text": "The observations collected during today's survey will be compared with regional records to identify differences in local weather conditions.",
+            "audio": "../audio/ibt/test-40/sentence-6.mp3"
+          },
+          {
+            "script": "Students interested in contributing to the long-term monitoring project should attend next week's training session, review the safety procedures, and submit their preferred observation schedule by Friday.",
+            "text": "Students interested in contributing to the long-term monitoring project should attend next week's training session, review the safety procedures, and submit their preferred observation schedule by Friday.",
+            "audio": "../audio/ibt/test-40/sentence-7.mp3"
+          }
+        ]
+      },
+      {
+        "section": "Speaking",
+        "type": "take-interview",
+        "taskFamily": "Take an Interview",
+        "title": "Take an Interview",
+        "responseTime": 45,
+        "adaptationNote": "Self-study practice: Read each interview question and answer aloud. In a teacher-led session, your teacher may ask the questions.",
+        "introduction": "You are participating in a research interview about learning from museums, historical places, and cultural experiences.",
+        "questions": [
+          "Describe a museum, historical place, or cultural attraction you have visited. What did you learn from the experience?",
+          "When visiting a new city, do you prefer joining a guided tour or exploring places independently? Explain your preference.",
+          "Some museums use interactive technology, while others focus on traditional exhibits with original objects and written descriptions. Which approach do you think is more effective for helping visitors learn, and why?",
+          "What could cities or communities do to encourage more young people to become interested in local history and cultural preservation?"
         ]
       }
     ];
