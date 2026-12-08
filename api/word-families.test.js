@@ -123,6 +123,36 @@ test('Writing Practice returns the editor only to users with ePeak+ access', asy
   assert.equal(member.res.headers['Vercel-CDN-Cache-Control'], 'no-store');
 });
 
+test('Opposites serves the full bank to both account tiers without checking subscription status', async () => {
+  const route = { query: { exercise: 'opposites' } };
+  for (const tier of ['free', 'premium']) {
+    const member = fixture({ profile: { tier } });
+    await member.handler(request('Bearer valid-token', route), member.res);
+    assert.equal(member.res.statusCode, 200);
+    assert.equal(member.res.body.userId, 'verified-user');
+    assert.equal(member.res.body.entries.length, 50);
+    assert.equal(member.res.body.families, undefined);
+    assert.equal(member.res.headers['Vercel-CDN-Cache-Control'], 'no-store');
+    assert.deepEqual(member.calls, [['getUser', 'valid-token']]);
+  }
+});
+
+test('Opposites denies guests, invalid sessions and anonymous Supabase users', async () => {
+  const query = { exercise: 'opposites', tier: 'premium' };
+  const visitor = fixture();
+  await visitor.handler({ method: 'GET', query }, visitor.res);
+  assert.equal(visitor.res.statusCode, 401);
+  assert.equal(visitor.res.body.entries, undefined);
+  assert.deepEqual(visitor.calls, []);
+
+  for (const options of [{ authError: { status: 401 } }, { user: { id: 'anonymous-id', is_anonymous: true } }]) {
+    const member = fixture(options);
+    await member.handler(request('Bearer token', { query }), member.res);
+    assert.equal(member.res.statusCode, 401);
+    assert.equal(member.res.body.entries, undefined);
+  }
+});
+
 test('profile errors, auth outages and exceptions fail closed without backend details', async () => {
   for (const options of [{ profileError: new Error('Private database detail') }, { authError: { status: 503 } }, { throws: true }]) {
     const { handler, res } = fixture(options);
