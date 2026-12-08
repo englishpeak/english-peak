@@ -79,14 +79,14 @@ export function mountOpposites(root, entries) {
   }
 
   function submit(answer, selection) {
-    const entry = round.current;
     const correct = round.submit(answer);
     if (correct === null) return;
 
+    const opposite = round.current.opposite.toLowerCase();
     if (selection) {
       for (const choice of choices.children) {
         choice.disabled = true;
-        if (choice.textContent === entry.opposite) choice.dataset.result = 'correct';
+        if (choice.textContent === opposite) choice.dataset.result = 'correct';
       }
       if (!correct) selection.dataset.result = 'incorrect';
     } else {
@@ -98,7 +98,7 @@ export function mountOpposites(root, entries) {
 
     updateTally();
     feedback.dataset.result = correct ? 'correct' : 'incorrect';
-    feedback.textContent = correct ? 'Well done!' : `Keep practising! The correct opposite is ${entry.opposite}.`;
+    feedback.textContent = correct ? 'Well done!' : `Keep practising! The correct opposite is ${opposite}.`;
     next.textContent = round.number === round.size ? 'See Results' : 'Next Word';
     next.hidden = false;
     next.focus();
@@ -107,7 +107,7 @@ export function mountOpposites(root, entries) {
   function renderQuestion(focus) {
     const entry = round.current;
     const isEasy = mode === 'easy';
-    word.textContent = entry.word;
+    word.textContent = entry.word.toLowerCase();
     find('question-number').textContent = `Question ${round.number} of ${round.size}`;
     updateTally();
     feedback.textContent = '';
@@ -120,7 +120,7 @@ export function mountOpposites(root, entries) {
       for (const option of answerOptions(entry)) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = option;
+        button.textContent = option.toLowerCase();
         button.addEventListener('click', () => submit(option, button));
         choices.append(button);
       }
@@ -153,8 +153,8 @@ export function mountOpposites(root, entries) {
     for (const entry of round.mistakes) {
       const item = document.createElement('li');
       const opposite = document.createElement('strong');
-      opposite.textContent = entry.opposite;
-      item.append(`${entry.word} → `, opposite);
+      opposite.textContent = entry.opposite.toLowerCase();
+      item.append(`${entry.word.toLowerCase()} → `, opposite);
       list.append(item);
     }
     find('review').hidden = !hasMistakes;
