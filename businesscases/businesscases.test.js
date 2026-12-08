@@ -275,7 +275,10 @@ test('Case 9 contains the complete ePeak+ pricing lesson data and local media', 
   assert.equal(item.vocabulary.length, 12);
   assert.equal(item.reading.paragraphs.length, 6);
   assert.equal(item.reading.vocabulary, undefined);
-  assert.equal(item.listening.transcript.length, 15);
+  assert.equal(item.listening.transcript.length, 17);
+  item.listening.transcript.forEach((line, index) => {
+    assert.equal(line.speaker, index % 2 === 0 ? 'Miranda Hayes' : 'Elliot Chen');
+  });
   assert.equal(item.quizQuestions.length, 5);
   assert.deepEqual(item.quizQuestions.map(question => question.source), ['Reading', 'Reading', 'Listening', 'Listening', 'Reading + Listening']);
   assert.deepEqual(item.quizQuestions.map(question => question.correctAnswer), ['c', 'a', 'b', 'c', 'b']);
