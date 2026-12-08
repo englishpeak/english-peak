@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
+import { OPPOSITES } from './_lib/opposites-data.js';
 
 // The canonical audited bank lives in this server function, never in a public
 // static JSON file or browser bundle. IDs 301 and up extend the original 300
@@ -10707,8 +10708,8 @@ export function createWordFamiliesHandler({ supabase }) {
     }
     const authorization = req.headers?.authorization;
     const token = typeof authorization === 'string' ? authorization.match(/^Bearer ([^\s]+)$/i)?.[1] : null;
-    const writingPractice = req.query?.exercise === 'writingpractice';
-    const exerciseName = writingPractice ? 'Writing Practice' : 'Word Families';
+    const exercise = req.query?.exercise;
+    const exerciseName = exercise === 'opposites' ? 'Opposites' : exercise === 'writingpractice' ? 'Writing Practice' : 'Word Families';
     if (!token) return res.status(401).json({ error: `Please sign in to access ${exerciseName}.` });
 
     try {
@@ -10717,6 +10718,11 @@ export function createWordFamiliesHandler({ supabase }) {
       const { data, error } = await supabase.auth.getUser(token);
       if (error || !data?.user?.id) {
         return res.status(error?.status >= 500 ? 503 : 401).json({ error: 'Your account could not be verified. Please sign in again.' });
+      }
+      // Opposites is available to every account. This shares the existing Vercel function and bearer-token check.
+      if (exercise === 'opposites') {
+        if (data.user.is_anonymous) return res.status(401).json({ error: 'Please sign in to access Opposites.' });
+        return res.status(200).json({ userId: data.user.id, entries: OPPOSITES });
       }
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
@@ -10729,7 +10735,7 @@ export function createWordFamiliesHandler({ supabase }) {
         return res.status(403).json({ error: `${exerciseName} is included with ePeak+.` });
       }
       // Share the existing function to stay within Vercel's function limit.
-      if (writingPractice) {
+      if (exercise === 'writingpractice') {
         return res.status(200).json({
           userId: data.user.id,
           editor: `<label for="writing-draft">Your draft</label>

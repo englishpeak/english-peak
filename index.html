@@ -14,6 +14,7 @@
 <title>ePeak</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles/brand-tokens.css">
+<link rel="stylesheet" href="/opposites/styles.css">
 <style>
 /* ── RESET & VARS ── */
 :root{--navy:#0D3B6F;--purple:#470074;--ink:#1A1A2E;--sky:#4A90D9;--bg:#F7F8FC;--border:rgba(13,59,111,0.12);--green:#1a7a4a;--gold:#C9A84C;--sidebar:240px;}
@@ -353,6 +354,10 @@ body.download-preview-lock{overflow:hidden}
 
     <div class="section-header" id="new-practice-section"><h2>New Practice</h2><p>Fresh member-only practice</p></div>
     <div class="cards-grid">
+      <a class="ex-card" id="card-opposites" href="/opposites" onclick="openOpposites(event)">
+        <div class="card-header"><div class="card-icon blue" aria-hidden="true">↔</div><div class="card-access access-locked" id="access-opposites">Free Account · ePeak+</div></div>
+        <div class="card-body"><div class="card-title">Opposites</div><div class="card-desc">Choose or spell the opposite of an English word.</div><div class="card-meta"><span class="meta-item">50 word pairs</span><span class="meta-item">Easy · Hard</span></div><span class="card-btn btn-locked" id="btn-opposites">🔐 Sign in to access</span></div>
+      </a>
       <a class="ex-card spelling-bee-card" href="/?exercise=spelling-bee" onpointerenter="prepareSpellingBeeFrame()" onfocus="prepareSpellingBeeFrame()" onclick="openSpellingBee(event)">
         <div class="card-header"><div class="card-icon blue" aria-hidden="true">🐝</div><div class="card-access access-free">Free Account · ePeak+</div></div>
         <div class="card-body"><div class="card-title">Spelling Bee</div><div class="card-desc">Listen to English words and practice spelling them at your level.</div><div class="card-meta"><span class="meta-item">A1–C2</span></div><span class="card-btn btn-open">Start Practice →</span></div>
@@ -614,6 +619,55 @@ body.download-preview-lock{overflow:hidden}
     <div class="exercise-topbar"><button class="back-btn" type="button" onclick="showNewPractice()">← Dashboard</button></div>
     <iframe class="exercise-frame" id="frame-spelling-bee" src="about:blank" title="Spelling Bee"></iframe>
   </div>
+
+  <section class="exercise-screen" id="exercise-opposites" aria-labelledby="topbarTitle">
+    <div class="opposites-content ep-brand-scope">
+      <button class="back-btn" type="button" onclick="showNewPractice()">← Dashboard</button>
+      <div class="ep-card opposites-access" id="opposites-access-panel">
+        <p id="opposites-access-message" role="status">Opening Opposites…</p>
+        <button class="ep-btn-primary" id="opposites-sign-in" type="button" onclick="showAuthModal('login')" hidden>Sign in</button>
+        <button class="ep-btn-primary" id="opposites-retry-access" type="button" onclick="retryOppositesAccess()" hidden>Try Again</button>
+      </div>
+      <div id="opposites-practice" hidden></div>
+      <template id="opposites-template">
+        <div class="opposites-modes" role="group" aria-label="Difficulty">
+          <button type="button" data-mode="easy" aria-pressed="true">Easy</button>
+          <button type="button" data-mode="hard" aria-pressed="false">Hard</button>
+        </div>
+        <div class="ep-card opposites-round" id="opposites-round">
+          <div class="opposites-tally">
+            <span id="opposites-question-number"></span>
+            <span id="opposites-score"></span>
+          </div>
+          <progress id="opposites-progress" value="0" max="10" aria-label="Questions answered"></progress>
+          <p class="opposites-prompt" id="opposites-prompt">What is the opposite of…</p>
+          <h1 class="opposites-word" id="opposites-word" lang="en" tabindex="-1"></h1>
+          <div class="opposites-options" id="opposites-options" role="group" aria-labelledby="opposites-prompt opposites-word"></div>
+          <form class="opposites-form" id="opposites-form" autocomplete="off" hidden>
+            <label id="opposites-answer-label" for="opposites-answer"></label>
+            <input id="opposites-answer" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off"
+              spellcheck="false" enterkeyhint="done" aria-describedby="opposites-word" required>
+            <button class="ep-btn-primary" id="opposites-check" type="submit">Check Answer</button>
+          </form>
+          <p class="opposites-feedback" id="opposites-feedback" role="status" aria-atomic="true"></p>
+          <button class="ep-btn-primary" id="opposites-next" type="button" hidden>Next Word</button>
+        </div>
+        <div class="ep-card opposites-summary" id="opposites-summary" hidden>
+          <h1 class="ep-heading" id="opposites-summary-title" tabindex="-1">Round complete</h1>
+          <p class="opposites-final-score" id="opposites-final-score"></p>
+          <p id="opposites-accuracy"></p>
+          <div class="opposites-review" id="opposites-review" hidden>
+            <h2>Words to review</h2>
+            <ul id="opposites-mistakes"></ul>
+          </div>
+          <div class="opposites-actions">
+            <button class="ep-btn-primary" id="opposites-play-again" type="button">Play Again</button>
+            <button class="back-btn" id="opposites-retry-mistakes" type="button" hidden>Retry Mistakes</button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
 
   <!-- ═══ TOEFL DICTIONARY (iframe) ═══ -->
   <div class="exercise-screen" id="exercise-toefl-dictionary">
@@ -1122,6 +1176,7 @@ window.addEventListener('message', async function(e) {
 let _currentUser = null;
 let _currentProfile = null;
 let spellingBeeSignInPending = false;
+let oppositesAccess = null;
 const initialSession = sb.auth.getSession();
 
 // Init auth state on load
@@ -1133,6 +1188,8 @@ const initialSession = sb.auth.getSession();
     if (sessionData && sessionData.session && sessionData.session.user) {
       _currentUser = sessionData.session.user;
       if (returnToSpellingBeeAfterGoogle()) openSpellingBee();
+      if (consumePracticeReturn('ep-opposites-return')) openOpposites();
+      updateOppositesAccess(sessionData.session);
       await loadProfile();
     } else {
       updateUIForVisitor();
@@ -1155,6 +1212,7 @@ const initialSession = sb.auth.getSession();
           updateToeflDictionaryCard();
         }
         _currentUser = session.user;
+        updateOppositesAccess(session);
         await loadProfile();
       }
     } else if (event === 'SIGNED_OUT') {
@@ -1246,6 +1304,7 @@ function updateUIForUser() {
 }
 
 function updateUIForVisitor() {
+  updateOppositesAccess();
   if (document.getElementById('exercise-spelling-bee').classList.contains('active')) showNewPractice();
   resetSpellingBeeFrame();
   notifyListenWriteAccess();
@@ -1539,9 +1598,13 @@ async function doForgotPassword() {
 }
 
 function returnToSpellingBeeAfterGoogle() {
+  return consumePracticeReturn('ep-spelling-bee-return');
+}
+
+function consumePracticeReturn(key) {
   try {
-    var expires = Number(sessionStorage.getItem('ep-spelling-bee-return'));
-    sessionStorage.removeItem('ep-spelling-bee-return');
+    var expires = Number(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
     return expires > Date.now();
   } catch {
     return false;
@@ -1549,15 +1612,15 @@ function returnToSpellingBeeAfterGoogle() {
 }
 
 async function signInGoogle() {
-  var returnToBee = spellingBeeSignInPending;
-  if (returnToBee) {
-    try { sessionStorage.setItem('ep-spelling-bee-return', Date.now() + 15 * 60 * 1000); } catch {}
+  var returnKey = spellingBeeSignInPending ? 'ep-spelling-bee-return' : isOppositesRoute() ? 'ep-opposites-return' : null;
+  if (returnKey) {
+    try { sessionStorage.setItem(returnKey, Date.now() + 15 * 60 * 1000); } catch {}
   }
   var result = await sb.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo: 'https://epeak.app/' }
   });
-  if (returnToBee && result.error) returnToSpellingBeeAfterGoogle();
+  if (returnKey && result.error) consumePracticeReturn(returnKey);
 }
 
 // Override showModal to show auth if not logged in
@@ -1797,7 +1860,7 @@ function updateListeningCard(c, isFullAccess) {
 
 // ═══ NAVIGATION ═══
 function showDashboard() {
-  if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute()) history.pushState({}, '', '/');
+  if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-dashboard').classList.add('active');
   document.getElementById('topbarTitle').textContent='';
@@ -1806,7 +1869,7 @@ function showDashboard() {
 }
 
 async function showDownloads() {
-  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute()) history.pushState({}, '', '/');
+  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-downloads').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -1991,6 +2054,93 @@ function showNewPractice() {
     if(section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 40);
 }
+
+function isOppositesRoute() {
+  return /^\/opposites\/?$/.test(window.location.pathname);
+}
+
+function openOpposites(event) {
+  if (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+  }
+  var screen = document.getElementById('exercise-opposites');
+  document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
+  screen.classList.add('active');
+  document.getElementById('topbarTitle').textContent = 'Opposites';
+  document.getElementById('topbarSub').textContent = '';
+  if (!isOppositesRoute()) history.pushState({exercise:'opposites'}, '', '/opposites');
+  closeMobileSidebar();
+  window.scrollTo(0, 0);
+  initialSession.catch(() => {}).then(() => updateOppositesAccess());
+}
+
+function showOppositesStatus(status) {
+  var messages = {
+    loading: 'Opening Opposites…',
+    signIn: 'Sign in with a free account or ePeak+ to practise opposites.',
+    error: 'Opposites could not load. Please try again.',
+  };
+  document.getElementById('opposites-access-panel').hidden = status === 'ready';
+  document.getElementById('opposites-access-message').textContent = messages[status] || '';
+  document.getElementById('opposites-sign-in').hidden = status !== 'signIn';
+  document.getElementById('opposites-retry-access').hidden = status !== 'error';
+  document.getElementById('opposites-practice').hidden = status !== 'ready';
+}
+
+function clearOppositesAccess() {
+  oppositesAccess?.controller.abort();
+  oppositesAccess = null;
+  document.getElementById('opposites-practice').replaceChildren();
+  showOppositesStatus('loading');
+}
+
+function retryOppositesAccess() {
+  clearOppositesAccess();
+  updateOppositesAccess();
+}
+
+function updateOppositesAccess(session) {
+  var userId = _currentUser?.is_anonymous ? null : _currentUser?.id;
+  var button = document.getElementById('btn-opposites');
+  document.getElementById('access-opposites').className = 'card-access ' + (userId ? 'access-free' : 'access-locked');
+  button.className = 'card-btn ' + (userId ? 'btn-open' : 'btn-locked');
+  button.textContent = userId ? 'Start Practice →' : '🔐 Sign in to access';
+  if (oppositesAccess && (oppositesAccess.userId !== userId || (oppositesAccess.signInRequired && session?.access_token))) {
+    clearOppositesAccess();
+  }
+  if (!document.getElementById('exercise-opposites').classList.contains('active')) return;
+  if (!userId) { showOppositesStatus('signIn'); return; }
+  if (!oppositesAccess) verifyOppositesAccess(userId, session?.access_token);
+}
+
+async function verifyOppositesAccess(userId, token) {
+  var controller = new AbortController();
+  var access = { userId, controller, signInRequired: false };
+  oppositesAccess = access;
+  showOppositesStatus('loading');
+  try {
+    var headers = token ? { Authorization: 'Bearer ' + token } : await getAuthHeaders();
+    var response = await fetch('/api/opposites', { headers, cache: 'no-store', signal: controller.signal });
+    if (controller.signal.aborted) return;
+    if (response.status === 401) {
+      access.signInRequired = true;
+      showOppositesStatus('signIn');
+      return;
+    }
+    if (!response.ok) throw new Error('Could not load Opposites');
+    var [payload, { mountOpposites, SESSION_SIZE }] = await Promise.all([response.json(), import('/opposites/practice.js')]);
+    if (controller.signal.aborted) return;
+    if (payload.userId !== userId || !Array.isArray(payload.entries) || payload.entries.length < SESSION_SIZE) {
+      throw new Error('Invalid Opposites response');
+    }
+    mountOpposites(document.getElementById('opposites-practice'), payload.entries);
+    showOppositesStatus('ready');
+  } catch (error) {
+    if (!controller.signal.aborted) showOppositesStatus('error');
+  }
+}
+
 function requestSpellingBeeSignIn(tab) {
   spellingBeeSignInPending = true;
   showAuthModal(tab || 'login');
@@ -2317,7 +2467,7 @@ var _progressData = []; // full unfiltered list
 var _progressFilter = 'all';
 
 async function showProgress() {
-  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute()) history.pushState({}, '', '/');
+  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-progress').classList.add('active');
   // update sidebar active state
@@ -2335,7 +2485,7 @@ async function showProgress() {
 async function showProfile() {
   if (/^\/idioms\/?$/.test(window.location.pathname)) history.pushState({}, '', '/');
   if (!_currentUser) { showAuthModal('login'); return; }
-  if (isDebatesRoute()) history.pushState({}, '', '/');
+  if (isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-profile').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -3160,6 +3310,7 @@ checkHamburger();
 // Waits for auth session to resolve before opening, so tier-based locks are correct
 (function() {
   if (isDebatesRoute()) { openDebates(); return; }
+  if (isOppositesRoute()) { openOpposites(); return; }
   var params = new URLSearchParams(window.location.search);
   var exercise = params.get('exercise') || (/^\/idioms\/?$/.test(window.location.pathname) ? 'idioms' : null);
   if (!exercise) return;
@@ -3203,7 +3354,8 @@ checkHamburger();
 window.addEventListener('popstate', function() {
   if (/^\/idioms\/?$/.test(window.location.pathname)) openIdioms();
   else if (isDebatesRoute()) openDebates();
-  else if (document.getElementById('exercise-idioms').classList.contains('active') || document.getElementById('exercise-debates').classList.contains('active')) showDashboard();
+  else if (isOppositesRoute()) openOpposites();
+  else if (['idioms', 'debates', 'opposites'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) showDashboard();
 });
 
 // ═══ EXERCISE MODULES ═══

@@ -11,9 +11,11 @@ test('New Practice contains Idioms Lessons and TOEFL Dictionary; General English
   const html = read('../index.html');
   const newPractice = html.slice(html.indexOf('id="new-practice-section"'), html.indexOf('<h2>Free Exercises</h2>'));
   const general = html.slice(html.indexOf('<h2>General English</h2>'), html.indexOf('<h2>Business</h2>'));
-  assert.equal((newPractice.match(/class="ex-card"/g) || []).length, 2);
-  assert.match(newPractice, /Idioms Lessons/);
-  assert.match(newPractice, /TOEFL Dictionary/);
+  for (const handler of ['openIdioms', 'openToeflDictionary']) {
+    const entry = `onclick="${handler}()"`;
+    assert.equal(html.split(entry).length - 1, 1);
+    assert.ok(newPractice.includes(entry));
+  }
   assert.match(html, /id="exercise-idioms"/);
   assert.match(html, /id="frame-idioms" title="Idioms Lessons"/);
   for (const handler of ['openCollocations', 'openListenAndWrite', 'openWordFamilies']) {

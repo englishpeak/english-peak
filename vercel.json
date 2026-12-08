@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/opposites", "destination": "/index.html" },
+    { "source": "/opposites/", "destination": "/index.html" },
+    { "source": "/api/opposites", "destination": "/api/word-families?exercise=opposites" },
     { "source": "/writingpractice", "destination": "/writingpractice/index.html" },
     { "source": "/writingpractice/", "destination": "/writingpractice/index.html" },
     { "source": "/api/writingpractice", "destination": "/api/word-families?exercise=writingpractice" },
