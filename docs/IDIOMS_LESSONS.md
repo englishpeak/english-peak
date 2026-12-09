@@ -2,7 +2,7 @@
 
 `/idioms` opens the shared platform shell, including the sidebar and global
 header, and mounts `/idioms/index.html?embedded=1` in its exercise iframe.
-The main dashboard opens it from New Practice without leaving the app.
+The main dashboard opens it from General English without leaving the app.
 The lesson document has no separate top bar. Direct lesson links such as
 `/idioms?lesson=1` also open in this shell. Authentication continues to use the
 existing Supabase project and `ep-auth-token` session.
