@@ -1,6 +1,7 @@
 import {
-  changeChannel, classCount, contactDestination, escapeHtml, faqAnswer, loadPortraits, money, paragraphs, paypalFee,
-  pricingDisclaimer, pricingModel, pricingTable, readSection, readSettings, teacherPortrait, tuition, webUrl
+  changeChannel, classCount, contactDestination, defaultCasualPhotoPath, escapeHtml, faqAnswer, initials, loadPortraits,
+  money, paragraphs, paypalFee, photoSource, pricingDisclaimer, pricingModel, pricingTable, readSection, readSettings,
+  teacherPortrait, tuition, webUrl
 } from './data.js';
 
 const courseIcons = {
@@ -183,17 +184,43 @@ function renderContact(settings, logoUrl, destination) {
       '<p lang="en">Speak the right way.</p></div></div></section>';
 }
 
-function openTeacher(dialog, teacher) {
+function loadProfilePhoto(placeholder, teacher) {
+  const casual = photoSource(teacher.casual_photo_path) || defaultCasualPhotoPath(teacher.slug);
+  const professional = photoSource(teacher.photo_path);
+  const source = casual || professional;
+  if (!source) return;
+
+  const image = new Image(360, 360);
+  image.alt = 'Retrato de ' + teacher.display_name;
+  image.decoding = 'async';
+  image.addEventListener('load', () => {
+    image.classList.add('is-loaded');
+    placeholder.append(image);
+  }, { once: true });
+  image.addEventListener('error', () => {
+    if (professional && professional !== source && placeholder.closest('dialog[open]')) {
+      image.src = professional;
+    }
+  }, { once: true });
+  image.src = source;
+}
+
+function openTeacher(dialog, teacher, opener) {
   const details = Object.entries(personalityFields).filter(([field]) => teacher[field]).map(([field, label]) =>
     '<div><dt>' + label + '</dt><dd lang="en">' + escapeHtml(teacher[field]) + '</dd></div>'
   );
+  const information = paragraphs(teacher.biography) +
+    (teacher.specialisations ? '<h3>Especialidades</h3>' + paragraphs(teacher.specialisations) : '') +
+    (details.length ? '<dl>' + details.join('') + '</dl>' : '');
   dialog.innerHTML = '<div class="ep-school-dialog-heading"><div><h2 id="englishpeak-profile-title">' +
     escapeHtml(teacher.display_name) + '</h2><p lang="en">' + escapeHtml(teacher.academic_title) + '</p></div>' +
     '<form method="dialog"><button class="ep-school-close" aria-label="Cerrar perfil" autofocus>×</button></form></div>' +
-    paragraphs(teacher.biography) +
-    (teacher.specialisations ? '<h3>Especialidades</h3>' + paragraphs(teacher.specialisations) : '') +
-    (details.length ? '<dl>' + details.join('') + '</dl>' : '<p>No hay más información disponible.</p>');
+    '<div class="ep-school-dialog-body" tabindex="0"><div class="ep-portrait ep-school-dialog-photo">' +
+      '<span aria-hidden="true">' + escapeHtml(initials(teacher.display_name)) + '</span></div>' +
+      '<div class="ep-school-dialog-info">' + (information || '<p>No hay más información disponible.</p>') + '</div></div>';
   dialog.showModal();
+  dialog.addEventListener('close', () => opener.focus({ preventScroll: true }), { once: true });
+  loadProfilePhoto(dialog.querySelector('.ep-school-dialog-photo'), teacher);
 }
 
 function scrollToSection(section, smooth) {
@@ -308,7 +335,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
     const profile = event.target.closest('[data-teacher]');
     if (profile) {
       const teacher = teachers.find(item => item.id === profile.dataset.teacher);
-      if (teacher) openTeacher(root.querySelector('dialog'), teacher);
+      if (teacher) openTeacher(root.querySelector('dialog'), teacher, profile);
       return;
     }
 

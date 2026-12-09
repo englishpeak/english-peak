@@ -418,28 +418,57 @@
 .ep-school-contact-status { margin-top: 13px; color: #eff1fa; font-size: .94rem; }
 
 .ep-school-dialog {
+  --dialog-padding: clamp(18px, 4vw, 34px);
   inset: 0;
   margin: auto;
-  width: min(90vw, 540px);
+  width: min(92vw, 860px);
   max-height: 85vh;
-  overflow: auto;
-  padding: clamp(19px, 4vw, 34px);
+  max-height: 85dvh;
+  overflow: hidden;
+  padding: 0;
   border: 1px solid var(--school-rule);
   border-radius: 8px;
   background: white;
   color: var(--ep-ink);
 }
+.ep-school-dialog[open] { display: flex; flex-direction: column; }
 .ep-school-dialog::backdrop { background: #08163099; }
-.ep-school-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.ep-school-dialog-heading {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--dialog-padding) var(--dialog-padding) 18px;
+}
+.ep-school-dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 30px);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--dialog-padding) var(--dialog-padding);
+}
+.ep-school-dialog-body:focus-visible { outline: 3px solid #6552a7; outline-offset: -4px; }
+.ep-school-dialog-photo { width: auto; justify-self: stretch; aspect-ratio: 1 / 1; }
 .ep-school-dialog h2 { font-size: clamp(2rem, 5vw, 3.35rem); }
 .ep-school-dialog h3 { margin-top: 16px; }
 .ep-school-dialog dl { margin-top: 17px; }
+.ep-school-dialog-info > :first-child { margin-top: 0; }
 .ep-school-dialog dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; border-top: 1px solid var(--school-rule); padding-block: 9px; overflow-wrap: anywhere; }
 .ep-school-dialog dt { color: var(--school-blue); font-weight: 600; }
-.ep-school-close { width: 40px; height: 40px; background: var(--school-paper); border: 1px solid var(--school-rule); border-radius: 4px; color: var(--school-blue); font-size: 1.55rem; cursor: pointer; }
+.ep-school-close { width: 44px; height: 44px; background: var(--school-paper); border: 1px solid var(--school-rule); border-radius: 4px; color: var(--school-blue); font-size: 1.55rem; cursor: pointer; }
 .ep-school-state { width: min(100%, 1260px); margin-inline: auto; padding: 55px var(--school-gutter); }
 .ep-school-state h1 { font-size: 3rem; margin-bottom: 14px; }
 .ep-school-state .ep-school-button { margin-top: 14px; }
+
+@media (max-width: 640px) {
+  .ep-school-dialog-body { display: flex; flex-direction: column; align-items: stretch; }
+  .ep-school-dialog-photo { flex: none; width: min(100%, 300px); align-self: center; }
+  .ep-school-dialog-info { flex: none; }
+}
 
 @container ep-school (max-width: 900px) {
   .ep-school-courses,

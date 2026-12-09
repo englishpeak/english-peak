@@ -1,5 +1,5 @@
 import {
-  changeChannel, emailAddress, escapeHtml, faqAnswer, loadPortraits, paragraphs, photoSource, pricingDisclaimer,
+  changeChannel, defaultCasualPhotoPath, emailAddress, escapeHtml, faqAnswer, loadPortraits, paragraphs, photoSource, pricingDisclaimer,
   pricingModel, pricingTable, queryData, readSection, readSettings, saveRecord, sections, teacherPortrait, webUrl
 } from './data.js';
 
@@ -75,6 +75,7 @@ const collections = {
       field('academic_title', 'Academic title', 'text', required),
       field('experience_years', 'Years of experience', 'number', { ...integer, max: 32767 }),
       field('photo_path', 'Photo path', 'text', { help: 'Enter a site path beginning with / or an absolute web URL.' }),
+      field('casual_photo_path', 'Casual photo path', 'text', { help: 'Leave blank to use the suggested path. Enter a site path beginning with / or an absolute web URL to override it.' }),
       field('biography', 'Biography', 'textarea'),
       field('specialisations', 'Teaching specialisations', 'textarea'),
       field('favourite_artist', 'Favourite band or artist'),
@@ -168,6 +169,10 @@ function readFields(form, fields) {
     if (mandatory && !value) throw new Error(label + ' is required.');
     return [name, value || null];
   }));
+}
+
+function suggestCasualPhotoPath(form) {
+  form.elements.casual_photo_path.placeholder = defaultCasualPhotoPath(form.elements.slug.value.trim());
 }
 
 function editorFields(section, record) {
@@ -363,6 +368,7 @@ export function mountEnglishPeakAdmin(root, client) {
       '</div><p class="ep-admin-notice" role="alert"></p><div class="ep-admin-dialog-actions">' +
       '<button type="button" class="btn btn-ghost" data-close>Cancel</button>' +
       '<button class="btn btn-primary">Save ' + collection.singular + '</button></div></form>';
+    if (section === 'teachers') suggestCasualPhotoPath(dialog.querySelector('form'));
     dialog.showModal();
   }
 
@@ -409,10 +415,13 @@ export function mountEnglishPeakAdmin(root, client) {
     const section = form.dataset.editor;
     const values = readFields(form, editorFields(section, editedRow));
     const editingId = editedRow?.id;
-    if (section === 'teachers' && values.photo_path) {
-      const path = photoSource(values.photo_path);
-      if (!path) throw new Error('Enter a site path beginning with / or a valid HTTP or HTTPS URL.');
-      values.photo_path = path;
+    if (section === 'teachers') {
+      for (const field of ['photo_path', 'casual_photo_path']) {
+        if (!values[field]) continue;
+        const path = photoSource(values[field]);
+        if (!path) throw new Error('Enter a site path beginning with / or a valid HTTP or HTTPS URL for each photo.');
+        values[field] = path;
+      }
     }
     if (section === 'faqs' && values.answer === null) values.answer = '';
     const id = await saveCollection(section, values, editingId);
@@ -489,6 +498,7 @@ export function mountEnglishPeakAdmin(root, client) {
   }, { signal });
 
   root.addEventListener('input', event => {
+    if (event.target.matches('[data-editor="teachers"] input[name="slug"]')) suggestCasualPhotoPath(event.target.form);
     if (event.target.closest('[data-config="pricing"]')) showPreview();
   }, { signal });
 

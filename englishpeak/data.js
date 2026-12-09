@@ -10,7 +10,7 @@ const settingsColumns = [
 export const sections = {
   teachers: {
     table: 'english_peak_teachers',
-    columns: 'id,slug,display_name,academic_title,experience_years,biography,specialisations,photo_path,favourite_artist,favourite_colour,favourite_snack,pineapple_answer,favourite_word,pronunciation,display_order,is_active'
+    columns: 'id,slug,display_name,academic_title,experience_years,biography,specialisations,photo_path,casual_photo_path,favourite_artist,favourite_colour,favourite_snack,pineapple_answer,favourite_word,pronunciation,display_order,is_active'
   },
   courses: {
     table: 'english_peak_courses',
@@ -176,6 +176,12 @@ export function webUrl(value) {
 export function photoSource(value) {
   if (!value || /[\s\\\p{Cc}]/u.test(value)) return '';
   return /^\/[^/]/.test(value) ? value : webUrl(value);
+}
+
+export function defaultCasualPhotoPath(slug) {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug ?? '')
+    ? '/images/englishpeak/teachers/casualpics/' + slug + '.jpg'
+    : '';
 }
 
 export function emailAddress(value) {
