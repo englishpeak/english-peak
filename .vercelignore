@@ -9,3 +9,4 @@ supabase/migrations/*_english_peak_public_school.sql
 supabase/migrations/*_english_peak_phase_2.sql
 supabase/migrations/*_english_peak_casual_teacher_photos.sql
 supabase/migrations/*_english_peak_contact.sql
+supabase/migrations/*_english_peak_course_thumbnails.sql

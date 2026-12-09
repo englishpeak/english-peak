@@ -16,7 +16,7 @@ export const sections = {
   },
   courses: {
     table: 'english_peak_courses',
-    columns: 'id,slug,title,description,audience,display_order,is_active'
+    columns: 'id,slug,title,description,audience,thumbnail_path,display_order,is_active'
   },
   faqs: {
     table: 'english_peak_faqs',
@@ -221,18 +221,20 @@ export function teacherPortrait(teacher, thumbnail = false) {
     '</span>';
 }
 
+export function showLoadedImage(image) {
+  const show = () => image.classList.add('is-loaded');
+  const remove = () => image.remove();
+  if (image.complete) {
+    if (image.naturalWidth) show();
+    else remove();
+  } else {
+    image.addEventListener('load', show, { once: true });
+    image.addEventListener('error', remove, { once: true });
+  }
+}
+
 export function loadPortraits(root) {
-  root.querySelectorAll('.ep-portrait img').forEach(image => {
-    const show = () => image.classList.add('is-loaded');
-    const remove = () => image.remove();
-    if (image.complete) {
-      if (image.naturalWidth) show();
-      else remove();
-    } else {
-      image.addEventListener('load', show, { once: true });
-      image.addEventListener('error', remove, { once: true });
-    }
-  });
+  root.querySelectorAll('.ep-portrait img').forEach(showLoadedImage);
 }
 
 export function pricingTable(pricing, pairs = false) {

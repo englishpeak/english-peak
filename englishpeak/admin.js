@@ -1,6 +1,6 @@
 import {
   changeChannel, defaultCasualPhotoPath, emailAddress, escapeHtml, faqAnswer, loadPortraits, paragraphs, photoSource, pricingDisclaimer,
-  pricingModel, pricingTable, queryData, readSection, readSettings, saveRecord, sections, teacherPortrait, webUrl
+  pricingModel, pricingTable, queryData, readSection, readSettings, saveRecord, sections, showLoadedImage, teacherPortrait, webUrl
 } from './data.js';
 import { internationalNumber, socialPlatforms, socialProfileUrl } from './contact.js';
 import { mountContactInbox } from './contact-inbox.js';
@@ -107,6 +107,7 @@ const collections = {
       field('title', 'Course title', 'text', required),
       field('description', 'Course description', 'textarea', required),
       field('audience', 'Audience or proficiency level'),
+      field('thumbnail_path', 'Thumbnail image path', 'text', { help: 'Use a site path beginning with / or an HTTP or HTTPS URL.' }),
       displayOrder, visibility('Available')
     ]
   },
@@ -188,6 +189,18 @@ function readFields(form, fields) {
 
 function suggestCasualPhotoPath(form) {
   form.elements.casual_photo_path.placeholder = defaultCasualPhotoPath(form.elements.slug.value.trim());
+}
+
+function updateCourseThumbnailPreview(form) {
+  const source = photoSource(form.elements.thumbnail_path.value.trim());
+  const preview = form.querySelector('.ep-admin-course-thumbnail');
+  preview.replaceChildren();
+  if (!source) return;
+  const image = new Image();
+  image.alt = 'Course thumbnail preview';
+  image.src = source;
+  preview.append(image);
+  showLoadedImage(image);
 }
 
 function editorFields(section, record) {
@@ -393,10 +406,12 @@ export function mountEnglishPeakAdmin(root, client) {
     dialog.innerHTML = '<h3 id="ep-admin-editor-title">' + (row ? 'Edit ' : 'Add ') + collection.singular + '</h3>' +
       automaticAnswer + '<form data-editor="' + section + '"><div class="ep-admin-fields">' +
       editorFields(section, row).map(definition => renderField(definition, data)).join('') +
-      '</div><p class="ep-admin-notice" role="alert"></p><div class="ep-admin-dialog-actions">' +
+      '</div>' + (section === 'courses' ? '<div class="ep-admin-course-thumbnail"></div>' : '') +
+      '<p class="ep-admin-notice" role="alert"></p><div class="ep-admin-dialog-actions">' +
       '<button type="button" class="btn btn-ghost" data-close>Cancel</button>' +
       '<button class="btn btn-primary">Save ' + collection.singular + '</button></div></form>';
     if (section === 'teachers') suggestCasualPhotoPath(dialog.querySelector('form'));
+    if (section === 'courses') updateCourseThumbnailPreview(dialog.querySelector('form'));
     dialog.showModal();
   }
 
@@ -462,6 +477,11 @@ export function mountEnglishPeakAdmin(root, client) {
         if (!path) throw new Error('Enter a site path beginning with / or a valid HTTP or HTTPS URL for each photo.');
         values[field] = path;
       }
+    }
+    if (section === 'courses' && values.thumbnail_path) {
+      const path = photoSource(values.thumbnail_path);
+      if (!path) throw new Error('Enter a site path beginning with / or a valid HTTP or HTTPS URL for the thumbnail.');
+      values.thumbnail_path = path;
     }
     if (section === 'faqs' && values.answer === null) values.answer = '';
     const id = await saveCollection(section, values, editingId);
@@ -539,6 +559,7 @@ export function mountEnglishPeakAdmin(root, client) {
 
   root.addEventListener('input', event => {
     if (event.target.matches('[data-editor="teachers"] input[name="slug"]')) suggestCasualPhotoPath(event.target.form);
+    if (event.target.matches('[data-editor="courses"] input[name="thumbnail_path"]')) updateCourseThumbnailPreview(event.target.form);
     if (event.target.closest('[data-config="pricing"]')) showPreview();
   }, { signal });
 
