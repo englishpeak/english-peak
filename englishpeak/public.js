@@ -3,6 +3,7 @@ import {
   money, paragraphs, paymentSurchargeNotice, photoSource, pricingDisclaimer, pricingModel, pricingTable, readSection,
   readSettings, teacherPortrait, tuition, webUrl
 } from './data.js';
+import { renderSchoolFooter, submitSchoolContact } from './footer.js';
 
 const courseIcons = {
   'general-english': '<path d="M12 6a8 8 0 0 0-9-1v14a8 8 0 0 1 9 1 8 8 0 0 1 9-1V5a8 8 0 0 0-9 1Zm0 0v14"/>',
@@ -96,7 +97,7 @@ function action(label, href, variant = 'primary') {
 }
 
 function contactAction(label, destination) {
-  return action(label, destination || '#englishpeak-contact');
+  return action(label, destination || '#contacto');
 }
 
 function renderHero(settings, destination) {
@@ -237,12 +238,8 @@ function renderContact(settings, destination) {
     '<div class="ep-school-wrap ep-school-hero-grid"><div>' +
       '<h2 id="englishpeak-contact-heading">' + escapeHtml(settings.final_heading) + '</h2>' +
       '<div class="ep-school-intro">' + paragraphs(settings.final_description) + '</div>' +
-      '<div class="ep-school-actions">' +
-        (destination ? contactAction(settings.primary_cta_label, destination) :
-          '<button class="ep-school-button ep-school-button--primary" type="button" disabled>' +
-          escapeHtml(settings.primary_cta_label) + '</button>') +
+      '<div class="ep-school-actions">' + contactAction(settings.primary_cta_label, destination) +
         (settings.show_pricing ? action(settings.pricing_cta_label, '#englishpeak-pricing', 'outline') : '') + '</div>' +
-      (destination ? '' : '<p class="ep-school-contact-status">La agenda en línea aún no está disponible.</p>') +
     '</div><div class="ep-school-contact-brand">' + schoolLogo +
       '<p lang="en">Speak the right way.</p></div></div></section>';
 }
@@ -298,6 +295,7 @@ function scrollToSection(section, smooth) {
 export function mountEnglishPeak(root, { client, logoUrl }) {
   let request;
   let snapshot;
+  let contactForm;
   let teachers = [];
   let pricing;
   const selection = { currency: 'MXN', frequency: null, format: 'individual' };
@@ -362,12 +360,17 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       if (!pricing.frequencies.includes(selection.frequency)) selection.frequency = pricing.min;
       if (!pricing.formats.includes(selection.format)) selection.format = pricing.formats[0];
       const destination = contactDestination(settings);
+      const focused = contactForm?.contains(document.activeElement) ? document.activeElement : null;
       root.innerHTML = renderHero(settings, destination) +
         renderCourses(courses) + renderProgramme(settings) +
         (settings.show_pricing ? renderPricing(settings, pricing, selection, destination) : '') +
         (settings.show_team ? renderTeam(teachers) : '') + renderFaqs(faqs, settings, pricing) +
-        renderTestimonials(testimonials) + renderContact(settings, destination) +
+        renderTestimonials(testimonials) + renderContact(settings, destination) + renderSchoolFooter(settings) +
         '<dialog class="ep-school-dialog" aria-labelledby="englishpeak-profile-title"></dialog>';
+      const newForm = root.querySelector('[data-school-contact]');
+      if (contactForm) newForm.replaceWith(contactForm);
+      else contactForm = newForm;
+      focused?.focus({ preventScroll: true });
       useSchoolLogoFallback(root, logoUrl);
       loadPortraits(root);
       const calculator = root.querySelector('.ep-school-calculator');
@@ -390,7 +393,10 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
   }, { signal });
 
   root.addEventListener('submit', event => {
-    if (event.target.matches('.ep-school-calculator')) event.preventDefault();
+    if (event.target.matches('[data-school-contact]')) {
+      event.preventDefault();
+      submitSchoolContact(event.target, signal);
+    } else if (event.target.matches('.ep-school-calculator')) event.preventDefault();
   }, { signal });
 
   root.addEventListener('click', event => {
@@ -412,7 +418,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       return;
     }
 
-    const link = event.target.closest('a[href^="#englishpeak-"]');
+    const link = event.target.closest('a[href^="#englishpeak-"], a[href="#contacto"]');
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const section = document.getElementById(link.hash.slice(1));
     if (!section || !root.contains(section)) return;

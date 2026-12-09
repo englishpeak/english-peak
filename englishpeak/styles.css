@@ -415,7 +415,70 @@
 
 .ep-school-contact { background: var(--school-blue); color: white; padding-block: clamp(44px, 6.5cqi, 83px); }
 .ep-school-contact .ep-school-intro { color: #eff1fa; }
-.ep-school-contact-status { margin-top: 13px; color: #eff1fa; font-size: .94rem; }
+
+.ep-school-footer {
+  padding-block: clamp(40px, 6cqi, 72px) 24px;
+  color: white;
+  background: linear-gradient(116deg, var(--school-blue) 32%, #261756 75%, var(--school-purple));
+}
+.ep-school-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(30px, 7cqi, 100px);
+}
+.ep-school-footer h2 {
+  color: white;
+  font-size: clamp(2.35rem, 4.1cqi, 3.8rem);
+  margin-bottom: 12px;
+}
+.ep-school-footer-slogan { font: 600 clamp(1.5rem, 2.5cqi, 2.25rem)/1.15 var(--ep-font-serif); }
+.ep-school-footer-identity > p:last-of-type, .ep-school-footer section > p { color: #f0eff8; }
+.ep-school-social-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+.ep-school-social-links a, .ep-school-footer-whatsapp {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: white;
+}
+.ep-school-social-links a { width: 44px; justify-content: center; }
+.ep-school-social-links a:hover { opacity: .76; }
+.ep-school-footer-whatsapp { margin-top: 6px; text-underline-offset: .22em; }
+.ep-school-footer-whatsapp:hover { text-decoration-thickness: 2px; }
+.ep-school-footer :is(a, button, input, textarea):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+.ep-school-contact-form { margin-top: 18px; }
+.ep-school-contact-form fieldset { min-width: 0; border: 0; }
+.ep-school-contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ep-school-contact-wide { grid-column: 1 / -1; }
+.ep-school-contact-fields label { display: grid; gap: 5px; font-weight: 600; }
+.ep-school-contact-fields :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #ffffff6b;
+  border-radius: 4px;
+  color: var(--school-blue);
+  background: white;
+  font: 400 1rem/1.35 var(--ep-font-sans);
+}
+.ep-school-contact-fields textarea { resize: vertical; }
+.ep-school-contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ep-school-contact-privacy { margin-block: 11px; color: #f0eff8; font-size: .88rem; }
+.ep-school-footer .ep-school-button--primary { background: white; color: var(--school-blue); }
+.ep-school-footer .ep-school-button--primary:hover { background: #f1e9ff; }
+.ep-school-contact-feedback:not(:empty) { margin-top: 10px; }
+.ep-school-copyright {
+  margin-top: clamp(25px, 5cqi, 55px);
+  padding-top: 17px;
+  border-top: 1px solid #ffffff50;
+  font-size: .88rem;
+  color: #f0eff8;
+}
+
+@container ep-school (max-width: 660px) {
+  .ep-school-footer-grid, .ep-school-contact-fields { grid-template-columns: minmax(0, 1fr); }
+}
 
 .ep-school-dialog {
   --dialog-padding: clamp(18px, 4vw, 34px);
@@ -625,6 +688,51 @@
 .ep-admin-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
 .ep-admin-faq-preview { margin-top: 13px; padding: 12px; background: var(--bg); }
 .ep-admin-faq-preview p { margin-top: 6px; }
+
+.ep-admin-social-visibility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 7px;
+  list-style: none;
+}
+.ep-admin-social-visibility li { display: flex; gap: 7px; font-size: .9rem; }
+.ep-admin-social-visibility span { color: var(--school-admin-muted); }
+
+.ep-admin-inbox-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) auto auto;
+  align-items: end;
+  gap: 10px;
+}
+.ep-admin-inbox-list { list-style: none; }
+.ep-admin-inbox-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding-block: 12px;
+  border-top: 1px solid var(--school-admin-rule);
+  overflow-wrap: anywhere;
+}
+.ep-admin-inbox-record p { margin-top: 5px; }
+.ep-admin-inbox-meta { display: grid; gap: 3px; color: var(--school-admin-muted); font-size: .88rem; }
+.ep-admin-inbox-dialog { overflow-wrap: anywhere; }
+.ep-admin-inbox-dialog-header, .ep-admin-inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ep-admin-inbox-dialog-header { justify-content: space-between; align-items: start; margin-bottom: 8px; }
+.ep-admin-inbox-actions { margin-block: 12px; }
+.ep-admin-inbox-message {
+  margin-top: 12px;
+  padding-block: 12px;
+  border-block: 1px solid var(--school-admin-rule);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .ep-admin-inbox-filters, .ep-admin-inbox-record { grid-template-columns: minmax(0, 1fr); }
+  .ep-admin-inbox-record button { justify-self: start; }
+}
 
 @media (max-width: 830px) {
   .ep-admin-record { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
