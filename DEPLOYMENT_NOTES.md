@@ -122,3 +122,15 @@ totals together and updates class deductions for approved and paid reports.
 4. Añade las fotos aprobadas en `images/englishpeak/teachers/`. Los archivos iniciales son `alfred.jpg`, `esteban.jpg`, `tony.jpg`, `salvador.jpg`, `joab.jpg`, `mirna.jpg`, `alex.jpg` y `sonia.jpg`. Mientras tanto, se muestran las iniciales.
 
 La migración inicializa el contenido una sola vez. Las tarifas, los perfiles, las preguntas y los testimonios se gestionan desde `/admin/englishpeak`. Los permisos de administrador se conceden y revocan desde la base de datos o mediante el rol de servicio.
+
+### English Peak contact form
+
+Apply the `*_english_peak_contact.sql` migration before deploying Phase 5. The form posts to the same-origin Vercel route `/api/english-peak-contact`. It uses the existing server-side `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The admin panel shows saved enquiries even when email delivery is unavailable.
+
+To enable email notifications:
+
+1. Add a sending domain you control in Resend and publish the DNS records shown by Resend, then verify the domain. [Resend domain setup](https://resend.com/docs/dashboard/domains/introduction)
+2. Create a Resend API key with Sending access for the verified domain. In the **Production** environment of the existing English Peak Vercel project, set `RESEND_API_KEY` to that key and `ENGLISH_PEAK_CONTACT_FROM` to an address at the verified domain, optionally with the display name English Peak. Set `ENGLISH_PEAK_CONTACT_TO` to `englishpeak@icloud.com`. The endpoint defaults to that recipient when the last variable is omitted. [Resend API keys](https://resend.com/docs/dashboard/api-keys/introduction) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+3. Redeploy the production project. Submit a message labelled **Prueba de contacto de English Peak** from `/englishpeak` using an email address you control. Verify the enquiry and **Accepted by provider** status in **Contact Inbox**, check that it arrives in iCloud Mail, and confirm that Reply addresses the test sender.
+
+In the inbox, **Retry email** retries a saved enquiry. Provider acceptance records the acceptance time and provider ID. After an unconfirmed attempt, the safe retry window closes before Resend expires its idempotency key. Check the Resend send log before handling an older unconfirmed notification manually. [Resend idempotency keys](https://resend.com/docs/dashboard/emails/idempotency-keys)

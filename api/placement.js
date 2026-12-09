@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
+import { createEnglishPeakContactHandler } from './_lib/english-peak-contact.js';
 
 const ASSESSMENT_KEY = 'placement_assessment';
 const ACCESS_KEY = 'placement_access';
@@ -143,13 +144,17 @@ export function createPlacementHandler({ supabase, now = Date.now }) {
   };
 }
 
-const configuredHandler = process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
-  ? createPlacementHandler({ supabase: createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    }) })
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const serverSupabase = process.env.SUPABASE_URL && serviceKey
+  ? createClient(process.env.SUPABASE_URL, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    })
   : null;
+const configuredHandler = serverSupabase ? createPlacementHandler({ supabase: serverSupabase }) : null;
+const contactHandler = createEnglishPeakContactHandler({ supabase: serverSupabase, secret: serviceKey });
 
 export default function handler(req, res) {
+  if (req.query?.endpoint === 'english-peak-contact') return contactHandler(req, res);
   if (configuredHandler) return configuredHandler(req, res);
   setResponseHeaders(res);
   return res.status(503).json({ error: 'Placement is temporarily unavailable. Please try again.' });

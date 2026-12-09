@@ -2,6 +2,8 @@ import {
   changeChannel, defaultCasualPhotoPath, emailAddress, escapeHtml, faqAnswer, loadPortraits, paragraphs, photoSource, pricingDisclaimer,
   pricingModel, pricingTable, queryData, readSection, readSettings, saveRecord, sections, teacherPortrait, webUrl
 } from './data.js';
+import { internationalNumber, socialPlatforms, socialProfileUrl } from './contact.js';
+import { mountContactInbox } from './contact-inbox.js';
 
 const field = (name, label, type = 'text', options = {}) => ({ name, label, type, ...options });
 const required = { required: true };
@@ -10,6 +12,10 @@ const weekly = { ...integer, min: 1, max: 30 };
 const price = { required: true, min: 0, max: 999999.99, step: .01 };
 const visibility = (label = 'Active') => field('is_active', label, 'checkbox');
 const displayOrder = field('display_order', 'Display order', 'number', { ...integer, max: 2147483647 });
+const socialFields = Object.entries(socialPlatforms).flatMap(([platform, [label]]) => [
+  field(platform + '_url', label + ' URL', 'url', { maxlength: 2048 }),
+  field(platform + '_enabled', 'Show ' + label, 'checkbox')
+]);
 
 const settingsForms = {
   pricing: {
@@ -51,7 +57,6 @@ const settingsForms = {
     heading: 'Contact and visibility',
     fields: [
       field('contact_url', 'Main contact or booking URL', 'url', { help: 'The main button uses this URL first, followed by WhatsApp and email.' }),
-      field('whatsapp_number', 'WhatsApp number', 'tel', { help: 'Include the country code.' }),
       field('contact_email', 'Contact email', 'email'),
       field('evolve_url', 'Official Cambridge Evolve URL', 'url'),
       field('primary_cta_label', 'Primary call-to-action label', 'text', required),
@@ -60,6 +65,16 @@ const settingsForms = {
       field('show_testimonials', 'Show published testimonials', 'checkbox'),
       field('show_team', 'Show the teaching team', 'checkbox'),
       field('show_pricing', 'Show the pricing section', 'checkbox')
+    ]
+  },
+  social: {
+    heading: 'Social Media & Contact',
+    fields: [
+      ...socialFields,
+      field('whatsapp_number', 'WhatsApp number', 'tel', { maxlength: 40, help: 'Include the country code.' }),
+      field('footer_description', 'Footer description', 'textarea', { ...required, maxlength: 500 }),
+      field('contact_form_heading', 'Contact form heading', 'text', { ...required, maxlength: 100 }),
+      field('contact_form_description', 'Contact form supporting text', 'textarea', { ...required, maxlength: 500 })
     ]
   }
 };
@@ -127,17 +142,20 @@ const tabs = [
   ['content', 'Page content'],
   ['faqs', 'FAQs & policies'],
   ['testimonials', 'Testimonials'],
-  ['settings', 'Settings']
+  ['settings', 'Settings'],
+  ['social', 'Social Media & Contact'],
+  ['inbox', 'Contact Inbox']
 ];
 
 const settingsFeedback = {
   pricing: 'Pricing saved.',
   content: 'Page content saved.',
   faqs: 'Policies saved.',
-  settings: 'Settings saved.'
+  settings: 'Settings saved.',
+  social: 'Social media and contact settings saved.'
 };
 
-const fieldAttributes = ['min', 'max', 'step', 'pattern'];
+const fieldAttributes = ['min', 'max', 'step', 'pattern', 'maxlength'];
 
 function renderField(definition, values) {
   const { name, label, type, required: mandatory, help } = definition;
@@ -218,6 +236,7 @@ export function mountEnglishPeakAdmin(root, client) {
   let teacherFilter = 'all';
   let dialog;
   let editedRow;
+  let refreshInbox;
 
   function notice(message, error = false, target = root.querySelector('[data-notice]')) {
     target.textContent = message;
@@ -271,14 +290,23 @@ export function mountEnglishPeakAdmin(root, client) {
     loadPortraits(list);
   }
 
+  function socialVisibility() {
+    return Object.entries(socialPlatforms).map(([platform, [label]]) => {
+      const visible = state.settings[platform + '_enabled'] && socialProfileUrl(platform, state.settings[platform + '_url']);
+      return '<li><strong>' + label + '</strong><span>' + (visible ? 'Visible' : 'Hidden') + '</span></li>';
+    }).join('');
+  }
+
   function settingsForm(tab) {
     const { heading, fields } = settingsForms[tab];
     const values = state.settings;
     const preview = tab === 'pricing' ? '<section class="ep-admin-wide ep-admin-preview" aria-labelledby="ep-admin-preview-heading">' +
       '<h4 id="ep-admin-preview-heading">Live tuition preview</h4><div data-pricing-preview></div></section>' : '';
+    const social = tab === 'social' ? '<section class="ep-admin-wide"><h4>Public visibility</h4>' +
+      '<ul class="ep-admin-social-visibility" data-social-visibility>' + socialVisibility() + '</ul></section>' : '';
     return '<form class="ep-admin-card" data-config="' + tab + '"><h3>' + heading + '</h3><div class="ep-admin-fields">' +
-      fields.map(definition => renderField(definition, values)).join('') + preview +
-      '</div><div class="ep-admin-save"><button class="btn btn-primary">Save ' + (tab === 'faqs' ? 'policies' : tab) +
+      fields.map(definition => renderField(definition, values)).join('') + preview + social +
+      '</div><div class="ep-admin-save"><button class="btn btn-primary">Save ' + (tab === 'faqs' ? 'policies' : tab === 'social' ? 'changes' : tab) +
       '</button><p class="ep-admin-notice" data-form-notice role="status"></p></div></form>';
   }
 
@@ -305,6 +333,7 @@ export function mountEnglishPeakAdmin(root, client) {
       root.querySelector('#' + button.getAttribute('aria-controls')).hidden = !selected;
       if (selected && moveFocus) button.focus();
     }
+    if (tab === 'inbox') refreshInbox?.();
   }
 
   function render() {
@@ -327,6 +356,8 @@ export function mountEnglishPeakAdmin(root, client) {
       if (dialog.querySelector('form')?.getAttribute('aria-busy') === 'true') event.preventDefault();
     }, { signal });
     for (const section of Object.keys(collections)) renderCollection(section);
+    refreshInbox = mountContactInbox(root.querySelector('#ep-admin-panel-inbox'), client,
+      root.querySelector('#ep-admin-tab-inbox'), signal);
     showPreview();
     selectTab('teachers');
   }
@@ -389,16 +420,28 @@ export function mountEnglishPeakAdmin(root, client) {
         if (!url) throw new Error('Enter a valid HTTP or HTTPS URL.');
         values[key] = url;
       }
-      if (values.whatsapp_number) {
-        values.whatsapp_number = values.whatsapp_number.replace(/[\s()+-]/g, '');
-        if (!/^[1-9]\d{7,14}$/.test(values.whatsapp_number)) throw new Error('Enter a WhatsApp number with its country code and 8–15 digits.');
-      }
       if (values.contact_email && !emailAddress(values.contact_email)) throw new Error('Enter a valid contact email.');
+    }
+
+    if (tab === 'social') {
+      for (const [platform, [label]] of Object.entries(socialPlatforms)) {
+        const key = platform + '_url';
+        if (!values[key]) continue;
+        const url = socialProfileUrl(platform, values[key]);
+        if (!url) throw new Error('Enter a valid HTTPS profile URL for ' + label + '.');
+        values[key] = url;
+      }
+      if (values.whatsapp_number) {
+        const phone = internationalNumber(values.whatsapp_number);
+        if (!phone) throw new Error('Enter a WhatsApp number with its country code and 8–15 digits.');
+        values.whatsapp_number = phone.slice(1);
+      }
     }
 
     await saveRecord(client, 'english_peak_settings', values, state.settings.id);
     if (signal.aborted) return;
     Object.assign(state.settings, values);
+    if (tab === 'social') form.querySelector('[data-social-visibility]').innerHTML = socialVisibility();
     channel?.postMessage('updated');
     notice(settingsFeedback[tab], false, form.querySelector('[data-form-notice]'));
   }

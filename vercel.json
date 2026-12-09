@@ -11,6 +11,7 @@
     { "source": "/englishpeak/", "destination": "/index.html" },
     { "source": "/admin/englishpeak", "destination": "/english_peak_admin.html" },
     { "source": "/admin/englishpeak/", "destination": "/english_peak_admin.html" },
+    { "source": "/api/english-peak-contact", "destination": "/api/placement?endpoint=english-peak-contact" },
     { "source": "/videoconversations", "destination": "/api/word-families?exercise=videoconversations-shell" },
     { "source": "/videoconversations/", "destination": "/api/word-families?exercise=videoconversations-shell" },
     { "source": "/videoconversations/:id([1-9][0-9]*)", "destination": "/api/word-families?exercise=videoconversations-shell" },
