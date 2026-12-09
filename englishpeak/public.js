@@ -1,7 +1,7 @@
 import {
   changeChannel, classCount, contactDestination, defaultCasualPhotoPath, escapeHtml, faqAnswer, initials, loadPortraits,
   money, paragraphs, paymentSurchargeNotice, photoSource, pricingDisclaimer, pricingModel, pricingTable, readSection,
-  readSettings, teacherPortrait, tuition, webUrl
+  readSettings, showLoadedImage, teacherPortrait, tuition, webUrl
 } from './data.js';
 import { renderSchoolFooter, submitSchoolContact } from './footer.js';
 
@@ -116,12 +116,16 @@ function renderHero(settings, destination) {
 function renderCourses(courses) {
   const cards = courses.map(course => {
     const icon = courseIcons[course.slug] ?? courseIcons['general-english'];
-    return '<article class="ep-school-course">' +
+    const source = photoSource(course.thumbnail_path);
+    const thumbnail = source ? '<img src="' + escapeHtml(source) + '" alt="Imagen de la modalidad ' + escapeHtml(course.title) +
+      '" width="16" height="9" loading="lazy" decoding="async">' : '';
+    return '<article class="ep-school-course"><div class="ep-school-course-media">' + thumbnail +
       '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg>' +
+      '</div><div class="ep-school-course-content">' +
       '<h3 lang="en">' + escapeHtml(course.title) + '</h3>' +
       (course.audience ? '<p class="ep-school-audience">' + escapeHtml(course.audience) + '</p>' : '') +
       '<div class="ep-school-course-copy">' + paragraphs(course.description) + '</div>' +
-      '</article>';
+      '</div></article>';
   });
   return '<section class="ep-school-section" aria-labelledby="englishpeak-courses-heading"><div class="ep-school-wrap">' +
     '<h2 id="englishpeak-courses-heading">Modalidades de estudio</h2>' +
@@ -362,6 +366,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       focused?.focus({ preventScroll: true });
       useSchoolLogoFallback(root, logoUrl);
       loadPortraits(root);
+      root.querySelectorAll('.ep-school-course-media img').forEach(showLoadedImage);
       const calculator = root.querySelector('.ep-school-calculator');
       if (calculator) updateEstimate(calculator);
       const anchor = document.getElementById(location.hash === '#englishpeak-contact' ? 'contacto' : location.hash.slice(1));
