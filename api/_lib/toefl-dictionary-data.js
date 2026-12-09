@@ -1884,5 +1884,175 @@ export const TOEFL_DICTIONARY = [
       "become ubiquitous",
       "ubiquitous feature"
     ]
+  },
+  {
+    "id": "set-7-consolidate",
+    "word": "Consolidate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To combine separate elements into a single, stronger or more effective whole, or to make something more secure or established.",
+    "spanish": "consolidar; afianzar",
+    "examples": [
+      "The university consolidated several research departments to improve collaboration and reduce administrative costs.",
+      "Regular review sessions help students consolidate the knowledge they acquire during lectures."
+    ],
+    "collocations": [
+      "consolidate knowledge",
+      "consolidate resources",
+      "consolidate power"
+    ]
+  },
+  {
+    "id": "set-7-elicit",
+    "word": "Elicit",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To obtain or draw out a response, reaction or information from someone or something.",
+    "spanish": "suscitar; obtener",
+    "examples": [
+      "The researchers designed a questionnaire to elicit detailed responses about students' learning experiences.",
+      "The professor's controversial argument elicited a lively discussion among the students."
+    ],
+    "collocations": [
+      "elicit a response",
+      "elicit information",
+      "elicit a reaction"
+    ]
+  },
+  {
+    "id": "set-7-encompass",
+    "word": "Encompass",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To include or cover a wide range of things, ideas or activities as part of a larger whole.",
+    "spanish": "abarcar; englobar",
+    "examples": [
+      "Environmental science encompasses several disciplines, including biology, chemistry and geology.",
+      "The research project encompasses both the economic and social consequences of urban development."
+    ],
+    "collocations": [
+      "encompass a wide range",
+      "encompass various aspects",
+      "encompass multiple disciplines"
+    ]
+  },
+  {
+    "id": "set-7-exacerbate",
+    "word": "Exacerbate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C2",
+    "definition": "To make an existing problem, unpleasant situation or negative condition more severe.",
+    "spanish": "agravar; exacerbar",
+    "examples": [
+      "Prolonged periods of drought can exacerbate water shortages in agricultural regions.",
+      "Rapid population growth has exacerbated the city's existing housing problems."
+    ],
+    "collocations": [
+      "exacerbate a problem",
+      "exacerbate existing inequalities",
+      "exacerbate the situation"
+    ]
+  },
+  {
+    "id": "set-7-hinder",
+    "word": "Hinder",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "definition": "To make it difficult for something to happen or for someone to achieve a particular goal.",
+    "spanish": "dificultar; obstaculizar",
+    "examples": [
+      "A lack of reliable transportation can hinder economic development in rural communities.",
+      "Excessive background noise may hinder students' ability to concentrate during lectures."
+    ],
+    "collocations": [
+      "hinder progress",
+      "hinder development",
+      "severely hinder"
+    ]
+  },
+  {
+    "id": "set-7-inherent",
+    "word": "Inherent",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Existing as a natural, essential or permanent characteristic of something.",
+    "spanish": "inherente; intrínseco",
+    "examples": [
+      "Scientists must acknowledge the inherent limitations of any experimental model.",
+      "The professor explained that uncertainty is an inherent feature of scientific investigation."
+    ],
+    "collocations": [
+      "inherent limitations",
+      "inherent risks",
+      "inherent characteristics"
+    ]
+  },
+  {
+    "id": "set-7-plausible",
+    "word": "Plausible",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Seeming reasonable, believable or likely to be true based on the available evidence.",
+    "spanish": "plausible; verosímil",
+    "examples": [
+      "The archaeologists proposed a plausible explanation for the disappearance of the ancient settlement.",
+      "Although the hypothesis was plausible, additional experiments were required to confirm it."
+    ],
+    "collocations": [
+      "plausible explanation",
+      "plausible hypothesis",
+      "entirely plausible"
+    ]
+  },
+  {
+    "id": "set-7-resilient",
+    "word": "Resilient",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Able to recover quickly from difficulties, damage or changes, or to withstand challenging conditions.",
+    "spanish": "resiliente; capaz de recuperarse",
+    "examples": [
+      "Certain plant species are remarkably resilient and can survive prolonged periods of drought.",
+      "Economists argue that a diverse economy is generally more resilient to unexpected financial shocks."
+    ],
+    "collocations": [
+      "highly resilient",
+      "resilient ecosystem",
+      "resilient economy"
+    ]
+  },
+  {
+    "id": "set-7-scrutinize",
+    "word": "Scrutinize",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C2",
+    "definition": "To examine something very carefully and in great detail, especially to identify problems, errors or important information.",
+    "spanish": "examinar minuciosamente; escrutar",
+    "examples": [
+      "The research team scrutinized the experimental data before publishing its conclusions.",
+      "Historians must scrutinize primary sources to determine whether historical accounts are reliable."
+    ],
+    "collocations": [
+      "closely scrutinize",
+      "scrutinize the evidence",
+      "scrutinize the results"
+    ]
+  },
+  {
+    "id": "set-7-viable",
+    "word": "Viable",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Capable of working successfully or developing effectively, especially over an extended period.",
+    "spanish": "viable; factible",
+    "examples": [
+      "Researchers are investigating whether hydrogen can become a viable alternative to fossil fuels.",
+      "The committee concluded that the proposed transportation system was financially viable."
+    ],
+    "collocations": [
+      "viable alternative",
+      "economically viable",
+      "viable solution"
+    ]
   }
 ];
