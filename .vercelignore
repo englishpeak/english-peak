@@ -4,5 +4,6 @@ docs/word-families/
 # Tests are development-only and must not become API function entry points.
 **/*.test.js
 
-# Teacher seeds belong in Supabase and must not be served as static files.
+# Keep the school migrations in Supabase.
 supabase/migrations/*_english_peak_public_school.sql
+supabase/migrations/*_english_peak_phase_2.sql

@@ -1,5 +1,5 @@
 import {
-  changeChannel, contactDestination, escapeHtml, faqAnswer, loadPortraits, money, paragraphs, paypalFee,
+  changeChannel, classCount, contactDestination, escapeHtml, faqAnswer, loadPortraits, money, paragraphs, paypalFee,
   pricingDisclaimer, pricingModel, pricingTable, readSection, readSettings, teacherPortrait, tuition, webUrl
 } from './data.js';
 
@@ -23,8 +23,7 @@ const dateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZon
 const formatLabels = { individual: 'Individual (1×1)', pair: 'En pareja (2×1)' };
 
 function schoolLogo(logoUrl) {
-  return (logoUrl ? '<img src="' + escapeHtml(logoUrl) + '" alt="ePeak.app" width="260" height="110">' : '') +
-    '<p lang="en">Speak the right way.</p>';
+  return logoUrl ? '<img src="' + escapeHtml(logoUrl) + '" alt="ePeak.app" width="260" height="110">' : '';
 }
 
 function action(label, href, variant = 'primary') {
@@ -40,7 +39,7 @@ function renderHero(settings, logoUrl, destination) {
   return '<section class="ep-school-hero" aria-labelledby="englishpeak-title">' +
     '<div class="ep-school-wrap ep-school-hero-grid">' +
       '<div><p class="ep-school-kicker" lang="en">English Peak</p>' +
-        '<h1 id="englishpeak-title">' + escapeHtml(settings.hero_headline) + '</h1>' +
+        '<h1 id="englishpeak-title" lang="en">' + escapeHtml(settings.hero_headline) + '</h1>' +
         '<div class="ep-school-hero-intro">' + paragraphs(settings.hero_description) + '</div>' +
         '<ul class="ep-school-benefits"><li>Clases 100% en línea</li><li>Horarios flexibles</li><li>Atención personalizada</li></ul>' +
         '<div class="ep-school-actions">' + contactAction(settings.primary_cta_label, destination) +
@@ -49,8 +48,7 @@ function renderHero(settings, logoUrl, destination) {
     '</div></section>';
 }
 
-function renderCourses(courses, showPricing) {
-  const target = showPricing ? '#englishpeak-pricing' : '#englishpeak-contact';
+function renderCourses(courses) {
   const cards = courses.map(course => {
     const icon = courseIcons[course.slug] ?? courseIcons['general-english'];
     return '<article class="ep-school-course">' +
@@ -58,8 +56,6 @@ function renderCourses(courses, showPricing) {
       '<h3 lang="en">' + escapeHtml(course.title) + '</h3>' +
       (course.audience ? '<p class="ep-school-audience">' + escapeHtml(course.audience) + '</p>' : '') +
       '<div class="ep-school-course-copy">' + paragraphs(course.description) + '</div>' +
-      '<a class="ep-school-text-link" href="' + target + '">' +
-        (showPricing ? 'Ver precios' : 'Consulta disponibilidad') + ' <span aria-hidden="true">↗</span></a>' +
       '</article>';
   });
   return '<section class="ep-school-section" aria-labelledby="englishpeak-courses-heading"><div class="ep-school-wrap">' +
@@ -68,20 +64,9 @@ function renderCourses(courses, showPricing) {
     '</div></section>';
 }
 
-function renderExperience(settings) {
-  const values = settings.core_values.map(value =>
-    '<div><dt>' + escapeHtml(value.title) + '</dt><dd>' + paragraphs(value.description) + '</dd></div>'
-  );
-  return '<section class="ep-school-section ep-school-tint" aria-labelledby="englishpeak-experience-heading">' +
-    '<div class="ep-school-wrap ep-school-editorial"><div>' +
-      '<h2 id="englishpeak-experience-heading">Una forma diferente de aprender inglés</h2>' +
-      '<div class="ep-school-intro">' + paragraphs(settings.school_description) + '</div>' +
-    '</div><dl>' + values.join('') + '</dl></div></section>';
-}
-
 function renderProgramme(settings) {
   const evolveUrl = webUrl(settings.evolve_url);
-  return '<section class="ep-school-section" aria-labelledby="englishpeak-programme-heading"><div class="ep-school-wrap ep-school-editorial">' +
+  return '<section class="ep-school-section ep-school-programme" aria-labelledby="englishpeak-programme-heading"><div class="ep-school-wrap ep-school-editorial">' +
     '<div><h2 id="englishpeak-programme-heading">Nuestro programa académico</h2>' +
       '<div class="ep-school-intro">' + paragraphs(settings.evolve_description) + '</div>' +
       (evolveUrl ? '<a class="ep-school-text-link" href="' + escapeHtml(evolveUrl) +
@@ -91,34 +76,46 @@ function renderProgramme(settings) {
     '</aside></div></section>';
 }
 
+function renderSegments(name, legend, options, selected) {
+  return '<fieldset class="ep-school-segments"><legend>' + legend + '</legend><div>' +
+    options.map(([value, label]) => '<label><input type="radio" name="' + name + '" value="' + value + '"' +
+      (value === selected ? ' checked' : '') + '><span>' + label + '</span></label>').join('') +
+    '</div></fieldset>';
+}
+
+function renderFrequency(pricing, frequency) {
+  const span = pricing.max - pricing.min;
+  const labelInterval = Math.ceil(span / 6);
+  const ticks = pricing.frequencies.map((count, index) => {
+    const position = span ? index / span * 100 : 0;
+    const showLabel = index === 0 || index === span || (index % labelInterval === 0 && index <= span - labelInterval);
+    return '<span style="left:' + position + '%">' + (showLabel ? count : '') + '</span>';
+  });
+  return '<div class="ep-school-frequency"><div class="ep-school-frequency-heading">' +
+    '<label for="englishpeak-frequency">Clases por semana</label><strong data-weekly-count aria-hidden="true">' + frequency + '</strong></div>' +
+    '<input id="englishpeak-frequency" name="frequency" type="range" min="' + pricing.min + '" max="' + pricing.max +
+    '" step="1" value="' + frequency + '"' + (span ? '' : ' disabled') + '>' +
+    '<div class="ep-school-ticks" aria-hidden="true">' + ticks.join('') + '</div><p data-class-summary></p></div>';
+}
+
 function renderPricing(settings, pricing, selection, destination) {
-  const frequencyOptions = pricing.frequencies.map(count =>
-    '<option value="' + count + '"' + (count === selection.frequency ? ' selected' : '') + '>' + count + '</option>'
-  );
-  const formatOptions = pricing.formats.map(format =>
-    '<option value="' + format + '"' + (format === selection.format ? ' selected' : '') + '>' + formatLabels[format] + '</option>'
-  );
   const calculator = pricing.formats.length
     ? '<form class="ep-school-calculator" aria-label="Calculadora de mensualidad">' +
         '<div class="ep-school-controls">' +
-          '<label><span id="englishpeak-currency-label">Moneda</span><select name="currency" aria-labelledby="englishpeak-currency-label">' +
-            '<option value="MXN">MXN</option><option value="USD"' + (selection.currency === 'USD' ? ' selected' : '') +
-            '>USD</option></select></label>' +
-          '<label><span id="englishpeak-frequency-label">Clases por semana</span>' +
-            '<select name="frequency" aria-labelledby="englishpeak-frequency-label">' + frequencyOptions.join('') + '</select></label>' +
-          '<label><span id="englishpeak-format-label">Formato</span>' +
-            '<select name="format" aria-labelledby="englishpeak-format-label">' + formatOptions.join('') + '</select></label>' +
-        '</div><output class="ep-school-estimate" aria-live="polite"></output>' +
+          renderSegments('currency', 'Moneda', [['MXN', 'MXN'], ['USD', 'USD']], selection.currency) +
+          renderFrequency(pricing, selection.frequency) +
+          renderSegments('format', 'Formato', pricing.formats.map(format => [format, formatLabels[format]]), selection.format) +
+        '</div><output class="ep-school-estimate" aria-live="polite" aria-atomic="true"></output>' +
       '</form>'
     : '<p>Por el momento no hay formatos de clase disponibles.</p>';
 
   return '<section class="ep-school-section ep-school-tint" id="englishpeak-pricing" tabindex="-1" aria-labelledby="englishpeak-pricing-heading">' +
     '<div class="ep-school-wrap">' +
       '<h2 id="englishpeak-pricing-heading">Invierte en tu inglés</h2>' +
-      '<p class="ep-school-intro">Tarifa por hora: ' + money(pricing.rates.MXN, 'MXN') +
-        ' o ' + money(pricing.rates.USD, 'USD') + '.</p>' +
       '<div class="ep-school-pricing-grid"><div>' + calculator + '</div>' +
-        '<div class="ep-school-rates"><h3>Mensualidad total estimada</h3>' + pricingTable(pricing) + '</div></div>' +
+        '<div class="ep-school-rates">' +
+          '<button class="ep-school-rates-toggle" type="button" aria-expanded="false" aria-controls="englishpeak-rates-body">Ver todas las mensualidades</button>' +
+          '<div id="englishpeak-rates-body"><h3>Mensualidad total estimada</h3>' + pricingTable(pricing) + '</div></div></div>' +
       '<p class="ep-school-disclaimer">' + escapeHtml(pricingDisclaimer(settings, pricing)) + '</p>' +
       '<div class="ep-school-payments"><div><h3>Formas de pago</h3>' +
         paragraphs(settings.payment_mexico) + paragraphs(settings.payment_international) +
@@ -131,7 +128,7 @@ function renderTeam(teachers) {
   const cards = teachers.map(teacher => {
     const years = teacher.experience_years;
     const experience = years + (years === 1 ? ' año de experiencia' : ' años de experiencia');
-    return '<article class="ep-school-teacher' + (teacher.slug === 'alfred' ? ' ep-school-teacher--head' : '') + '">' +
+    return '<article class="ep-school-teacher">' +
       teacherPortrait(teacher) + '<div class="ep-school-teacher-copy">' +
         '<h3>' + escapeHtml(teacher.display_name) + '</h3>' +
         '<p lang="en">' + escapeHtml(teacher.academic_title) + '</p>' +
@@ -182,7 +179,8 @@ function renderContact(settings, logoUrl, destination) {
           escapeHtml(settings.primary_cta_label) + '</button>') +
         (settings.show_pricing ? action(settings.pricing_cta_label, '#englishpeak-pricing', 'outline') : '') + '</div>' +
       (destination ? '' : '<p class="ep-school-contact-status">La agenda en línea aún no está disponible.</p>') +
-    '</div><div class="ep-school-contact-brand">' + schoolLogo(logoUrl) + '</div></div></section>';
+    '</div><div class="ep-school-contact-brand">' + schoolLogo(logoUrl) +
+      '<p lang="en">Speak the right way.</p></div></div></section>';
 }
 
 function openTeacher(dialog, teacher) {
@@ -214,14 +212,35 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
   const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel(changeChannel) : null;
 
   function updateEstimate(form) {
+    const slider = form.elements.frequency;
     selection.currency = form.elements.currency.value;
-    selection.frequency = Number(form.elements.frequency.value);
+    selection.frequency = Number(slider.value);
     selection.format = form.elements.format.value;
-    const { total, perPerson } = tuition(pricing, selection.currency, selection.frequency);
-    form.querySelector('output').innerHTML = '<span>Mensualidad total estimada</span><strong>' +
-      money(total, selection.currency) + '</strong>' +
-      (selection.format === 'pair' ? '<span class="ep-school-per-person">' +
-        money(perPerson, selection.currency) + ' por persona</span>' : '');
+    const { currency, frequency, format } = selection;
+    const pairs = format === 'pair';
+    const { total, perPerson } = tuition(pricing, currency, frequency);
+    const classesPerMonth = frequency * pricing.weeks / 100;
+    const summary = classCount(frequency) + ' por semana · ' + classCount(classesPerMonth) + ' al mes';
+    const span = pricing.max - pricing.min;
+    const progress = span ? (frequency - pricing.min) / span * 100 : 0;
+    slider.style.setProperty('--progress', progress + '%');
+    slider.setAttribute('aria-valuetext', summary);
+    form.querySelector('[data-weekly-count]').textContent = frequency;
+    form.querySelector('[data-class-summary]').textContent = summary;
+    form.querySelector('output').innerHTML = '<span class="ep-school-estimate-heading">' +
+      '<span>Mensualidad estimada' + (pairs ? ' por persona' : '') + '</span><span>' + currency + '</span></span>' +
+      '<strong class="ep-school-estimate-amount">' + money(pairs ? perPerson : total) + '</strong>' +
+      '<span class="ep-school-estimate-details"><span>Tarifa por hora <b>' + money(pricing.rates[currency]) +
+      '</b></span><span>Clases al mes <b>' + classesPerMonth + '</b></span></span>' +
+      (pairs ? '<span class="ep-school-pair-total">Total para dos alumnos <b>' + money(total, currency) + '</b></span>' : '');
+
+    const rates = form.closest('.ep-school-pricing-grid').querySelector('.ep-school-rates');
+    rates.querySelector('h3').textContent = pairs ? 'Mensualidad total para ambos alumnos' : 'Mensualidad total estimada';
+    const table = rates.querySelector('table');
+    table.dataset.currentCurrency = currency;
+    for (const current of table.querySelectorAll('[aria-current]')) current.removeAttribute('aria-current');
+    table.querySelector('[data-frequency="' + frequency + '"]').setAttribute('aria-current', 'true');
+    table.querySelector('th[data-currency="' + currency + '"]').setAttribute('aria-current', 'true');
   }
 
   async function refresh() {
@@ -250,7 +269,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       if (!pricing.formats.includes(selection.format)) selection.format = pricing.formats[0];
       const destination = contactDestination(settings);
       root.innerHTML = renderHero(settings, logoUrl, destination) +
-        renderCourses(courses, settings.show_pricing) + renderExperience(settings) + renderProgramme(settings) +
+        renderCourses(courses) + renderProgramme(settings) +
         (settings.show_pricing ? renderPricing(settings, pricing, selection, destination) : '') +
         (settings.show_team ? renderTeam(teachers) : '') + renderFaqs(faqs, settings, pricing) +
         renderTestimonials(testimonials) + renderContact(settings, logoUrl, destination) +
@@ -270,7 +289,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
     }
   }
 
-  root.addEventListener('change', event => {
+  root.addEventListener('input', event => {
     const form = event.target.closest('.ep-school-calculator');
     if (form) updateEstimate(form);
   }, { signal });
@@ -280,6 +299,12 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
   }, { signal });
 
   root.addEventListener('click', event => {
+    const ratesToggle = event.target.closest('.ep-school-rates-toggle');
+    if (ratesToggle) {
+      ratesToggle.setAttribute('aria-expanded', String(ratesToggle.getAttribute('aria-expanded') !== 'true'));
+      return;
+    }
+
     const profile = event.target.closest('[data-teacher]');
     if (profile) {
       const teacher = teachers.find(item => item.id === profile.dataset.teacher);
