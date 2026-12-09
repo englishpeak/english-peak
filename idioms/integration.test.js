@@ -7,22 +7,16 @@ import { IDIOM_LESSONS } from './catalog.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('New Practice contains Idioms Lessons and TOEFL Dictionary; General English cards remain unique', () => {
+test('Idioms Lessons and existing General English cards appear once in General English', () => {
   const html = read('../index.html');
-  const newPractice = html.slice(html.indexOf('id="new-practice-section"'), html.indexOf('<h2>Free Exercises</h2>'));
   const general = html.slice(html.indexOf('<h2>General English</h2>'), html.indexOf('<h2>Business</h2>'));
-  for (const handler of ['openIdioms', 'openToeflDictionary']) {
+  for (const handler of ['openIdioms', 'openCollocations', 'openListenAndWrite', 'openWordFamilies']) {
     const entry = `onclick="${handler}()"`;
     assert.equal(html.split(entry).length - 1, 1);
-    assert.ok(newPractice.includes(entry));
+    assert.ok(general.includes(entry));
   }
   assert.match(html, /id="exercise-idioms"/);
   assert.match(html, /id="frame-idioms" title="Idioms Lessons"/);
-  for (const handler of ['openCollocations', 'openListenAndWrite', 'openWordFamilies']) {
-    assert.equal(html.split(`onclick="${handler}()"`).length - 1, 1);
-    assert.ok(general.includes(`onclick="${handler}()"`));
-    assert.ok(!newPractice.includes(handler));
-  }
   assert.match(html, /\['word-families', 'idioms', 'toefl-dictionary'\].*showModal\(\)/);
 });
 
