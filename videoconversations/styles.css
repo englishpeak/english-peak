@@ -131,13 +131,21 @@
   gap: .875rem;
   min-block-size: clamp(14rem, 36dvh, 25rem);
 }
+.vc-prompt-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .875rem;
+}
 .vc-prompt h2 {
+  --vc-prompt-font-size: clamp(1.7rem, 4.1cqi, 3.35rem);
   max-width: 28ch;
   color: var(--vc-blue);
-  font: 400 clamp(1.7rem, 4.1cqi, 3.35rem)/1.17 Georgia, serif;
+  font: 400 var(--vc-prompt-font-size)/1.17 Georgia, serif;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+.vc-question-card h2 { font-size: calc(var(--vc-prompt-font-size) * .8); }
 .vc-definition, .vc-example, .vc-watch-instruction {
   max-width: 62ch;
   font-size: clamp(1rem, 2cqi, 1.2rem);
@@ -145,7 +153,8 @@
 }
 .vc-example { color: var(--vc-muted); }
 .vc-example span { display: block; font-size: .8rem; font-weight: 600; }
-.vc-item-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.vc-vocabulary-controls, .vc-item-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.vc-item-controls { margin-top: 1rem; }
 .vc-finish { margin-top: 1rem; }
 
 .vc-watch-instruction { margin-bottom: 1rem; }
