@@ -20,7 +20,7 @@ const settingsForms = {
       field('estimated_weeks', 'Estimated weeks per month', 'number', { ...price, min: .01, max: 5 }),
       field('min_weekly_classes', 'Minimum classes per week', 'number', weekly),
       field('max_weekly_classes', 'Maximum classes per week', 'number', weekly),
-      field('paypal_surcharge', 'PayPal surcharge (%)', 'number', { ...price, max: 100 }),
+      field('paypal_surcharge', 'PayPal and Stripe surcharge (%)', 'number', { ...price, max: 100 }),
       field('allow_individual', 'Offer individual classes (1×1)', 'checkbox'),
       field('allow_pairs', 'Offer classes in pairs (2×1)', 'checkbox'),
       field('pricing_disclaimer', 'Pricing disclaimer', 'textarea', { ...required, help: 'Use {weeks} to insert the current estimated weeks per month.' }),

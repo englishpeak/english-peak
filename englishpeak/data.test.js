@@ -65,7 +65,7 @@ test('builds dependent FAQ answers from the same pricing and policy settings', (
   assert.match(answer('pricing'), /\$333\.90 MXN o \$21\.11 USD.*de 1 a 6 clases por semana/);
   assert.doesNotMatch(answer('formats'), /en pareja/);
   assert.equal(answer('payment'), [settings.payment_mexico, settings.payment_international,
-    'Comisión adicional de PayPal cuando aplique: 7.25%.'].join('\n\n'));
+    'Comisión adicional de PayPal y Stripe cuando aplique: 7.25%.'].join('\n\n'));
   assert.match(answer('rescheduling', 'Nota.'), /1 hora de anticipación\. Texto de la política\.\n\nNota\./);
   assert.equal(answer('placement'), settings.placement_information);
   assert.equal(answer('duration'), settings.duration_information);

@@ -1,7 +1,7 @@
 import {
   changeChannel, classCount, contactDestination, defaultCasualPhotoPath, escapeHtml, faqAnswer, initials, loadPortraits,
-  money, paragraphs, paypalFee, photoSource, pricingDisclaimer, pricingModel, pricingTable, readSection, readSettings,
-  teacherPortrait, tuition, webUrl
+  money, paragraphs, paymentSurchargeNotice, photoSource, pricingDisclaimer, pricingModel, pricingTable, readSection,
+  readSettings, teacherPortrait, tuition, webUrl
 } from './data.js';
 
 const courseIcons = {
@@ -18,6 +18,54 @@ const personalityFields = {
   pineapple_answer: '¿Piña en la pizza?',
   favourite_word: 'Palabra favorita',
   pronunciation: 'Pronunciación'
+};
+
+const pizzaAndPineapple = '🍕🍍';
+const microwaveEmoji = '<img class="ep-school-profile-emoji" src="/images/englishpeak/teachers/profile-emojis/microwave.png" alt="" width="20" height="20">';
+const profileEmojis = {
+  esteban: {
+    favourite_artist: '🎸',
+    favourite_snack: '🍉',
+    pineapple_answer: pizzaAndPineapple,
+    favourite_word: '🤔'
+  },
+  alex: {
+    favourite_artist: '✨',
+    pineapple_answer: pizzaAndPineapple,
+    favourite_word: microwaveEmoji
+  },
+  tony: {
+    favourite_snack: '🍗',
+    pineapple_answer: pizzaAndPineapple,
+    favourite_word: '♓'
+  },
+  sonia: {
+    favourite_artist: '🎸',
+    favourite_snack: '🍫',
+    pineapple_answer: pizzaAndPineapple,
+    favourite_word: '🪽'
+  },
+  salvador: {
+    favourite_snack: '🍟',
+    pineapple_answer: '🥑',
+    favourite_word: '🍖🥩'
+  },
+  mirna: {
+    favourite_artist: '🎤',
+    favourite_snack: '🍓',
+    pineapple_answer: pizzaAndPineapple,
+    favourite_word: '📆'
+  },
+  joab: {
+    favourite_artist: '✨',
+    favourite_snack: '🍿'
+  },
+  alfred: {
+    favourite_artist: '😎',
+    favourite_snack: '🥑',
+    pineapple_answer: pizzaAndPineapple,
+    favourite_word: '😊'
+  }
 };
 
 const dateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' });
@@ -135,7 +183,7 @@ function renderPricing(settings, pricing, selection, destination) {
       '<p class="ep-school-disclaimer">' + escapeHtml(pricingDisclaimer(settings, pricing)) + '</p>' +
       '<div class="ep-school-payments"><div><h3>Formas de pago</h3>' +
         paragraphs(settings.payment_mexico) + paragraphs(settings.payment_international) +
-        '<p class="ep-school-fee">' + escapeHtml(paypalFee(pricing)) + '</p></div>' +
+        '<p class="ep-school-fee">' + escapeHtml(paymentSurchargeNotice(pricing)) + '</p></div>' +
         contactAction('Consulta disponibilidad', destination) + '</div>' +
     '</div></section>';
 }
@@ -221,9 +269,13 @@ function loadProfilePhoto(placeholder, teacher) {
 }
 
 function openTeacher(dialog, teacher, opener) {
-  const details = Object.entries(personalityFields).filter(([field]) => teacher[field]).map(([field, label]) =>
-    '<div><dt>' + label + '</dt><dd lang="en">' + escapeHtml(teacher[field]) + '</dd></div>'
-  );
+  const details = Object.entries(personalityFields).filter(([field]) => teacher[field]).map(([field, label]) => {
+    const value = escapeHtml(teacher[field]);
+    const emoji = profileEmojis[teacher.slug]?.[field];
+    const decoration = emoji ? '<span aria-hidden="true">' + emoji + '</span>' : '';
+    const answer = emoji === pizzaAndPineapple ? decoration + ' ' + value : [value, decoration].filter(Boolean).join(' ');
+    return '<div><dt>' + label + '</dt><dd lang="en">' + answer + '</dd></div>';
+  });
   const information = paragraphs(teacher.biography) +
     (teacher.specialisations ? '<h3>Especialidades</h3>' + paragraphs(teacher.specialisations) : '') +
     (details.length ? '<dl>' + details.join('') + '</dl>' : '');

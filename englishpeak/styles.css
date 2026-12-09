@@ -457,6 +457,7 @@
 .ep-school-dialog h3 { margin-top: 16px; }
 .ep-school-dialog dl { margin-top: 17px; }
 .ep-school-dialog-info > :first-child { margin-top: 0; }
+.ep-school-profile-emoji { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 .ep-school-dialog dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; border-top: 1px solid var(--school-rule); padding-block: 9px; overflow-wrap: anywhere; }
 .ep-school-dialog dt { color: var(--school-blue); font-weight: 600; }
 .ep-school-close { width: 44px; height: 44px; background: var(--school-paper); border: 1px solid var(--school-rule); border-radius: 4px; color: var(--school-blue); font-size: 1.55rem; cursor: pointer; }

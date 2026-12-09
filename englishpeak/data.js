@@ -116,8 +116,8 @@ export function pricingDisclaimer(settings, pricing) {
   return settings.pricing_disclaimer.replaceAll('{weeks}', weeksLabel);
 }
 
-export function paypalFee(pricing) {
-  return 'Comisión adicional de PayPal cuando aplique: ' + number.format(pricing.surcharge / 100) + '%.';
+export function paymentSurchargeNotice(pricing) {
+  return 'Comisión adicional de PayPal y Stripe cuando aplique: ' + number.format(pricing.surcharge / 100) + '%.';
 }
 
 export function faqAnswer(faq, settings, pricing) {
@@ -157,7 +157,7 @@ export function faqAnswer(faq, settings, pricing) {
       break;
     }
     case 'payment':
-      detail = [settings.payment_mexico, settings.payment_international, paypalFee(pricing)].join('\n\n');
+      detail = [settings.payment_mexico, settings.payment_international, paymentSurchargeNotice(pricing)].join('\n\n');
       break;
   }
   return [detail, faq.answer].filter(Boolean).join('\n\n');
