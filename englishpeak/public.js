@@ -23,8 +23,23 @@ const personalityFields = {
 const dateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' });
 const formatLabels = { individual: 'Individual (1×1)', pair: 'En pareja (2×1)' };
 
-function schoolLogo(logoUrl) {
-  return logoUrl ? '<img src="' + escapeHtml(logoUrl) + '" alt="ePeak.app" width="260" height="110">' : '';
+const schoolLogo = '<img class="ep-school-logo" src="/images/englishpeak/logo/logo.png" alt="English Peak" width="2671" height="1009">';
+
+function useSchoolLogoFallback(root, fallbackUrl) {
+  for (const image of root.querySelectorAll('.ep-school-logo')) {
+    const showFallback = () => {
+      if (!fallbackUrl) {
+        image.remove();
+        return;
+      }
+      image.alt = 'ePeak.app';
+      image.width = 260;
+      image.height = 110;
+      image.src = fallbackUrl;
+    };
+    if (image.complete && !image.naturalWidth) showFallback();
+    else image.addEventListener('error', showFallback, { once: true });
+  }
 }
 
 function action(label, href, variant = 'primary') {
@@ -36,7 +51,7 @@ function contactAction(label, destination) {
   return action(label, destination || '#englishpeak-contact');
 }
 
-function renderHero(settings, logoUrl, destination) {
+function renderHero(settings, destination) {
   return '<section class="ep-school-hero" aria-labelledby="englishpeak-title">' +
     '<div class="ep-school-wrap ep-school-hero-grid">' +
       '<div><p class="ep-school-kicker" lang="en">English Peak</p>' +
@@ -45,7 +60,7 @@ function renderHero(settings, logoUrl, destination) {
         '<ul class="ep-school-benefits"><li>Clases 100% en línea</li><li>Horarios flexibles</li><li>Atención personalizada</li></ul>' +
         '<div class="ep-school-actions">' + contactAction(settings.primary_cta_label, destination) +
           (settings.show_team ? action(settings.secondary_cta_label, '#englishpeak-team', 'outline') : '') + '</div>' +
-      '</div><div class="ep-school-hero-brand">' + schoolLogo(logoUrl) + '</div>' +
+      '</div><div class="ep-school-hero-brand">' + schoolLogo + '</div>' +
     '</div></section>';
 }
 
@@ -169,7 +184,7 @@ function renderTestimonials(testimonials) {
     '<div class="ep-school-quotes">' + quotes.join('') + '</div></div></section>';
 }
 
-function renderContact(settings, logoUrl, destination) {
+function renderContact(settings, destination) {
   return '<section class="ep-school-contact" id="englishpeak-contact" tabindex="-1" aria-labelledby="englishpeak-contact-heading">' +
     '<div class="ep-school-wrap ep-school-hero-grid"><div>' +
       '<h2 id="englishpeak-contact-heading">' + escapeHtml(settings.final_heading) + '</h2>' +
@@ -180,7 +195,7 @@ function renderContact(settings, logoUrl, destination) {
           escapeHtml(settings.primary_cta_label) + '</button>') +
         (settings.show_pricing ? action(settings.pricing_cta_label, '#englishpeak-pricing', 'outline') : '') + '</div>' +
       (destination ? '' : '<p class="ep-school-contact-status">La agenda en línea aún no está disponible.</p>') +
-    '</div><div class="ep-school-contact-brand">' + schoolLogo(logoUrl) +
+    '</div><div class="ep-school-contact-brand">' + schoolLogo +
       '<p lang="en">Speak the right way.</p></div></div></section>';
 }
 
@@ -295,12 +310,13 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       if (!pricing.frequencies.includes(selection.frequency)) selection.frequency = pricing.min;
       if (!pricing.formats.includes(selection.format)) selection.format = pricing.formats[0];
       const destination = contactDestination(settings);
-      root.innerHTML = renderHero(settings, logoUrl, destination) +
+      root.innerHTML = renderHero(settings, destination) +
         renderCourses(courses) + renderProgramme(settings) +
         (settings.show_pricing ? renderPricing(settings, pricing, selection, destination) : '') +
         (settings.show_team ? renderTeam(teachers) : '') + renderFaqs(faqs, settings, pricing) +
-        renderTestimonials(testimonials) + renderContact(settings, logoUrl, destination) +
+        renderTestimonials(testimonials) + renderContact(settings, destination) +
         '<dialog class="ep-school-dialog" aria-labelledby="englishpeak-profile-title"></dialog>';
+      useSchoolLogoFallback(root, logoUrl);
       loadPortraits(root);
       const calculator = root.querySelector('.ep-school-calculator');
       if (calculator) updateEstimate(calculator);
