@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  classCount, contactDestination, faqAnswer, initials, photoSource, pricingDisclaimer, pricingModel, tuition, webUrl
+  classCount, contactDestination, defaultCasualPhotoPath, faqAnswer, initials, photoSource,
+  pricingDisclaimer, pricingModel, teacherPortrait, tuition, webUrl
 } from './data.js';
 
 const defaults = {
@@ -83,4 +84,19 @@ test('uses the configured contact fallback order and accepts safe teacher photo 
   }
   assert.equal(webUrl('https://example.test/?class=business'), 'https://example.test/?class=business');
   assert.equal(initials('Prof. Esteban'), 'PE');
+});
+
+test('suggests casual photos from valid slugs and keeps directory portraits professional', () => {
+  assert.equal(defaultCasualPhotoPath('alfred'), '/images/englishpeak/teachers/casualpics/alfred.jpg');
+  assert.equal(defaultCasualPhotoPath('new-teacher'), '/images/englishpeak/teachers/casualpics/new-teacher.jpg');
+  for (const slug of ['', null, '../alfred', 'alfred.jpg', 'Teacher Alfred']) {
+    assert.equal(defaultCasualPhotoPath(slug), '');
+  }
+  const portrait = teacherPortrait({
+    display_name: 'Teacher Alfred',
+    photo_path: '/images/englishpeak/teachers/alfred.jpg',
+    casual_photo_path: defaultCasualPhotoPath('alfred')
+  });
+  assert.match(portrait, /src="\/images\/englishpeak\/teachers\/alfred\.jpg"/);
+  assert.doesNotMatch(portrait, /casualpics/);
 });
