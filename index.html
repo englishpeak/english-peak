@@ -3391,9 +3391,9 @@ checkHamburger();
 
 // Waits for auth session to resolve before opening, so tier-based locks are correct
 (function() {
-  if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
   if (isDebatesRoute()) { openDebates(); return; }
   if (isOppositesRoute()) { openOpposites(); return; }
+  if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
   var params = new URLSearchParams(window.location.search);
   var exercise = params.get('exercise') || (/^\/idioms\/?$/.test(window.location.pathname) ? 'idioms' : null);
   if (!exercise) return;
@@ -3433,7 +3433,7 @@ checkHamburger();
   }, 100);
 })();
 
-// Restore direct routes when using browser Back/Forward.
+// Restore the exercise route when using browser Back/Forward.
 window.addEventListener('popstate', function() {
   if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
   var leavingSchool = document.documentElement.classList.contains('englishpeak-route');
