@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  contactDestination, faqAnswer, initials, photoSource, pricingDisclaimer, pricingModel, tuition, webUrl
+  classCount, contactDestination, faqAnswer, initials, photoSource, pricingDisclaimer, pricingModel, tuition, webUrl
 } from './data.js';
 
 const defaults = {
@@ -33,6 +33,12 @@ test('calculates fractional weeks and rounds fractional cents without applying t
   assert.equal(pricingDisclaimer(defaults, pricingModel(defaults)), 'Las mensualidades son aproximadas y se calculan con base en cuatro semanas de clases.');
 });
 
+test('labels singular, plural and fractional class counts in Spanish', () => {
+  assert.equal(classCount(1), '1 clase');
+  assert.equal(classCount(2), '2 clases');
+  assert.equal(classCount(2 * pricingModel({ ...defaults, estimated_weeks: 4.33 }).weeks / 100), '8.66 clases');
+});
+
 test('validates configured rates, weeks, formats and weekly bounds', () => {
   for (const draft of [
     { hourly_mxn: -0.01 }, { hourly_usd: '19.001' }, { hourly_mxn: '' }, { hourly_usd: 'Infinity' },
@@ -49,14 +55,16 @@ test('builds dependent FAQ answers from the same pricing and policy settings', (
   const settings = {
     ...defaults, hourly_mxn: 333.9, hourly_usd: 21.11, max_weekly_classes: 6, allow_pairs: false,
     paypal_surcharge: 7.25, cancellation_notice_hours: 1, rescheduling_policy: 'Texto de la política.',
-    payment_mexico: 'Transferencia.', payment_international: 'PayPal.',
+    payment_mexico: 'Transferencia o depósito bancario para alumnos en México.',
+    payment_international: 'PayPal y Stripe para alumnos fuera de México.',
     placement_information: 'Texto del examen.', duration_information: 'Texto de duración.'
   };
   const pricing = pricingModel(settings);
   const answer = (answer_kind, text = '') => faqAnswer({ answer_kind, answer: text }, settings, pricing);
   assert.match(answer('pricing'), /\$333\.90 MXN o \$21\.11 USD.*de 1 a 6 clases por semana/);
   assert.doesNotMatch(answer('formats'), /en pareja/);
-  assert.match(answer('payment'), /Transferencia\.[\s\S]+PayPal\.[\s\S]+7\.25%/);
+  assert.equal(answer('payment'), [settings.payment_mexico, settings.payment_international,
+    'Comisión adicional de PayPal cuando aplique: 7.25%.'].join('\n\n'));
   assert.match(answer('rescheduling', 'Nota.'), /1 hora de anticipación\. Texto de la política\.\n\nNota\./);
   assert.equal(answer('placement'), settings.placement_information);
   assert.equal(answer('duration'), settings.duration_information);

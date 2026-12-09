@@ -1,7 +1,7 @@
 const settingsColumns = [
   'id', 'hourly_mxn', 'hourly_usd', 'estimated_weeks', 'min_weekly_classes', 'max_weekly_classes',
   'paypal_surcharge', 'allow_individual', 'allow_pairs', 'pricing_disclaimer', 'payment_mexico', 'payment_international',
-  'hero_headline', 'hero_description', 'school_description', 'core_values', 'evolve_description', 'final_heading',
+  'hero_headline', 'hero_description', 'evolve_description', 'final_heading',
   'final_description', 'cancellation_notice_hours', 'rescheduling_policy', 'placement_information', 'duration_information',
   'contact_url', 'whatsapp_number', 'contact_email', 'evolve_url', 'primary_cta_label', 'secondary_cta_label',
   'pricing_cta_label', 'show_testimonials', 'show_team', 'show_pricing'
@@ -106,6 +106,10 @@ export function money(cents, currency = '') {
   return '$' + formatter.format(cents / 100) + (currency ? ' ' + currency : '');
 }
 
+export function classCount(count) {
+  return number.format(count) + (count === 1 ? ' clase' : ' clases');
+}
+
 export function pricingDisclaimer(settings, pricing) {
   if (pricing.weeks === 100) return settings.pricing_disclaimer.replaceAll('{weeks} semanas', 'una semana').replaceAll('{weeks}', '1');
   const weeksLabel = pricing.weeks === 400 ? 'cuatro' : number.format(pricing.weeks / 100);
@@ -121,7 +125,7 @@ export function faqAnswer(faq, settings, pricing) {
   switch (faq.answer_kind) {
     case 'pricing': {
       const weekly = pricing.min === pricing.max
-        ? pricing.min + (pricing.min === 1 ? ' clase por semana' : ' clases por semana')
+        ? classCount(pricing.min) + ' por semana'
         : 'de ' + pricing.min + ' a ' + pricing.max + ' clases por semana';
       detail = 'La tarifa por hora es de ' + money(pricing.rates.MXN, 'MXN') + ' o ' +
         money(pricing.rates.USD, 'USD') + '. Puedes tomar ' + weekly +
@@ -224,15 +228,17 @@ export function loadPortraits(root) {
 }
 
 export function pricingTable(pricing, pairs = false) {
+  const currencies = Object.keys(pricing.rates);
   const rows = pricing.frequencies.map(frequency => {
-    const amounts = Object.keys(pricing.rates).map(currency => {
+    const amounts = currencies.map(currency => {
       const estimate = tuition(pricing, currency, frequency);
-      return '<td>' + money(estimate.total) +
+      return '<td data-currency="' + currency + '">' + money(estimate.total) +
         (pairs ? '<small>' + money(estimate.perPerson) + ' / persona</small>' : '') + '</td>';
     });
-    return '<tr><th scope="row">' + frequency + '</th>' + amounts.join('') + '</tr>';
+    return '<tr data-frequency="' + frequency + '"><th scope="row">' + frequency + '</th>' + amounts.join('') + '</tr>';
   });
   return '<table class="ep-tuition-table"><thead><tr><th scope="col">Clases por semana</th>' +
-    '<th scope="col">MXN</th><th scope="col">USD</th></tr></thead><tbody>' +
+    currencies.map(currency => '<th scope="col" data-currency="' + currency + '">' + currency + '</th>').join('') +
+    '</tr></thead><tbody>' +
     rows.join('') + '</tbody></table>';
 }

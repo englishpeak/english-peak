@@ -33,7 +33,6 @@ const settingsForms = {
     fields: [
       field('hero_headline', 'Hero headline', 'text', required),
       field('hero_description', 'Hero supporting text', 'textarea', required),
-      field('school_description', 'School description', 'textarea', required),
       field('evolve_description', 'Cambridge Evolve programme description', 'textarea', required),
       field('final_heading', 'Final call-to-action heading', 'text', required),
       field('final_description', 'Final call-to-action supporting text', 'textarea', required)
@@ -173,6 +172,13 @@ function readFields(form, fields) {
 
 function editorFields(section, record) {
   const fields = collections[section].fields;
+  if (section === 'teachers' && !record) {
+    return fields.map(definition => definition === displayOrder ? {
+      ...definition,
+      required: false,
+      help: 'Leave blank to place this teacher before Teacher Alfred if he is last, or at the end of the list.'
+    } : definition);
+  }
   if (section !== 'faqs' || !record || record.answer_kind === 'text') return fields;
   return fields.map(definition => definition.name === 'answer' ?
     field('answer', 'Additional answer text', 'textarea', { help: 'The answer above is included automatically.' }) : definition);
@@ -263,16 +269,10 @@ export function mountEnglishPeakAdmin(root, client) {
   function settingsForm(tab) {
     const { heading, fields } = settingsForms[tab];
     const values = state.settings;
-    const coreValues = tab === 'content' ? '<fieldset class="ep-admin-fields ep-admin-wide"><legend>Core values</legend>' +
-      values.core_values.map((value, index) => {
-        const title = field('value_title_' + index, 'Value ' + (index + 1) + ' title', 'text', required);
-        const description = field('value_description_' + index, 'Value ' + (index + 1) + ' description', 'textarea', required);
-        return renderField(title, { [title.name]: value.title }) + renderField(description, { [description.name]: value.description });
-      }).join('') + '</fieldset>' : '';
     const preview = tab === 'pricing' ? '<section class="ep-admin-wide ep-admin-preview" aria-labelledby="ep-admin-preview-heading">' +
       '<h4 id="ep-admin-preview-heading">Live tuition preview</h4><div data-pricing-preview></div></section>' : '';
     return '<form class="ep-admin-card" data-config="' + tab + '"><h3>' + heading + '</h3><div class="ep-admin-fields">' +
-      fields.map(definition => renderField(definition, values)).join('') + coreValues + preview +
+      fields.map(definition => renderField(definition, values)).join('') + preview +
       '</div><div class="ep-admin-save"><button class="btn btn-primary">Save ' + (tab === 'faqs' ? 'policies' : tab) +
       '</button><p class="ep-admin-notice" data-form-notice role="status"></p></div></form>';
   }
@@ -352,7 +352,7 @@ export function mountEnglishPeakAdmin(root, client) {
   function openEditor(section, row) {
     const collection = collections[section];
     const lastOrder = state[section].at(-1)?.display_order ?? 0;
-    const data = row ?? { display_order: Math.min(lastOrder + 10, 2147483647) };
+    const data = row ?? (section === 'teachers' ? {} : { display_order: Math.min(lastOrder + 10, 2147483647) });
     editedRow = row;
     const automaticAnswer = section === 'faqs' && row && row.answer_kind !== 'text' ?
       '<div class="ep-admin-faq-preview"><strong>Automatic answer</strong><div lang="es-MX">' +
@@ -372,14 +372,6 @@ export function mountEnglishPeakAdmin(root, client) {
     if (tab === 'pricing') {
       if (!pricingModel(values)) throw new Error('Check the rates, weeks and weekly class range.');
       if (!values.pricing_disclaimer.includes('{weeks}')) throw new Error('Include {weeks} in the disclaimer to show the current weeks per month.');
-    }
-
-    if (tab === 'content') {
-      values.core_values = state.settings.core_values.map((_, index) => ({
-        title: form.elements.namedItem('value_title_' + index).value.trim(),
-        description: form.elements.namedItem('value_description_' + index).value.trim()
-      }));
-      if (values.core_values.some(value => !value.title || !value.description)) throw new Error('Enter a title and description for each core value.');
     }
 
     if (tab === 'faqs') values.cancellation_notice_hours = Number(values.cancellation_notice_hours);
@@ -425,9 +417,21 @@ export function mountEnglishPeakAdmin(root, client) {
     if (section === 'faqs' && values.answer === null) values.answer = '';
     const id = await saveCollection(section, values, editingId);
     if (signal.aborted) return;
+    let feedback = 'Saved.';
+    if (section === 'teachers' && values.display_order === null) {
+      try {
+        const teachers = await readSection(client, section, { signal });
+        if (signal.aborted) return;
+        state.teachers = teachers;
+        renderCollection(section);
+      } catch {
+        if (signal.aborted) return;
+        feedback = 'Teacher saved. Reload the page to see the latest display order.';
+      }
+    }
     dialog.close();
     focusRow(id, '[data-edit]', section);
-    notice('Saved.');
+    notice(feedback);
   }
 
   function focusRow(id, selector, section) {
