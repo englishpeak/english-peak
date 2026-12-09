@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { OPPOSITES } from './_lib/opposites-data.js';
 import { WORD_FAMILIES, createWordFamiliesHandler } from './word-families.js';
 
 function fixture({ user = { id: 'verified-user' }, profile = { tier: 'premium', is_admin: false }, authError = null, profileError = null, throws = false } = {}) {
@@ -130,7 +131,7 @@ test('Opposites serves the full bank to both account tiers without checking subs
     await member.handler(request('Bearer valid-token', route), member.res);
     assert.equal(member.res.statusCode, 200);
     assert.equal(member.res.body.userId, 'verified-user');
-    assert.equal(member.res.body.entries.length, 50);
+    assert.equal(member.res.body.entries, OPPOSITES);
     assert.equal(member.res.body.families, undefined);
     assert.equal(member.res.headers['Vercel-CDN-Cache-Control'], 'no-store');
     assert.deepEqual(member.calls, [['getUser', 'valid-token']]);

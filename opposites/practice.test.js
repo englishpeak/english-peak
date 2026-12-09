@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { OPPOSITES } from '../api/_lib/opposites-data.js';
@@ -17,16 +18,25 @@ test('Opposites has one New Practice entry and direct links serve the applicatio
   assert.equal(config.rewrites.find(route => route.source === '/api/opposites')?.destination, '/api/word-families?exercise=opposites');
 });
 
-test('the initial 50 pairs have unique prompts, and every Easy question has one accepted option', () => {
-  assert.equal(OPPOSITES.length, 50);
-  assert.equal(new Set(OPPOSITES.map(entry => entry.id)).size, OPPOSITES.length);
-  assert.equal(new Set(OPPOSITES.map(entry => entry.word.toLowerCase())).size, OPPOSITES.length);
+test('the original 50 pairs retain their prompts, answers, variants and distractors', () => {
+  const original = JSON.stringify(OPPOSITES.slice(0, 50));
+  assert.equal(createHash('sha256').update(original).digest('hex'), 'd18589f96d6470a2398bbfad63fd087f5181d21a005beff1ecf1536151cc43b2');
+});
 
-  for (const entry of OPPOSITES) {
-    assert.equal(entry.opposite.toLowerCase(), entry.prefix + entry.word.toLowerCase());
+test('all 100 pairs have unique lowercase prompts and one accepted Easy option', () => {
+  assert.equal(OPPOSITES.length, 100);
+  assert.equal(new Set(OPPOSITES.map(entry => entry.word)).size, OPPOSITES.length);
+
+  for (const [index, entry] of OPPOSITES.entries()) {
+    assert.equal(entry.id, index + 1);
+    if (entry.prefix) assert.equal(entry.opposite, entry.prefix + entry.word);
+    else assert.deepEqual([entry.word, entry.opposite], ['encourage', 'discourage']);
     const choices = answerOptions(entry);
     assert.equal(choices.length, 4);
-    assert.equal(new Set(choices.map(choice => choice.toLowerCase())).size, 4);
+    assert.equal(new Set(choices).size, 4);
+    for (const text of [entry.word, ...choices, ...(entry.variants ?? [])]) {
+      assert.match(text, /^[a-z]+(?:-[a-z]+)*$/);
+    }
     const correct = choices.filter(choice => createRound([entry]).submit(choice));
     assert.deepEqual(correct, [entry.opposite]);
   }
@@ -38,16 +48,32 @@ test('shuffling can put the correct option in any position', () => {
   assert.equal(new Set(positions).size, 4);
 });
 
-test('typed answers accept case, surrounding whitespace and the defined spelling variant', () => {
-  const entry = OPPOSITES.find(({ word }) => word === 'Organized');
+test('typed answers accept case, surrounding whitespace and defined variants', () => {
+  const entry = OPPOSITES.find(({ word }) => word === 'organized');
   for (const value of ['disorganized', '   dIsOrGaNiSeD  ']) {
     assert.equal(createRound([entry]).submit(value), true);
   }
   for (const value of ['unorganized', 'disorginized', 'dis organized']) {
     assert.equal(createRound([entry]).submit(value), false);
   }
+  for (const pair of OPPOSITES.slice(50)) {
+    for (const value of [pair.opposite, ...(pair.variants ?? [])]) {
+      assert.equal(createRound([pair]).submit(`  ${value.toUpperCase()}  `), true, value);
+    }
+  }
   const conventional = { word: 'Hot', opposite: 'Cold', prefix: null };
   assert.equal(createRound([conventional]).submit('cold'), true);
+});
+
+test('round shuffling can select each pair from the full bank', () => {
+  for (const [index, entry] of OPPOSITES.entries()) {
+    let shuffleIndex = OPPOSITES.length;
+    const round = createRound(OPPOSITES, () => {
+      shuffleIndex--;
+      return shuffleIndex === index ? 0 : (shuffleIndex + 0.5) / (shuffleIndex + 1);
+    });
+    assert.equal(round.current, entry);
+  }
 });
 
 test('rounds sample ten unique words, count one attempt per question and retry only mistakes', () => {
