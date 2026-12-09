@@ -39,9 +39,7 @@ const settingsForms = {
     fields: [
       field('hero_headline', 'Hero headline', 'text', required),
       field('hero_description', 'Hero supporting text', 'textarea', required),
-      field('evolve_description', 'Cambridge Evolve programme description', 'textarea', required),
-      field('final_heading', 'Final call-to-action heading', 'text', required),
-      field('final_description', 'Final call-to-action supporting text', 'textarea', required)
+      field('evolve_description', 'Cambridge Evolve programme description', 'textarea', required)
     ]
   },
   faqs: {
@@ -61,7 +59,6 @@ const settingsForms = {
       field('evolve_url', 'Official Cambridge Evolve URL', 'url'),
       field('primary_cta_label', 'Primary call-to-action label', 'text', required),
       field('secondary_cta_label', 'Hero team button label', 'text', required),
-      field('pricing_cta_label', 'Final pricing button label', 'text', required),
       field('show_testimonials', 'Show published testimonials', 'checkbox'),
       field('show_team', 'Show the teaching team', 'checkbox'),
       field('show_pricing', 'Show the pricing section', 'checkbox')

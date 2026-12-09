@@ -59,9 +59,7 @@
   gap: clamp(24px, 4.2cqi, 58px);
 }
 
-.ep-school-hero h1 { max-width: 12ch; text-wrap: balance; }
-.ep-school-hero h1,
-.ep-school-contact h2 { color: white; }
+.ep-school-hero h1 { max-width: 12ch; text-wrap: balance; color: white; }
 
 .ep-school-kicker {
   margin-bottom: 20px;
@@ -91,9 +89,8 @@
 .ep-school-benefits li { display: flex; align-items: baseline; gap: 7px; }
 .ep-school-benefits li::before { content: "✓" / ""; color: #ddd3ff; }
 
-.ep-school-hero-brand,
-.ep-school-contact-brand {
-  padding: clamp(16px, 3cqi, 46px) 0;
+.ep-school-hero-brand {
+  padding-block: clamp(14px, 2.4cqi, 32px);
   text-align: center;
   border-block: 1px solid #ffffff5c;
   align-self: center;
@@ -106,13 +103,7 @@
   object-fit: contain;
 }
 
-.ep-school-hero-brand { padding-block: clamp(14px, 2.4cqi, 32px); }
 .ep-school-hero-brand .ep-school-logo { width: min(86%, 360px); }
-.ep-school-contact-brand .ep-school-logo { width: min(80%, 300px); margin-bottom: 8px; }
-
-.ep-school-contact-brand p {
-  font: 600 clamp(1.5rem, 3cqi, 2.5rem)/1.15 var(--ep-font-serif);
-}
 
 .ep-school-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
@@ -134,12 +125,10 @@
 .ep-school-button--outline { background: transparent; border-color: #ffffffa8; color: white; }
 .ep-school-button--outline:hover { background: #ffffff24; }
 
-.ep-school-hero .ep-school-button--primary,
-.ep-school-contact .ep-school-button--primary { background: white; color: var(--school-blue); }
-.ep-school-hero .ep-school-button--primary:hover,
-.ep-school-contact .ep-school-button--primary:hover { background: #f1e9ff; }
+.ep-school-hero .ep-school-button--primary { background: white; color: var(--school-blue); }
+.ep-school-hero .ep-school-button--primary:hover { background: #f1e9ff; }
 .ep-school .ep-school-button:disabled { background: #e3e5ed; color: #464d61; cursor: default; }
-.ep-school :is(.ep-school-hero, .ep-school-contact) :focus-visible { outline-color: white; }
+.ep-school .ep-school-hero :focus-visible { outline-color: white; }
 
 .ep-school-courses,
 .ep-school-teachers {
@@ -413,9 +402,6 @@
 .ep-school-quotes blockquote { font-size: 1.08rem; }
 .ep-school-quotes figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; color: var(--school-muted); }
 
-.ep-school-contact { background: var(--school-blue); color: white; padding-block: clamp(44px, 6.5cqi, 83px); }
-.ep-school-contact .ep-school-intro { color: #eff1fa; }
-
 .ep-school-footer {
   padding-block: clamp(40px, 6cqi, 72px) 24px;
   color: white;
@@ -567,7 +553,6 @@
   .ep-school-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .ep-school-hero-brand { justify-self: center; width: min(100%, 280px); }
   .ep-school-hero-brand .ep-school-logo { width: min(86%, 240px); }
-  .ep-school-contact-brand { max-width: 230px; }
 }
 
 @container ep-school (max-width: 490px) {

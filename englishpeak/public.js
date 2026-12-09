@@ -233,17 +233,6 @@ function renderTestimonials(testimonials) {
     '<div class="ep-school-quotes">' + quotes.join('') + '</div></div></section>';
 }
 
-function renderContact(settings, destination) {
-  return '<section class="ep-school-contact" id="englishpeak-contact" tabindex="-1" aria-labelledby="englishpeak-contact-heading">' +
-    '<div class="ep-school-wrap ep-school-hero-grid"><div>' +
-      '<h2 id="englishpeak-contact-heading">' + escapeHtml(settings.final_heading) + '</h2>' +
-      '<div class="ep-school-intro">' + paragraphs(settings.final_description) + '</div>' +
-      '<div class="ep-school-actions">' + contactAction(settings.primary_cta_label, destination) +
-        (settings.show_pricing ? action(settings.pricing_cta_label, '#englishpeak-pricing', 'outline') : '') + '</div>' +
-    '</div><div class="ep-school-contact-brand">' + schoolLogo +
-      '<p lang="en">Speak the right way.</p></div></div></section>';
-}
-
 function loadProfilePhoto(placeholder, teacher) {
   const casual = photoSource(teacher.casual_photo_path) || defaultCasualPhotoPath(teacher.slug);
   const professional = photoSource(teacher.photo_path);
@@ -365,7 +354,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
         renderCourses(courses) + renderProgramme(settings) +
         (settings.show_pricing ? renderPricing(settings, pricing, selection, destination) : '') +
         (settings.show_team ? renderTeam(teachers) : '') + renderFaqs(faqs, settings, pricing) +
-        renderTestimonials(testimonials) + renderContact(settings, destination) + renderSchoolFooter(settings) +
+        renderTestimonials(testimonials) + renderSchoolFooter(settings) +
         '<dialog class="ep-school-dialog" aria-labelledby="englishpeak-profile-title"></dialog>';
       const newForm = root.querySelector('[data-school-contact]');
       if (contactForm) newForm.replaceWith(contactForm);
@@ -375,7 +364,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       loadPortraits(root);
       const calculator = root.querySelector('.ep-school-calculator');
       if (calculator) updateEstimate(calculator);
-      const anchor = document.getElementById(location.hash.slice(1));
+      const anchor = document.getElementById(location.hash === '#englishpeak-contact' ? 'contacto' : location.hash.slice(1));
       if (firstRender && anchor && root.contains(anchor)) scrollToSection(anchor, false);
     } catch (error) {
       if (signal.aborted || current.aborted) return;

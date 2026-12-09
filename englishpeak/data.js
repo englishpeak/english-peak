@@ -1,10 +1,10 @@
 const settingsColumns = [
   'id', 'hourly_mxn', 'hourly_usd', 'estimated_weeks', 'min_weekly_classes', 'max_weekly_classes',
   'paypal_surcharge', 'allow_individual', 'allow_pairs', 'pricing_disclaimer', 'payment_mexico', 'payment_international',
-  'hero_headline', 'hero_description', 'evolve_description', 'final_heading',
-  'final_description', 'cancellation_notice_hours', 'rescheduling_policy', 'placement_information', 'duration_information',
+  'hero_headline', 'hero_description', 'evolve_description',
+  'cancellation_notice_hours', 'rescheduling_policy', 'placement_information', 'duration_information',
   'contact_url', 'whatsapp_number', 'contact_email', 'evolve_url', 'primary_cta_label', 'secondary_cta_label',
-  'pricing_cta_label', 'show_testimonials', 'show_team', 'show_pricing',
+  'show_testimonials', 'show_team', 'show_pricing',
   'facebook_url', 'facebook_enabled', 'instagram_url', 'instagram_enabled', 'tiktok_url', 'tiktok_enabled',
   'youtube_url', 'youtube_enabled', 'footer_description', 'contact_form_heading', 'contact_form_description'
 ].join(',');
