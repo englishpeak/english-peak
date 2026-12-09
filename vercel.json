@@ -2,7 +2,15 @@
   "functions": {
     "api/word-families.js": { "includeFiles": "index.html" }
   },
+  "headers": [
+    { "source": "/englishpeak", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/englishpeak/", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
+    { "source": "/englishpeak", "destination": "/index.html" },
+    { "source": "/englishpeak/", "destination": "/index.html" },
+    { "source": "/admin/englishpeak", "destination": "/english_peak_admin.html" },
+    { "source": "/admin/englishpeak/", "destination": "/english_peak_admin.html" },
     { "source": "/videoconversations", "destination": "/api/word-families?exercise=videoconversations-shell" },
     { "source": "/videoconversations/", "destination": "/api/word-families?exercise=videoconversations-shell" },
     { "source": "/videoconversations/:id([1-9][0-9]*)", "destination": "/api/word-families?exercise=videoconversations-shell" },

@@ -12,6 +12,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ePeak</title>
+<script>
+function isEnglishPeakRoute() {
+  return /^\/englishpeak\/?$/.test(location.pathname);
+}
+
+function setEnglishPeakRoute(active) {
+  document.documentElement.classList.toggle('englishpeak-route', active);
+  var description = document.getElementById('englishpeak-description');
+  if (!active) {
+    document.title = 'ePeak';
+    if (description) description.remove();
+    return;
+  }
+  document.title = 'English Peak | Clases de inglés en línea';
+  if (!description) {
+    description = document.createElement('meta');
+    description.id = 'englishpeak-description';
+    description.name = 'description';
+    description.content = 'Clases de inglés en línea, atención personalizada, horarios flexibles y profesores especializados. Conoce nuestras modalidades, equipo y precios.';
+    document.head.append(description);
+  }
+  if (!document.getElementById('englishpeak-styles')) {
+    var stylesheet = document.createElement('link');
+    stylesheet.id = 'englishpeak-styles';
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = '/englishpeak/styles.css';
+    document.head.append(stylesheet);
+  }
+}
+
+if (isEnglishPeakRoute()) setEnglishPeakRoute(true);
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles/brand-tokens.css">
 <link rel="stylesheet" href="/opposites/styles.css">
@@ -81,6 +113,8 @@ body.sidebar-collapsed .topbar-brand-logo{opacity:1;visibility:visible;transform
 /* ── SCREENS ── */
 .screen{display:none;flex-direction:column;flex:1}
 .screen.active{display:flex}
+.englishpeak-route #screen-dashboard{display:none}
+.englishpeak-route #screen-englishpeak{display:flex}
 .exercise-screen{display:none;flex-direction:column;height:calc(100vh - 0px);}
 .exercise-screen.active{display:flex}
 #exercise-idioms,#exercise-spelling-bee{height:calc(100dvh - 72px);min-height:0}
@@ -326,6 +360,11 @@ body.download-preview-lock{overflow:hidden}
       <div id="userTopbarArea" style="display:flex;align-items:center;gap:10px;"><button class="upgrade-btn" id="signinTopBtn" onclick="showAuthModal('login')" style="background:transparent;border:2px solid var(--navy);color:var(--navy);">🔐 Sign in</button><button class="upgrade-btn" id="upgradeTopBtn" onclick="showModal()">⭐ Get ePeak+</button></div>
     </div>
   </div>
+
+  <section class="screen ep-school" id="screen-englishpeak" lang="es-MX" aria-label="English Peak">
+    <p class="ep-school-state" role="status">Cargando la página de English Peak…</p>
+    <noscript>Activa JavaScript para consultar la información de English Peak.</noscript>
+  </section>
 
   <!-- ═══ DASHBOARD ═══ -->
   <div class="screen active" id="screen-dashboard">
@@ -1859,7 +1898,47 @@ function updateListeningCard(c, isFullAccess) {
 }
 
 // ═══ NAVIGATION ═══
+var _englishPeakUnmount;
+var _englishPeakModuleRequest;
+
+function openEnglishPeakPage() {
+  var screen = document.getElementById('screen-englishpeak');
+  setEnglishPeakRoute(true);
+  document.querySelectorAll('.screen,.exercise-screen,.nav-item').forEach(function(item) { item.classList.remove('active'); });
+  screen.classList.add('active');
+  document.getElementById('topbarTitle').textContent = 'English Peak';
+  document.getElementById('topbarSub').textContent = 'Clases de inglés en línea';
+  closeMobileSidebar();
+  if (_englishPeakUnmount || _englishPeakModuleRequest) return;
+  _englishPeakModuleRequest = import('/englishpeak/public.js').then(function(module) {
+    if (!isEnglishPeakRoute()) return;
+    _englishPeakUnmount = module.mountEnglishPeak(screen, {
+      client: sb,
+      logoUrl: document.querySelector('.sidebar-logo img').src
+    });
+  }).catch(function(error) {
+    console.warn('Could not open English Peak.', error);
+    screen.innerHTML = '<p class="ep-school-state" role="alert">No pudimos abrir la página de English Peak. Vuelve a cargar la página.</p>';
+  }).finally(function() { _englishPeakModuleRequest = null; });
+}
+
+function closeEnglishPeakPage() {
+  document.getElementById('screen-englishpeak').classList.remove('active');
+  if (_englishPeakUnmount) _englishPeakUnmount();
+  _englishPeakUnmount = null;
+  setEnglishPeakRoute(false);
+}
+
+function leaveEnglishPeakPage() {
+  if (!isEnglishPeakRoute()) return false;
+  history.pushState({}, '', '/');
+  closeEnglishPeakPage();
+  window.scrollTo(0, 0);
+  return true;
+}
+
 function showDashboard() {
+  if (leaveEnglishPeakPage()) document.querySelector('.sidebar-nav .nav-item').classList.add('active');
   if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-dashboard').classList.add('active');
@@ -1869,6 +1948,7 @@ function showDashboard() {
 }
 
 async function showDownloads() {
+  leaveEnglishPeakPage();
   if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-downloads').classList.add('active');
@@ -2467,6 +2547,7 @@ var _progressData = []; // full unfiltered list
 var _progressFilter = 'all';
 
 async function showProgress() {
+  leaveEnglishPeakPage();
   if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-progress').classList.add('active');
@@ -2485,6 +2566,7 @@ async function showProgress() {
 async function showProfile() {
   if (/^\/idioms\/?$/.test(window.location.pathname)) history.pushState({}, '', '/');
   if (!_currentUser) { showAuthModal('login'); return; }
+  leaveEnglishPeakPage();
   if (isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-profile').classList.add('active');
@@ -3309,6 +3391,7 @@ checkHamburger();
 
 // Waits for auth session to resolve before opening, so tier-based locks are correct
 (function() {
+  if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
   if (isDebatesRoute()) { openDebates(); return; }
   if (isOppositesRoute()) { openOpposites(); return; }
   var params = new URLSearchParams(window.location.search);
@@ -3350,12 +3433,18 @@ checkHamburger();
   }, 100);
 })();
 
-// Restore the exercise route when using browser Back/Forward.
+// Restore direct routes when using browser Back/Forward.
 window.addEventListener('popstate', function() {
+  if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
+  var leavingSchool = document.documentElement.classList.contains('englishpeak-route');
+  if (leavingSchool) closeEnglishPeakPage();
   if (/^\/idioms\/?$/.test(window.location.pathname)) openIdioms();
   else if (isDebatesRoute()) openDebates();
   else if (isOppositesRoute()) openOpposites();
-  else if (['idioms', 'debates', 'opposites'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) showDashboard();
+  else if (leavingSchool || ['idioms', 'debates', 'opposites'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) {
+    showDashboard();
+    if (leavingSchool) document.querySelector('.sidebar-nav .nav-item').classList.add('active');
+  }
 });
 
 // ═══ EXERCISE MODULES ═══

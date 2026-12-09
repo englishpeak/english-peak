@@ -113,3 +113,12 @@ Apply `supabase/migrations/202611270001_adjust_pay_report_hours.sql` to the
 production Supabase project to enable hour adjustments in **Teachers → Pay
 Reports → Adjust totals**. The migration saves corrected hours and payment
 totals together and updates class deductions for approved and paid reports.
+
+## Página pública de English Peak
+
+1. Aplica la migración `supabase/migrations/20261209202015_english_peak_public_school.sql` al proyecto de Supabase que usa ePeak. Requiere la migración académica que define `public.ep_is_admin()`.
+2. Publica la aplicación en Vercel. `/englishpeak` es la vista previa de acceso directo y devuelve `X-Robots-Tag: noindex`. Cuando llegue el lanzamiento oficial, elimina las entradas de esa cabecera en `vercel.json`.
+3. En **Admin Panel → English Peak → Settings**, configura el destino oficial de contacto. Los botones usan primero la URL principal, después WhatsApp y luego el correo. El enlace oficial de Cambridge Evolve es opcional.
+4. Añade las fotos aprobadas en `images/englishpeak/teachers/`. Los archivos iniciales son `alfred.jpg`, `esteban.jpg`, `tony.jpg`, `salvador.jpg`, `joab.jpg`, `mirna.jpg`, `alex.jpg` y `sonia.jpg`. Mientras tanto, se muestran las iniciales.
+
+La migración inicializa el contenido una sola vez. Las tarifas, los perfiles, las preguntas y los testimonios se gestionan desde `/admin/englishpeak`. Los permisos de administrador se conceden y revocan desde la base de datos o mediante el rol de servicio.

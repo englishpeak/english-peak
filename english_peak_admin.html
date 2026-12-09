@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>English Peak — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/englishpeak/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
@@ -299,6 +300,7 @@ tr:hover td { background: rgba(13,59,111,0.02); }
     <button class="tab-btn" onclick="switchTab('pricing', this)">💸 Pricing <span class="tab-badge" id="badge-pricing">—</span></button>
     <button class="tab-btn" onclick="switchTab('downloads', this)">⬇ Downloads <span class="tab-badge" id="badge-downloads">—</span></button>
     <button class="tab-btn" onclick="switchTab('log', this)">📋 Audit Log</button>
+    <button type="button" class="tab-btn" id="englishPeakAdminTab" onclick="switchTab('englishpeak', this)">English Peak</button>
   </div>
 
   <div class="admin-content">
@@ -559,6 +561,8 @@ tr:hover td { background: rgba(13,59,111,0.02); }
       </div>
     </div>
 
+    <div class="tab-panel ep-school-admin" id="tab-englishpeak"></div>
+
     <!-- ═══ LOG TAB ═══ -->
     <div class="tab-panel" id="tab-log">
       <div class="section-hdr">
@@ -721,6 +725,8 @@ let currentUser = null;
 let allUsers = [];
 let selectedUserId = null;
 let selectedStudentAccount = null;
+let englishPeakAdminUnmount = null;
+let englishPeakAdminModule = null;
 let activeUserFilter = 'all';
 let userFilterTimer = null;
 let userRowCache = new WeakMap();
@@ -776,12 +782,17 @@ async function doLogin() {
     }
   }
 
+  btn.disabled = false;
+  btn.textContent = 'Sign in to Admin Panel';
   currentUser = data.user;
   showApp();
 }
 
 async function doLogout() {
   await sb.auth.signOut();
+  currentUser = null;
+  if (englishPeakAdminUnmount) englishPeakAdminUnmount();
+  englishPeakAdminUnmount = null;
   document.getElementById('adminApp').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginPassword').value = '';
@@ -791,6 +802,7 @@ function showApp() {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminApp').style.display = 'block';
   document.getElementById('adminUserEmail').textContent = currentUser.email;
+  if (isEnglishPeakAdminRoute()) switchTab('englishpeak', document.getElementById('englishPeakAdminTab'), false);
   loadUsers();
   loadCodes();
   loadDownloadsAdmin();
@@ -820,7 +832,30 @@ document.addEventListener('keydown', (e) => {
 // ═══════════════════════════════════
 // TABS
 // ═══════════════════════════════════
-function switchTab(name, btn) {
+function isEnglishPeakAdminRoute() {
+  return /^\/admin\/englishpeak\/?$/.test(location.pathname);
+}
+
+function loadEnglishPeakAdmin() {
+  if (!currentUser || englishPeakAdminUnmount || englishPeakAdminModule) return;
+  const panel = document.getElementById('tab-englishpeak');
+  panel.innerHTML = '<p class="loading" role="status">Loading English Peak…</p>';
+  englishPeakAdminModule = import('/englishpeak/admin.js').then(module => {
+    if (currentUser) englishPeakAdminUnmount = module.mountEnglishPeakAdmin(panel, sb);
+  }).catch(error => {
+    console.warn('Could not open English Peak administration.', error);
+    panel.innerHTML = '<p role="alert">Unable to open English Peak. Reload the page to try again.</p>';
+  }).finally(() => { englishPeakAdminModule = null; });
+}
+
+function switchTab(name, btn, updatePath = true) {
+  if (updatePath && name === 'englishpeak' && !isEnglishPeakAdminRoute()) {
+    const currentTab = document.querySelector('.admin-content > .tab-panel.active');
+    history.replaceState({ adminTab: currentTab?.id.slice(4) || 'users' }, '');
+    history.pushState({ adminTab: 'englishpeak' }, '', '/admin/englishpeak');
+  } else if (updatePath && name !== 'englishpeak' && isEnglishPeakAdminRoute()) {
+    history.pushState({ adminTab: name }, '', '/english_peak_admin.html');
+  }
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
@@ -829,7 +864,20 @@ function switchTab(name, btn) {
   if (name === 'downloads') loadDownloadsAdmin();
   if (name === 'pricing') loadPricingSettings();
   if (name === 'placement') loadPlacementSettings();
+  if (name === 'englishpeak') loadEnglishPeakAdmin();
 }
+
+window.addEventListener('popstate', event => {
+  if (!currentUser) return;
+  if (isEnglishPeakAdminRoute()) {
+    switchTab('englishpeak', document.getElementById('englishPeakAdminTab'), false);
+  } else if (document.getElementById('tab-englishpeak').classList.contains('active')) {
+    const buttons = [...document.querySelectorAll('.admin-tabs .tab-btn')];
+    const name = event.state?.adminTab || 'users';
+    const button = buttons.find(tab => tab.getAttribute('onclick')?.startsWith("switchTab('" + name + "',"));
+    switchTab(button ? name : 'users', button || buttons[0], false);
+  }
+});
 
 // ═══════════════════════════════════
 // USERS
