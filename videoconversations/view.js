@@ -110,11 +110,19 @@ export function mountLesson(screen, lesson) {
 function renderItems(panel, stage, items, positions, index) {
   const vocabulary = stage.content === 'vocabulary';
   panel.innerHTML = `
-    <section class="vc-prompt ep-card" aria-label="${stage.label}">
-      <div class="vc-prompt-body" aria-live="polite" aria-atomic="true">
-        <p class="vc-counter"></p>
-        <h2></h2>
-        ${vocabulary ? '<p class="vc-definition"></p><p class="vc-example"><span>Example</span> <em></em></p>' : ''}
+    <section class="vc-prompt ep-card${vocabulary ? '' : ' vc-question-card'}" aria-label="${stage.label}">
+      <div class="vc-prompt-body">
+        <div class="vc-prompt-heading" aria-live="polite" aria-atomic="true">
+          <p class="vc-counter"></p>
+          <h2></h2>
+        </div>
+        ${vocabulary ? `
+          <div class="vc-vocabulary-controls" role="group" aria-label="Vocabulary details">
+            <button type="button" class="vc-button" aria-expanded="false" aria-controls="vc-definition" data-detail="definition">Show definition</button>
+            <button type="button" class="vc-button" aria-expanded="false" aria-controls="vc-example" data-detail="example">Show example</button>
+          </div>
+          <p class="vc-definition" id="vc-definition" hidden></p>
+          <p class="vc-example" id="vc-example" hidden><span>Example</span> <em></em></p>` : ''}
       </div>
       <nav class="vc-item-controls" aria-label="${stage.item} navigation">
         <button type="button" class="vc-button">Previous ${stage.item.toLowerCase()}</button>
@@ -123,12 +131,24 @@ function renderItems(panel, stage, items, positions, index) {
       <a class="vc-button vc-primary vc-finish" href="${CATALOGUE}" hidden>Back to Conversations</a>
     </section>`;
 
-  const [previous, next] = panel.querySelectorAll('button');
+  const [previous, next] = panel.querySelectorAll('.vc-item-controls button');
   const finish = panel.querySelector('.vc-finish');
   const title = panel.querySelector('h2');
   const counter = panel.querySelector('.vc-counter');
   const definition = panel.querySelector('.vc-definition');
   const example = panel.querySelector('.vc-example em');
+  const detailButtons = panel.querySelectorAll('[data-detail]');
+
+  function setDetailVisibility(button, visible) {
+    const detail = panel.querySelector(`#${button.getAttribute('aria-controls')}`);
+    detail.hidden = !visible;
+    button.setAttribute('aria-expanded', String(visible));
+    button.textContent = `${visible ? 'Hide' : 'Show'} ${button.dataset.detail}`;
+  }
+
+  for (const button of detailButtons) {
+    button.addEventListener('click', () => setDetailVisibility(button, button.getAttribute('aria-expanded') === 'false'));
+  }
 
   function showItem() {
     const position = positions[index];
@@ -137,6 +157,7 @@ function renderItems(panel, stage, items, positions, index) {
     counter.textContent = `${stage.item} ${position + 1} of ${items.length}`;
     title.textContent = vocabulary ? item.expression : item;
     if (vocabulary) {
+      detailButtons.forEach(button => setDetailVisibility(button, false));
       definition.textContent = item.definition;
       example.textContent = item.example;
     }
