@@ -111,7 +111,7 @@ function renderPricing(settings, pricing, selection, destination) {
 
   return '<section class="ep-school-section ep-school-tint" id="englishpeak-pricing" tabindex="-1" aria-labelledby="englishpeak-pricing-heading">' +
     '<div class="ep-school-wrap">' +
-      '<h2 id="englishpeak-pricing-heading">Invierte en tu inglés</h2>' +
+      '<h2 id="englishpeak-pricing-heading">Precios</h2>' +
       '<div class="ep-school-pricing-grid"><div>' + calculator + '</div>' +
         '<div class="ep-school-rates">' +
           '<button class="ep-school-rates-toggle" type="button" aria-expanded="false" aria-controls="englishpeak-rates-body">Ver todas las mensualidades</button>' +
