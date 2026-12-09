@@ -1,5 +1,13 @@
 {
+  "functions": {
+    "api/word-families.js": { "includeFiles": "index.html" }
+  },
   "rewrites": [
+    { "source": "/videoconversations", "destination": "/api/word-families?exercise=videoconversations-shell" },
+    { "source": "/videoconversations/", "destination": "/api/word-families?exercise=videoconversations-shell" },
+    { "source": "/videoconversations/:id([1-9][0-9]*)", "destination": "/api/word-families?exercise=videoconversations-shell" },
+    { "source": "/videoconversations/:id([1-9][0-9]*)/", "destination": "/api/word-families?exercise=videoconversations-shell" },
+    { "source": "/api/videoconversations", "destination": "/api/word-families?exercise=videoconversations" },
     { "source": "/opposites", "destination": "/index.html" },
     { "source": "/opposites/", "destination": "/index.html" },
     { "source": "/api/opposites", "destination": "/api/word-families?exercise=opposites" },

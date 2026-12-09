@@ -1,6 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
 import { OPPOSITES } from './_lib/opposites-data.js';
+import { serveVideoConversationContent, serveVideoConversationsShell } from './_lib/video-conversations.js';
+
+const EXERCISE_NAMES = new Map([
+  ['opposites', 'Opposites'],
+  ['writingpractice', 'Writing Practice'],
+  ['videoconversations', 'Video Conversations'],
+]);
 
 // The canonical audited bank lives in this server function, never in a public
 // static JSON file or browser bundle. IDs 301 and up extend the original 300
@@ -10709,7 +10716,7 @@ export function createWordFamiliesHandler({ supabase }) {
     const authorization = req.headers?.authorization;
     const token = typeof authorization === 'string' ? authorization.match(/^Bearer ([^\s]+)$/i)?.[1] : null;
     const exercise = req.query?.exercise;
-    const exerciseName = exercise === 'opposites' ? 'Opposites' : exercise === 'writingpractice' ? 'Writing Practice' : 'Word Families';
+    const exerciseName = EXERCISE_NAMES.get(exercise) ?? 'Word Families';
     if (!token) return res.status(401).json({ error: `Please sign in to access ${exerciseName}.` });
 
     try {
@@ -10719,9 +10726,11 @@ export function createWordFamiliesHandler({ supabase }) {
       if (error || !data?.user?.id) {
         return res.status(error?.status >= 500 ? 503 : 401).json({ error: 'Your account could not be verified. Please sign in again.' });
       }
+      if (data.user.is_anonymous && (exercise === 'opposites' || exercise === 'videoconversations')) {
+        return res.status(401).json({ error: `Please sign in to access ${exerciseName}.` });
+      }
       // Opposites is available to every account. This shares the existing Vercel function and bearer-token check.
       if (exercise === 'opposites') {
-        if (data.user.is_anonymous) return res.status(401).json({ error: 'Please sign in to access Opposites.' });
         return res.status(200).json({ userId: data.user.id, entries: OPPOSITES });
       }
       const { data: profile, error: profileError } = await supabase
@@ -10734,6 +10743,7 @@ export function createWordFamiliesHandler({ supabase }) {
       if (!hasFullAccessTier(tier)) {
         return res.status(403).json({ error: `${exerciseName} is included with ePeak+.` });
       }
+      if (exercise === 'videoconversations') return serveVideoConversationContent(req.query?.lesson, data.user.id, res);
       // Share the existing function to stay within Vercel's function limit.
       if (exercise === 'writingpractice') {
         return res.status(200).json({
@@ -10759,6 +10769,7 @@ const configuredHandler = process.env.SUPABASE_URL && process.env.SUPABASE_SERVI
   : null;
 
 export default async function handler(req, res) {
+  if (req.query?.exercise === 'videoconversations-shell') return serveVideoConversationsShell(req, res);
   if (!configuredHandler) {
     res.setHeader('Cache-Control', 'private, no-store, max-age=0');
     res.setHeader('CDN-Cache-Control', 'no-store');
