@@ -101,6 +101,15 @@ function contactAction(label, destination) {
   return action(label, destination || '#contacto');
 }
 
+function renderQuickNav(settings) {
+  return '<div class="ep-school-quick-nav"><nav aria-label="Accesos rápidos">' +
+    '<a href="#englishpeak-courses">Modalidades de clases</a>' +
+    (settings.show_pricing ? '<a href="#englishpeak-pricing">Precios</a>' : '') +
+    (settings.show_team ? '<a href="#englishpeak-team" lang="en">The team</a>' : '') +
+    '<a href="#englishpeak-faqs">Preguntas frecuentes</a>' +
+    '<a href="#contacto">Contacto</a></nav></div>';
+}
+
 function renderHero(settings, destination) {
   return '<section class="ep-school-hero" aria-labelledby="englishpeak-title">' +
     '<div class="ep-school-wrap ep-school-hero-grid">' +
@@ -129,7 +138,7 @@ function renderCourses(courses) {
       '<div class="ep-school-course-copy">' + paragraphs(course.description) + '</div>' +
       '</div></article>';
   });
-  return '<section class="ep-school-section" aria-labelledby="englishpeak-courses-heading"><div class="ep-school-wrap">' +
+  return '<section class="ep-school-section" id="englishpeak-courses" tabindex="-1" aria-labelledby="englishpeak-courses-heading"><div class="ep-school-wrap">' +
     '<h2 id="englishpeak-courses-heading">Modalidades de estudio</h2>' +
     (cards.length ? '<div class="ep-school-courses">' + cards.join('') + '</div>' : '<p>No hay modalidades disponibles por el momento.</p>') +
     '</div></section>';
@@ -216,7 +225,7 @@ function renderTeam(teachers) {
 }
 
 function renderFaqs(faqs, settings, pricing) {
-  return '<section class="ep-school-section ep-school-tint" aria-labelledby="englishpeak-faqs-heading">' +
+  return '<section class="ep-school-section ep-school-tint" id="englishpeak-faqs" tabindex="-1" aria-labelledby="englishpeak-faqs-heading">' +
     '<div class="ep-school-wrap ep-school-editorial ep-school-faqs"><h2 id="englishpeak-faqs-heading">Preguntas frecuentes</h2><div>' +
       (faqs.length ? faqs.map(faq => '<details name="englishpeak-faq">' +
         '<summary>' + escapeHtml(faq.question) + '</summary>' +
@@ -287,10 +296,56 @@ function scrollToSection(section, smooth) {
   section.scrollIntoView({ behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
 }
 
+function trackQuickNav(root) {
+  const nav = root.querySelector('.ep-school-quick-nav nav');
+  const hero = root.querySelector('.ep-school-hero');
+  const footer = root.querySelector('.ep-school-footer');
+  const topbar = root.parentElement?.querySelector(':scope > .topbar');
+  let frame = 0;
+
+  function updateAppearance() {
+    const floating = window.scrollY > 0;
+    const { top, height } = nav.getBoundingClientRect();
+    const center = top + height / 2;
+    const overLightSection = hero.getBoundingClientRect().bottom <= center &&
+      footer.getBoundingClientRect().top > center;
+    nav.toggleAttribute('data-floating', floating);
+    nav.toggleAttribute('data-light', floating && overLightSection);
+  }
+
+  function onScroll() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      updateAppearance();
+    });
+  }
+
+  function updateLayout() {
+    root.style.setProperty('--school-topbar-height', (topbar?.offsetHeight ?? 0) + 'px');
+    root.style.setProperty('--school-nav-height', nav.offsetHeight + 'px');
+    updateAppearance();
+  }
+
+  const resize = new ResizeObserver(updateLayout);
+  resize.observe(nav);
+  resize.observe(root);
+  if (topbar) resize.observe(topbar);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateLayout();
+
+  return () => {
+    resize.disconnect();
+    window.removeEventListener('scroll', onScroll);
+    cancelAnimationFrame(frame);
+  };
+}
+
 export function mountEnglishPeak(root, { client, logoUrl }) {
   let request;
   let snapshot;
   let contactForm;
+  let stopQuickNav;
   let teachers = [];
   let pricing;
   const selection = { currency: 'MXN', frequency: null, format: 'individual' };
@@ -356,7 +411,8 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       if (!pricing.formats.includes(selection.format)) selection.format = pricing.formats[0];
       const destination = contactDestination(settings);
       const focused = contactForm?.contains(document.activeElement) ? document.activeElement : null;
-      root.innerHTML = renderHero(settings, destination) +
+      stopQuickNav?.();
+      root.innerHTML = renderQuickNav(settings) + renderHero(settings, destination) +
         renderCourses(courses) + renderProgramme(settings) +
         (settings.show_pricing ? renderPricing(settings, pricing, selection, destination) : '') +
         (settings.show_team ? renderTeam(teachers) : '') + renderFaqs(faqs, settings, pricing) +
@@ -371,11 +427,13 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
       root.querySelectorAll('.ep-school-course-media img').forEach(showLoadedImage);
       const calculator = root.querySelector('.ep-school-calculator');
       if (calculator) updateEstimate(calculator);
+      stopQuickNav = trackQuickNav(root);
       const anchor = document.getElementById(location.hash === '#englishpeak-contact' ? 'contacto' : location.hash.slice(1));
       if (firstRender && anchor && root.contains(anchor)) scrollToSection(anchor, false);
     } catch (error) {
       if (signal.aborted || current.aborted) return;
       snapshot = null;
+      stopQuickNav?.();
       console.warn('English Peak content could not be loaded.', error);
       root.innerHTML = '<div class="ep-school-state"><h1>English Peak</h1>' +
         '<p role="alert">No pudimos cargar la información de la escuela. Vuelve a intentarlo en un momento.</p>' +
@@ -436,6 +494,7 @@ export function mountEnglishPeak(root, { client, logoUrl }) {
     lifecycle.abort();
     request?.abort();
     channel?.close();
+    stopQuickNav?.();
     root.replaceChildren();
   };
 }
