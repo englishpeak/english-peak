@@ -51,11 +51,11 @@ test("Every Set 17 prompt gains alternatives, with more coverage for longer prom
   for (const [index, sentence] of set.sentences.entries()) {
     const additions = sentence.acceptedAnswers.slice(originalSet.sentences[index].acceptedAnswers.length);
     const isLongerPrompt = sentence.spanish.split(/\s+/).length >= 10;
-    assert.ok(additions.length >= (isLongerPrompt ? 14 : 7), `Hard alternatives for item ${sentence.id}`);
+    assert.ok(additions.length >= (isLongerPrompt ? 24 : 12), `Hard alternatives for item ${sentence.id}`);
 
     const opening = sentence.mediumPrompt.slice(0, -3);
     const mediumAdditions = additions.filter(answer => answer.startsWith(`${opening} `));
-    assert.ok(mediumAdditions.length >= 3, `Medium alternatives for item ${sentence.id}`);
+    assert.ok(mediumAdditions.length >= 5, `Medium alternatives for item ${sentence.id}`);
   }
 });
 
