@@ -113,7 +113,7 @@ function renderQuickNav(settings) {
 function renderHero(settings, destination) {
   return '<section class="ep-school-hero" aria-labelledby="englishpeak-title">' +
     '<div class="ep-school-wrap ep-school-hero-grid">' +
-      '<div><p class="ep-school-kicker" lang="en">English Peak</p>' +
+      '<div>' +
         '<h1 id="englishpeak-title" lang="en">' + escapeHtml(settings.hero_headline) + '</h1>' +
         '<div class="ep-school-hero-intro">' + paragraphs(settings.hero_description) + '</div>' +
         '<ul class="ep-school-benefits"><li>Clases 100% en línea</li><li>Horarios flexibles</li><li>Atención personalizada</li></ul>' +
@@ -152,7 +152,8 @@ function renderProgramme(settings) {
       (evolveUrl ? '<a class="ep-school-text-link" href="' + escapeHtml(evolveUrl) +
         '" target="_blank" rel="noopener noreferrer">Conoce el programa Evolve <span aria-hidden="true">↗</span></a>' : '') +
     '</div><aside class="ep-school-programme-note"><h3>Examen de colocación</h3>' +
-      paragraphs(settings.placement_information) + '<p class="ep-school-meet">Clases en línea por Google Meet</p>' +
+      paragraphs(settings.placement_information) + '<p class="ep-school-meet">' +
+        '<img src="/images/englishpeak/google-meet.svg" alt="" width="22" height="22">Clases en línea por Google Meet</p>' +
     '</aside></div></section>';
 }
 
@@ -298,19 +299,11 @@ function scrollToSection(section, smooth) {
 
 function trackQuickNav(root) {
   const nav = root.querySelector('.ep-school-quick-nav nav');
-  const hero = root.querySelector('.ep-school-hero');
-  const footer = root.querySelector('.ep-school-footer');
   const topbar = root.parentElement?.querySelector(':scope > .topbar');
   let frame = 0;
 
   function updateAppearance() {
-    const floating = window.scrollY > 0;
-    const { top, height } = nav.getBoundingClientRect();
-    const center = top + height / 2;
-    const overLightSection = hero.getBoundingClientRect().bottom <= center &&
-      footer.getBoundingClientRect().top > center;
-    nav.toggleAttribute('data-floating', floating);
-    nav.toggleAttribute('data-light', floating && overLightSection);
+    nav.toggleAttribute('data-floating', window.scrollY > 0);
   }
 
   function onScroll() {
