@@ -19,6 +19,7 @@ function isEnglishPeakRoute() {
 
 function setEnglishPeakRoute(active) {
   document.documentElement.classList.toggle('englishpeak-route', active);
+  document.documentElement.classList.toggle('englishpeak-standalone', active && !history.state?.englishPeakEmbedded);
   var description = document.getElementById('englishpeak-description');
   if (!active) {
     document.title = 'ePeak';
@@ -60,7 +61,7 @@ html,body{height:100%;font-family:'Outfit',sans-serif;background:var(--bg);color
 .sidebar-logo img{width:100%;max-width:126px;height:auto;display:block;flex-shrink:0;transition:opacity .2s,width .28s ease}
 body.sidebar-collapsed .sidebar-logo{padding:0 10px 18px;min-height:62px}
 body.sidebar-collapsed .sidebar-logo img{opacity:0;width:0;overflow:hidden}
-.sidebar-nav{padding:16px 8px;flex:1;overflow:hidden}
+.sidebar-nav{padding:16px 8px;flex:1;overflow:auto}
 .nav-item{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;color:rgba(255,255,255,0.55);font-size:0.88rem;font-weight:500;cursor:pointer;transition:all .2s;margin-bottom:4px;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif;white-space:nowrap;overflow:hidden}
 .nav-item[href]{text-decoration:none}
 .nav-role-access{display:none}
@@ -116,6 +117,9 @@ body.sidebar-collapsed .topbar-brand-logo{opacity:1;visibility:visible;transform
 .englishpeak-route body{height:auto;overflow-x:clip}
 .englishpeak-route #screen-dashboard{display:none}
 .englishpeak-route #screen-englishpeak{display:flex}
+.englishpeak-standalone .sidebar,.englishpeak-standalone .sidebar-backdrop,.englishpeak-standalone .sidebar-toggle,.englishpeak-standalone .hamburger{display:none!important}
+.englishpeak-standalone body .main{margin-left:0}
+.englishpeak-standalone .topbar-brand-logo{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
 .exercise-screen{display:none;flex-direction:column;height:calc(100vh - 0px);}
 .exercise-screen.active{display:flex}
 #exercise-idioms,#exercise-spelling-bee{height:calc(100dvh - 72px);min-height:0}
@@ -316,6 +320,7 @@ body.download-preview-lock{overflow:hidden}
   </div>
   <nav class="sidebar-nav">
     <button class="nav-item active" onclick="showDashboard()"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="nav-label">Dashboard</span></button>
+    <a class="nav-item" id="navEnglishPeak" href="/englishpeak" onclick="openEnglishPeakPage(event)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span class="nav-label">Clases en línea</span></a>
     <button class="nav-item nav-new" onclick="showNewPractice()"><span class="icon">✦</span><span class="nav-label">NEW</span><span class="nav-new-pill">NEW</span></button>
     <button class="nav-item" id="navProgress" onclick="showProgress()"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="nav-label">My Progress</span></button>
     <button class="nav-item" onclick="showModal()"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="nav-label">ePeak+</span></button>
@@ -1902,11 +1907,22 @@ function updateListeningCard(c, isFullAccess) {
 var _englishPeakUnmount;
 var _englishPeakModuleRequest;
 
-function openEnglishPeakPage() {
+function openEnglishPeakPage(event) {
+  if (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!isEnglishPeakRoute()) {
+      history.pushState({ englishPeakEmbedded: true }, '', '/englishpeak');
+      window.scrollTo(0, 0);
+    }
+  }
   var screen = document.getElementById('screen-englishpeak');
   setEnglishPeakRoute(true);
   document.querySelectorAll('.screen,.exercise-screen,.nav-item').forEach(function(item) { item.classList.remove('active'); });
   screen.classList.add('active');
+  var navItem = document.getElementById('navEnglishPeak');
+  navItem.classList.add('active');
+  navItem.setAttribute('aria-current', 'page');
   document.getElementById('topbarTitle').textContent = 'English Peak';
   document.getElementById('topbarSub').textContent = 'Clases de inglés en línea';
   closeMobileSidebar();
@@ -1925,6 +1941,9 @@ function openEnglishPeakPage() {
 
 function closeEnglishPeakPage() {
   document.getElementById('screen-englishpeak').classList.remove('active');
+  var navItem = document.getElementById('navEnglishPeak');
+  navItem.classList.remove('active');
+  navItem.removeAttribute('aria-current');
   if (_englishPeakUnmount) _englishPeakUnmount();
   _englishPeakUnmount = null;
   setEnglishPeakRoute(false);
@@ -3235,7 +3254,7 @@ async function submitPayment() {
   if (!hash || hash.indexOf('type=recovery') === -1) return;
 
   // Limpia el hash de la URL para que no se repita
-  history.replaceState({}, document.title, window.location.pathname);
+  history.replaceState(history.state, document.title, window.location.pathname);
 
   // Supabase procesa el hash automáticamente al inicializarse.
   // Esperamos a que el cliente termine y luego mostramos el modal de nueva contraseña.
@@ -3321,11 +3340,11 @@ async function submitNewPassword() {
     setTimeout(async function() {
       if (_currentUser) await loadProfile();
       alert('✅ ¡Suscripción activada! Bienvenido a ePeak+. Ya tienes acceso completo.');
-      history.replaceState({}, document.title, window.location.pathname);
+      history.replaceState(history.state, document.title, window.location.pathname);
     }, 1500);
   } else if (payment === 'cancelled') {
     alert('Suscripción cancelada. Puedes intentarlo de nuevo cuando quieras.');
-    history.replaceState({}, document.title, window.location.pathname);
+    history.replaceState(history.state, document.title, window.location.pathname);
   }
 })();
 
