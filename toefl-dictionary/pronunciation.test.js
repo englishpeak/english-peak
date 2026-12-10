@@ -25,7 +25,7 @@ function fixture(t, fetchPronunciation) {
     async close() {}
   }
   const originalWindow = globalThis.window;
-  globalThis.window = { AudioContext };
+  globalThis.window = { AudioContext, navigator: {} };
   const player = createPronunciationPlayer((id, signal) => {
     requests.push({ id, signal });
     return fetchPronunciation(id, signal);
@@ -51,6 +51,28 @@ function deferred() {
   });
   return { promise, resolve, reject };
 }
+
+test('the click uses the media audio session until pronunciation ends or is stopped', async t => {
+  const { promise, resolve } = deferred();
+  const { player, play, starts } = fixture(t, () => promise);
+  const audioSession = { type: 'auto' };
+  window.navigator.audioSession = audioSession;
+  player.preload('first');
+  assert.equal(audioSession.type, 'auto');
+
+  const playing = play('first');
+  assert.equal(audioSession.type, 'playback');
+  resolve(audioResponse());
+  await playing;
+  assert.equal(audioSession.type, 'playback');
+  starts[0].onended();
+  assert.equal(audioSession.type, 'auto');
+
+  await play('first');
+  assert.equal(audioSession.type, 'playback');
+  player.stop();
+  assert.equal(audioSession.type, 'auto');
+});
 
 test('the click shares the preload and replay uses the decoded clip', async t => {
   const { promise, resolve } = deferred();
