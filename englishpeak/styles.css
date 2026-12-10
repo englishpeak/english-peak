@@ -103,7 +103,12 @@
   object-fit: contain;
 }
 
-.ep-school-hero-brand .ep-school-logo { width: min(86%, 360px); }
+.ep-school-hero-brand .ep-school-logo { width: min(43%, 180px); }
+
+.ep-school-hero-slogan {
+  margin-top: 12px;
+  font: 600 clamp(1.25rem, 2cqi, 1.5rem)/1.2 var(--ep-font-serif);
+}
 
 .ep-school-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
@@ -576,7 +581,7 @@
 @container ep-school (max-width: 560px) {
   .ep-school-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .ep-school-hero-brand { justify-self: center; width: min(100%, 280px); }
-  .ep-school-hero-brand .ep-school-logo { width: min(86%, 240px); }
+  .ep-school-hero-brand .ep-school-logo { width: min(43%, 120px); }
 }
 
 @container ep-school (max-width: 490px) {
