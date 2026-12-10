@@ -10,3 +10,6 @@ supabase/migrations/*_english_peak_phase_2.sql
 supabase/migrations/*_english_peak_casual_teacher_photos.sql
 supabase/migrations/*_english_peak_contact.sql
 supabase/migrations/*_english_peak_course_thumbnails.sql
+
+# Teacher Alfred database and Storage setup.
+supabase/migrations/*_teacher_alfred_landing.sql

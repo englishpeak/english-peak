@@ -8,6 +8,8 @@
 <title>English Peak — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/englishpeak/styles.css">
+<link rel="stylesheet" href="/teacheralfred/styles.css">
+<link rel="stylesheet" href="/teacheralfred/admin.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
@@ -301,6 +303,7 @@ tr:hover td { background: rgba(13,59,111,0.02); }
     <button class="tab-btn" onclick="switchTab('downloads', this)">⬇ Downloads <span class="tab-badge" id="badge-downloads">—</span></button>
     <button class="tab-btn" onclick="switchTab('log', this)">📋 Audit Log</button>
     <button type="button" class="tab-btn" id="englishPeakAdminTab" onclick="switchTab('englishpeak', this)">English Peak</button>
+    <button type="button" class="tab-btn" onclick="switchTab('teacheralfred', this)">Teacher Alfred</button>
   </div>
 
   <div class="admin-content">
@@ -562,6 +565,7 @@ tr:hover td { background: rgba(13,59,111,0.02); }
     </div>
 
     <div class="tab-panel ep-school-admin" id="tab-englishpeak"></div>
+    <div class="tab-panel ta-admin" id="tab-teacheralfred"></div>
 
     <!-- ═══ LOG TAB ═══ -->
     <div class="tab-panel" id="tab-log">
@@ -727,6 +731,8 @@ let selectedUserId = null;
 let selectedStudentAccount = null;
 let englishPeakAdminUnmount = null;
 let englishPeakAdminModule = null;
+let teacherAlfredAdminUnmount = null;
+let teacherAlfredAdminModule = null;
 let activeUserFilter = 'all';
 let userFilterTimer = null;
 let userRowCache = new WeakMap();
@@ -793,6 +799,8 @@ async function doLogout() {
   currentUser = null;
   if (englishPeakAdminUnmount) englishPeakAdminUnmount();
   englishPeakAdminUnmount = null;
+  if (teacherAlfredAdminUnmount) teacherAlfredAdminUnmount();
+  teacherAlfredAdminUnmount = null;
   document.getElementById('adminApp').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginPassword').value = '';
@@ -802,7 +810,8 @@ function showApp() {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminApp').style.display = 'block';
   document.getElementById('adminUserEmail').textContent = currentUser.email;
-  if (isEnglishPeakAdminRoute()) switchTab('englishpeak', document.getElementById('englishPeakAdminTab'), false);
+  const routedTab = adminTabForPath();
+  if (routedTab) switchTab(routedTab, adminTabButton(routedTab), false);
   loadUsers();
   loadCodes();
   loadDownloadsAdmin();
@@ -832,8 +841,19 @@ document.addEventListener('keydown', (e) => {
 // ═══════════════════════════════════
 // TABS
 // ═══════════════════════════════════
-function isEnglishPeakAdminRoute() {
-  return /^\/admin\/englishpeak\/?$/.test(location.pathname);
+const dedicatedAdminRoutes = {
+  englishpeak: '/admin/englishpeak',
+  teacheralfred: '/admin/teacheralfred'
+};
+
+function adminTabForPath() {
+  const path = location.pathname.replace(/\/$/, '');
+  return Object.keys(dedicatedAdminRoutes).find(name => dedicatedAdminRoutes[name] === path);
+}
+
+function adminTabButton(name) {
+  const buttons = [...document.querySelectorAll('.admin-tabs .tab-btn')];
+  return buttons.find(tab => tab.getAttribute('onclick')?.startsWith("switchTab('" + name + "',"));
 }
 
 function loadEnglishPeakAdmin() {
@@ -848,13 +868,24 @@ function loadEnglishPeakAdmin() {
   }).finally(() => { englishPeakAdminModule = null; });
 }
 
+function loadTeacherAlfredAdmin() {
+  if (!currentUser || teacherAlfredAdminUnmount || teacherAlfredAdminModule) return;
+  const panel = document.getElementById('tab-teacheralfred');
+  panel.innerHTML = '<p class="loading" role="status">Loading Teacher Alfred…</p>';
+  teacherAlfredAdminModule = import('/teacheralfred/admin.js').then(module => {
+    if (currentUser) teacherAlfredAdminUnmount = module.mountTeacherAlfredAdmin(panel, sb);
+  }).catch(error => {
+    console.warn('Could not open Teacher Alfred administration.', error);
+    panel.innerHTML = '<p role="alert">Unable to open Teacher Alfred. Reload the page to try again.</p>';
+  }).finally(() => { teacherAlfredAdminModule = null; });
+}
+
 function switchTab(name, btn, updatePath = true) {
-  if (updatePath && name === 'englishpeak' && !isEnglishPeakAdminRoute()) {
+  const routedTab = adminTabForPath();
+  if (updatePath && name !== routedTab && (routedTab || dedicatedAdminRoutes[name])) {
     const currentTab = document.querySelector('.admin-content > .tab-panel.active');
     history.replaceState({ adminTab: currentTab?.id.slice(4) || 'users' }, '');
-    history.pushState({ adminTab: 'englishpeak' }, '', '/admin/englishpeak');
-  } else if (updatePath && name !== 'englishpeak' && isEnglishPeakAdminRoute()) {
-    history.pushState({ adminTab: name }, '', '/english_peak_admin.html');
+    history.pushState({ adminTab: name }, '', dedicatedAdminRoutes[name] || '/english_peak_admin.html');
   }
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -865,18 +896,14 @@ function switchTab(name, btn, updatePath = true) {
   if (name === 'pricing') loadPricingSettings();
   if (name === 'placement') loadPlacementSettings();
   if (name === 'englishpeak') loadEnglishPeakAdmin();
+  if (name === 'teacheralfred') loadTeacherAlfredAdmin();
 }
 
 window.addEventListener('popstate', event => {
   if (!currentUser) return;
-  if (isEnglishPeakAdminRoute()) {
-    switchTab('englishpeak', document.getElementById('englishPeakAdminTab'), false);
-  } else if (document.getElementById('tab-englishpeak').classList.contains('active')) {
-    const buttons = [...document.querySelectorAll('.admin-tabs .tab-btn')];
-    const name = event.state?.adminTab || 'users';
-    const button = buttons.find(tab => tab.getAttribute('onclick')?.startsWith("switchTab('" + name + "',"));
-    switchTab(button ? name : 'users', button || buttons[0], false);
-  }
+  const name = adminTabForPath() || event.state?.adminTab || 'users';
+  const button = adminTabButton(name);
+  switchTab(button ? name : 'users', button || adminTabButton('users'), false);
 });
 
 // ═══════════════════════════════════

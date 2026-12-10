@@ -1,0 +1,130 @@
+.ta-page {
+  margin: 0;
+  background: #05052f;
+}
+
+.ta-landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 54px 20px 64px;
+  background: var(--ta-background-color, #05052f);
+  color: var(--ta-text-color, #ffffff);
+  font-family: Outfit, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  text-align: center;
+}
+
+.ta-page .ta-landing {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.ta-landing .ta-logo,
+.ta-landing .ta-profile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ta-landing .ta-logo {
+  width: min(100%, 300px);
+  min-height: 38px;
+  aspect-ratio: 1807 / 445;
+  margin: 0 0 28px;
+}
+
+.ta-landing .ta-logo-text {
+  font: normal 32px/1.1 Georgia, serif;
+}
+
+.ta-landing .ta-profile {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 23px;
+}
+
+.ta-landing .ta-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+}
+
+.ta-landing .ta-profile .ta-image {
+  object-fit: cover;
+}
+
+.ta-landing [data-ta-image] > span {
+  visibility: hidden;
+}
+
+.ta-landing [data-ta-image] > .ta-image {
+  visibility: visible;
+}
+
+@supports ((mask-image: url('/images/teacheralfred/logo.png')) or (-webkit-mask-image: url('/images/teacheralfred/logo.png'))) {
+  .ta-landing .ta-logo[data-ta-image="fallback"] {
+    background: currentColor;
+    -webkit-mask: url('/images/teacheralfred/logo.png') center / contain no-repeat;
+    mask: url('/images/teacheralfred/logo.png') center / contain no-repeat;
+  }
+
+  .ta-landing .ta-logo[data-ta-image="fallback"] > .ta-image {
+    visibility: hidden;
+  }
+}
+
+.ta-landing .ta-intro {
+  width: min(100%, 430px);
+  margin: 24px 0 30px;
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.ta-landing .ta-navigation,
+.ta-landing .ta-links {
+  width: min(100%, 400px);
+}
+
+.ta-landing .ta-links {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ta-landing .ta-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ta-button-background-color, #ffffff);
+  color: var(--ta-button-text-color, #05052f);
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.ta-landing a.ta-link:hover { opacity: 0.9; }
+.ta-landing a.ta-link:active { opacity: 0.8; }
+.ta-landing a.ta-link:focus-visible { outline: 2px solid var(--ta-text-color, #ffffff); outline-offset: 4px; }
+
+@media (max-width: 480px) {
+  .ta-landing { padding: 42px 20px 48px; }
+}

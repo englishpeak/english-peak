@@ -1,0 +1,147 @@
+.ta-admin [hidden] { display: none; }
+
+.ta-admin .section-hdr a { text-decoration: none; }
+
+.ta-admin .ta-admin-tabs,
+.ta-admin .ta-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ta-admin .ta-admin-tabs {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.ta-admin .ta-admin-tabs button {
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ta-admin .ta-admin-tabs [aria-selected="true"] {
+  border-bottom-color: var(--purple);
+  font-weight: 600;
+}
+
+.ta-admin .ta-admin-status { margin-bottom: 16px; color: var(--green); }
+.ta-admin .ta-admin-status:empty { margin: 0; }
+.ta-admin .ta-admin-error { color: var(--red); }
+.ta-admin .ta-admin-toolbar { margin-bottom: 16px; }
+
+.ta-admin .ta-admin-form,
+.ta-admin .ta-admin-link {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.ta-admin .ta-link-form { margin-bottom: 16px; }
+
+.ta-admin .ta-admin-form fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 0;
+}
+
+.ta-admin .ta-admin-form legend {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ta-admin .ta-admin-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.ta-admin .ta-admin-form label.ta-admin-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ta-admin .ta-admin-form input:not([type="checkbox"], [type="color"]),
+.ta-admin .ta-admin-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.ta-admin .ta-admin-form textarea { resize: vertical; }
+.ta-admin .ta-admin-form button { justify-self: start; }
+.ta-admin .ta-admin-form input[type="color"] { width: 48px; height: 36px; }
+.ta-admin button:disabled { cursor: default; opacity: 0.55; }
+
+.ta-admin .ta-admin-links {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.ta-admin .ta-admin-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.ta-admin .ta-drag-handle {
+  padding: 5px 8px;
+  color: var(--navy);
+  font-size: 1.3rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.ta-admin .ta-drag-target { outline: 2px solid var(--sky); }
+.ta-admin .ta-link-details { overflow-wrap: anywhere; }
+.ta-admin .ta-link-details strong { display: block; }
+.ta-admin .ta-link-details span,
+.ta-admin .ta-upload-help,
+.ta-admin .ta-admin-upload p { color: var(--navy); font-size: 0.86rem; }
+
+.ta-admin .ta-link-status {
+  border-radius: 20px;
+  padding: 4px 9px;
+  background: var(--bg);
+  color: var(--navy);
+  font-size: 0.8rem;
+}
+
+.ta-admin .ta-link-status[data-active="true"] { background: var(--green-bg); color: var(--green); }
+
+.ta-admin .ta-admin-appearance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.ta-admin .ta-admin-upload { display: grid; gap: 6px; }
+.ta-admin .ta-admin-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ta-admin .ta-admin-preview h3 { margin-bottom: 12px; color: var(--navy); }
+.ta-admin .ta-admin-preview .ta-landing { padding: 32px 16px; border-radius: 12px; }
+
+@media (max-width: 820px) {
+  .ta-admin .ta-admin-appearance { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .ta-admin .ta-admin-link { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ta-admin .ta-admin-link .ta-admin-actions { grid-column: 2 / -1; }
+}
