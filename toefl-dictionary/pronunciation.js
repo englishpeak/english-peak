@@ -13,13 +13,14 @@ export function createPronunciationPlayer(fetchPronunciation) {
 
   function stopPlayback() {
     if (!current) return;
-    const { source, update } = current;
+    const { source, update, restoreAudioSession } = current;
     current = null;
     if (source) {
       source.onended = null;
       source.stop();
       source.disconnect();
     }
+    restoreAudioSession?.();
     update('idle', '');
   }
 
@@ -57,6 +58,13 @@ export function createPronunciationPlayer(fetchPronunciation) {
     current = request;
     update('loading', 'Loading pronunciation…');
     try {
+      // iOS treats Web Audio as ambient unless the page requests a media playback session.
+      const audioSession = window.navigator.audioSession;
+      if (audioSession && audioSession.type !== 'playback') {
+        const previousType = audioSession.type;
+        audioSession.type = 'playback';
+        request.restoreAudioSession = () => { audioSession.type = previousType; };
+      }
       // Resume within the click gesture so Safari can play after the authenticated fetch.
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       context ??= new AudioContext();
