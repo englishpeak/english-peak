@@ -163,9 +163,10 @@ export function mountTeacherAlfredAdmin(panel, client) {
     renderPreview();
   }
 
-  async function run(action, failureMessage) {
+  async function run(action, failureMessage, pendingMessage = 'Saving…') {
     if (busy) return;
     busy = true;
+    say(pendingMessage);
     view.setAttribute('aria-busy', 'true');
     linkForm.querySelector('fieldset').disabled = true;
     appearanceForm.querySelector('fieldset').disabled = true;
@@ -182,7 +183,6 @@ export function mountTeacherAlfredAdmin(panel, client) {
   }
 
   function load() {
-    say('Loading Teacher Alfred settings…');
     return run(async () => {
       [settings, links] = await Promise.all([readSettings(client), readLinks(client)]);
       for (const field of appearanceFields) appearanceForm.elements[field].value = settings[field];
@@ -197,7 +197,7 @@ export function mountTeacherAlfredAdmin(panel, client) {
     }, () => {
       retryButton.hidden = false;
       return 'Teacher Alfred settings could not be loaded.';
-    });
+    }, 'Loading Teacher Alfred settings…');
   }
 
   function openLinkForm(link) {
