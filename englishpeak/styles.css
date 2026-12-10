@@ -90,9 +90,7 @@
 .ep-school-benefits li::before { content: "✓" / ""; color: #ddd3ff; }
 
 .ep-school-hero-brand {
-  padding-block: clamp(14px, 2.4cqi, 32px);
   text-align: center;
-  border-block: 1px solid #ffffff5c;
   align-self: center;
 }
 
@@ -107,7 +105,9 @@
 
 .ep-school-hero-slogan {
   margin-top: 12px;
-  font: 600 clamp(1.25rem, 2cqi, 1.5rem)/1.2 var(--ep-font-serif);
+  padding-top: 12px;
+  border-top: 1px solid #ffffff5c;
+  font: 400 clamp(1.25rem, 2cqi, 1.5rem)/1.2 "Gill Sans", "Gill Sans MT", var(--ep-font-sans);
 }
 
 .ep-school-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

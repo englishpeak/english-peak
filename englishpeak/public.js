@@ -13,12 +13,13 @@ const courseIcons = {
 };
 
 const personalityFields = {
-  favourite_artist: 'Banda o artista favorito',
-  favourite_colour: 'Color favorito',
-  favourite_snack: 'Snack favorito',
-  pineapple_answer: '¿Piña en la pizza?',
-  favourite_word: 'Palabra favorita',
-  pronunciation: 'Pronunciación'
+  experience_years: 'Years of experience:',
+  favourite_artist: 'Favorite band or artist?',
+  favourite_colour: 'Favorite color?',
+  favourite_snack: 'Favorite snack?',
+  pineapple_answer: 'Pineapple on pizza?',
+  favourite_word: 'Favorite word:',
+  pronunciation: 'Pronunciation:'
 };
 
 const pizzaAndPineapple = '🍕🍍';
@@ -260,16 +261,16 @@ function loadProfilePhoto(placeholder, teacher) {
 }
 
 function openTeacher(dialog, teacher, opener) {
-  const details = Object.entries(personalityFields).filter(([field]) => teacher[field]).map(([field, label]) => {
+  const details = Object.entries(personalityFields).filter(([field]) => teacher[field] != null && teacher[field] !== '').map(([field, label]) => {
     const value = escapeHtml(teacher[field]);
     const emoji = profileEmojis[teacher.slug]?.[field];
     const decoration = emoji ? '<span aria-hidden="true">' + emoji + '</span>' : '';
     const answer = emoji === pizzaAndPineapple ? decoration + ' ' + value : [value, decoration].filter(Boolean).join(' ');
-    return '<div><dt>' + label + '</dt><dd lang="en">' + answer + '</dd></div>';
+    return '<div><dt>' + label + '</dt><dd>' + answer + '</dd></div>';
   });
   const information = paragraphs(teacher.biography) +
     (teacher.specialisations ? '<h3>Especialidades</h3>' + paragraphs(teacher.specialisations) : '') +
-    (details.length ? '<dl>' + details.join('') + '</dl>' : '');
+    (details.length ? '<dl lang="en">' + details.join('') + '</dl>' : '');
   dialog.innerHTML = '<div class="ep-school-dialog-heading"><div><h2 id="englishpeak-profile-title">' +
     escapeHtml(teacher.display_name) + '</h2><p lang="en">' + escapeHtml(teacher.academic_title) + '</p></div>' +
     '<form method="dialog"><button class="ep-school-close" aria-label="Cerrar perfil" autofocus>×</button></form></div>' +
