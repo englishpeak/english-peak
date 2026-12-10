@@ -6,6 +6,9 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 const script = html.match(/<script>([\s\S]+?)<\/script>/)[1];
+const originalSet = vm.runInNewContext(`${script.slice(
+  script.indexOf("const sets="), script.indexOf("// Build out common, fully equivalent forms")
+)}\nsets.find(({ id }) => id === 17)`);
 const app = vm.runInNewContext(`${script.slice(0, script.lastIndexOf("render();"))}
   ({ sets, state, entry, currentUserAnswer, normalizeAnswer, stripPunctuationWords, valid })
 `, {
@@ -23,8 +26,15 @@ test("Set 17 preserves the reviewed content and the original 16 sets", () => {
     [level, set.sentences.filter(sentence => sentence.level === level).length]));
   assert.deepEqual(counts, { A1: 4, A2: 4, B1: 6, B2: 6, C1: 4, C2: 0 });
   assert.equal(digest(app.sets.slice(0, 16)), "7b46103dd80c736235f093340e5f331cbee9ab48cc33aa2da7b6c5183ab96207");
-  assert.equal(digest(set.sentences), "205daa103f890f741b6d5978396bd980fcdcbeff74d40e1244f2c97e516b1c19");
-  assert.equal(set.sentences.reduce((total, sentence) => total + sentence.acceptedAnswers.length, 0), 193);
+  assert.equal(digest(originalSet.sentences), "205daa103f890f741b6d5978396bd980fcdcbeff74d40e1244f2c97e516b1c19");
+  for (const [index, sentence] of set.sentences.entries()) {
+    const original = originalSet.sentences[index];
+    const originalContent = {
+      ...sentence,
+      acceptedAnswers: sentence.acceptedAnswers.slice(0, original.acceptedAnswers.length)
+    };
+    assert.equal(JSON.stringify(originalContent), JSON.stringify(original), `Original content for item ${sentence.id}`);
+  }
 
   for (const [id, spanish, english] of [
     [2, "abrelatas", "can opener"], [3, "paraguas", "umbrella"], [9, "cosquillas", "tickle"],
@@ -34,6 +44,18 @@ test("Set 17 preserves the reviewed content and the original 16 sets", () => {
     assert.ok(sentence.spanish.includes(spanish));
     assert.ok(sentence.primaryAnswer.toLowerCase().includes(english));
     assert.ok(sentence.note.toLowerCase().includes(english));
+  }
+});
+
+test("Every Set 17 prompt gains alternatives, with more coverage for longer prompts", () => {
+  for (const [index, sentence] of set.sentences.entries()) {
+    const additions = sentence.acceptedAnswers.slice(originalSet.sentences[index].acceptedAnswers.length);
+    const isLongerPrompt = sentence.spanish.split(/\s+/).length >= 10;
+    assert.ok(additions.length >= (isLongerPrompt ? 14 : 7), `Hard alternatives for item ${sentence.id}`);
+
+    const opening = sentence.mediumPrompt.slice(0, -3);
+    const mediumAdditions = additions.filter(answer => answer.startsWith(`${opening} `));
+    assert.ok(mediumAdditions.length >= 3, `Medium alternatives for item ${sentence.id}`);
   }
 });
 
