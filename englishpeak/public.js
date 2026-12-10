@@ -109,7 +109,8 @@ function renderHero(settings, destination) {
         '<ul class="ep-school-benefits"><li>Clases 100% en línea</li><li>Horarios flexibles</li><li>Atención personalizada</li></ul>' +
         '<div class="ep-school-actions">' + contactAction(settings.primary_cta_label, destination) +
           (settings.show_team ? action(settings.secondary_cta_label, '#englishpeak-team', 'outline') : '') + '</div>' +
-      '</div><div class="ep-school-hero-brand">' + schoolLogo + '</div>' +
+      '</div><div class="ep-school-hero-brand">' + schoolLogo +
+        '<p class="ep-school-hero-slogan" lang="en">Speak the right way</p></div>' +
     '</div></section>';
 }
 
