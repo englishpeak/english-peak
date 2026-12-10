@@ -2,6 +2,7 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
 import { createEnglishPeakContactHandler } from './_lib/english-peak-contact.js';
+import { createTeacherAlfredImageHandler, createTeacherAlfredPageHandler } from './_lib/teacher-alfred.js';
 
 const ASSESSMENT_KEY = 'placement_assessment';
 const ACCESS_KEY = 'placement_access';
@@ -152,9 +153,13 @@ const serverSupabase = process.env.SUPABASE_URL && serviceKey
   : null;
 const configuredHandler = serverSupabase ? createPlacementHandler({ supabase: serverSupabase }) : null;
 const contactHandler = createEnglishPeakContactHandler({ supabase: serverSupabase, secret: serviceKey });
+const teacherAlfredPageHandler = createTeacherAlfredPageHandler(serverSupabase);
+const teacherAlfredImageHandler = createTeacherAlfredImageHandler(serverSupabase);
 
 export default function handler(req, res) {
   if (req.query?.endpoint === 'english-peak-contact') return contactHandler(req, res);
+  if (req.query?.endpoint === 'teacher-alfred-page') return teacherAlfredPageHandler(req, res);
+  if (req.query?.endpoint === 'teacher-alfred-image') return teacherAlfredImageHandler(req, res);
   if (configuredHandler) return configuredHandler(req, res);
   setResponseHeaders(res);
   return res.status(503).json({ error: 'Placement is temporarily unavailable. Please try again.' });
