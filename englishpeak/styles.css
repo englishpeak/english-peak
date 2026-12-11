@@ -6,6 +6,11 @@
   --school-rule: #d8dfec;
   --school-gutter: clamp(20px, 5%, 64px);
   --school-nav-inset: clamp(8px, 1.5cqi, 20px);
+  --school-radius-sm: 8px;
+  --school-radius-md: 12px;
+  --school-radius-lg: 16px;
+  --school-radius-xl: 24px;
+  --school-radius-pill: 9999px;
   container: ep-school / inline-size;
   background: white;
   color: var(--ep-ink);
@@ -68,6 +73,7 @@
   justify-content: center;
   max-width: calc(100% - 24px);
   padding: 1px 6px;
+  border-radius: var(--school-radius-md);
   color: white;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: clamp(.7rem, 1.56cqi, 14px);
@@ -85,6 +91,7 @@
   align-items: center;
   min-height: 44px;
   padding-inline: clamp(7px, 1.05cqi, 15px);
+  border-radius: var(--school-radius-sm);
   color: inherit;
   text-align: center;
   text-decoration: none;
@@ -180,7 +187,7 @@
   min-height: 44px;
   padding: 9px 18px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--school-radius-sm);
   font: 600 .97rem/1.35 var(--ep-font-sans);
   text-decoration: none;
   cursor: pointer;
@@ -204,10 +211,14 @@
   margin-top: 30px;
 }
 
-.ep-school-course {
+.ep-school-course,
+.ep-school-teacher {
   border: 1px solid var(--school-rule);
-  border-top: 3px solid var(--school-purple);
+  border-radius: var(--school-radius-lg);
+  overflow: clip;
 }
+
+.ep-school-course { border-top: 3px solid var(--school-purple); }
 
 .ep-school-course-media {
   position: relative;
@@ -253,6 +264,7 @@
   color: var(--school-purple);
   background: none;
   border: 0;
+  border-radius: var(--school-radius-sm);
   font: 600 .96rem/1.35 var(--ep-font-sans);
   text-align: start;
   text-decoration: underline;
@@ -271,6 +283,7 @@
 .ep-school-programme-note {
   padding: clamp(18px, 3.2cqi, 34px);
   border-inline-start: 3px solid var(--school-purple);
+  border-radius: var(--school-radius-lg);
   background: var(--school-paper);
 }
 .ep-school-programme-note h3 { margin-bottom: 11px; }
@@ -295,7 +308,12 @@
 }
 
 .ep-school-calculator,
-.ep-school-rates { padding: clamp(15px, 2.7cqi, 28px); border: 1px solid var(--school-rule); background: white; }
+.ep-school-rates {
+  padding: clamp(15px, 2.7cqi, 28px);
+  border: 1px solid var(--school-rule);
+  border-radius: var(--school-radius-lg);
+  background: white;
+}
 
 .ep-school-controls { display: grid; gap: 17px; }
 .ep-school-segments { min-inline-size: 0; border: 0; }
@@ -306,7 +324,7 @@
   gap: 3px;
   padding: 3px;
   border: 1px solid var(--school-rule);
-  border-radius: 4px;
+  border-radius: var(--school-radius-md);
   background: var(--school-paper);
 }
 .ep-school-segments label { position: relative; flex: 1; min-width: 0; }
@@ -326,7 +344,7 @@
   place-items: center;
   padding: 4px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--school-radius-sm);
   color: var(--school-blue);
   text-align: center;
   font-size: .94rem;
@@ -349,7 +367,7 @@
   width: 100%;
   height: 44px;
   margin: 0;
-  border-radius: 4px;
+  border-radius: var(--school-radius-sm);
   background: transparent;
   cursor: pointer;
   touch-action: pan-y;
@@ -357,12 +375,12 @@
 .ep-school-frequency input:disabled { cursor: default; }
 .ep-school-frequency input::-webkit-slider-runnable-track {
   height: var(--track-size);
-  border-radius: var(--track-size);
+  border-radius: var(--school-radius-pill);
   background: var(--track-fill);
 }
 .ep-school-frequency input::-moz-range-track {
   height: var(--track-size);
-  border-radius: var(--track-size);
+  border-radius: var(--school-radius-pill);
   background: var(--track-fill);
 }
 .ep-school-frequency input::-webkit-slider-thumb {
@@ -371,7 +389,7 @@
   height: var(--thumb-size);
   margin-top: calc((var(--track-size) - var(--thumb-size)) / 2);
   border: 2px solid white;
-  border-radius: 50%;
+  border-radius: var(--school-radius-pill);
   background: var(--school-purple);
   box-shadow: 0 0 0 1px var(--school-purple);
 }
@@ -380,7 +398,7 @@
   width: var(--thumb-size);
   height: var(--thumb-size);
   border: 2px solid white;
-  border-radius: 50%;
+  border-radius: var(--school-radius-pill);
   background: var(--school-purple);
   box-shadow: 0 0 0 1px var(--school-purple);
 }
@@ -410,6 +428,7 @@
   margin-top: 23px;
   gap: 5px;
   padding: 18px;
+  border-radius: var(--school-radius-md);
   background: var(--school-blue);
   color: white;
   font-variant-numeric: tabular-nums;
@@ -431,6 +450,7 @@
 
 .ep-school-rates h3 { margin-bottom: 8px; }
 .ep-school-rates-toggle { display: none; }
+.ep-school-rates-table { border-radius: var(--school-radius-sm); overflow: clip; }
 .ep-school-rates .ep-tuition-table[data-current-currency="MXN"] [data-currency="MXN"],
 .ep-school-rates .ep-tuition-table[data-current-currency="USD"] [data-currency="USD"] {
   background: var(--school-currency-highlight, #f0f3fa);
@@ -468,7 +488,7 @@
 .ep-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .ep-portrait img.is-loaded { opacity: 1; }
 .ep-portrait--thumb { width: 46px; aspect-ratio: 1; font-size: 1.13rem; border-radius: 6px; }
-.ep-school-teacher { border: 1px solid var(--school-rule); min-width: 0; }
+.ep-school-teacher { min-width: 0; }
 .ep-school-teacher-copy { padding: clamp(12px, 2cqi, 19px); }
 .ep-school-teacher-copy h3 { overflow-wrap: anywhere; }
 .ep-school-teacher-copy p { margin-top: 4px; color: var(--school-blue); font-size: .91rem; }
@@ -476,23 +496,33 @@
 .ep-school-teacher-copy .ep-school-text-link { margin-top: 6px; }
 
 .ep-school-faqs { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); }
-.ep-school-faqs details { border-top: 1px solid #cbd4e5; }
-.ep-school-faqs details:last-child { border-bottom: 1px solid #cbd4e5; }
+.ep-school-faq-list {
+  border: 1px solid #cbd4e5;
+  border-radius: var(--school-radius-lg);
+  background: white;
+}
+.ep-school-faq-list details + details { border-top: 1px solid #cbd4e5; }
 .ep-school-faqs summary {
   position: relative;
-  padding: 15px 30px 15px 0;
+  padding: 15px 36px 15px 14px;
+  border-radius: var(--school-radius-sm);
   color: var(--school-blue);
   cursor: pointer;
   list-style: none;
   font-weight: 600;
 }
 .ep-school-faqs summary::-webkit-details-marker { display: none; }
-.ep-school-faqs summary::after { content: "+" / ""; position: absolute; right: 5px; font-size: 1.3em; line-height: 1.15; }
+.ep-school-faqs summary::after { content: "+" / ""; position: absolute; right: 14px; font-size: 1.3em; line-height: 1.15; }
 .ep-school-faqs details[open] summary::after { content: "−" / ""; }
-.ep-school-faqs details > div { padding: 0 20px 18px 0; color: var(--school-muted); }
+.ep-school-faqs details > div { padding: 0 20px 18px 14px; color: var(--school-muted); }
 
 .ep-school-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 16px; margin-top: 25px; }
-.ep-school-quotes figure { border-top: 2px solid var(--school-purple); padding: 18px; background: var(--school-paper); }
+.ep-school-quotes figure {
+  border-top: 2px solid var(--school-purple);
+  border-radius: var(--school-radius-lg);
+  padding: 18px;
+  background: var(--school-paper);
+}
 .ep-school-quotes blockquote { font-size: 1.08rem; }
 .ep-school-quotes figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; color: var(--school-muted); }
 
@@ -520,7 +550,7 @@
   align-items: center;
   color: white;
 }
-.ep-school-social-links a { width: 44px; justify-content: center; }
+.ep-school-social-links a { width: 44px; justify-content: center; border-radius: var(--school-radius-sm); }
 .ep-school-social-links a:hover { opacity: .76; }
 .ep-school-footer-whatsapp { margin-top: 6px; text-underline-offset: .22em; }
 .ep-school-footer-whatsapp:hover { text-decoration-thickness: 2px; }
@@ -537,7 +567,7 @@
   min-height: 44px;
   padding: 9px 11px;
   border: 1px solid #ffffff6b;
-  border-radius: 4px;
+  border-radius: var(--school-radius-sm);
   color: var(--school-blue);
   background: white;
   font: 400 1rem/1.35 var(--ep-font-sans);
@@ -547,7 +577,13 @@
 .ep-school-contact-privacy { margin-block: 11px; color: #f0eff8; font-size: .88rem; }
 .ep-school-footer .ep-school-button--primary { background: white; color: var(--school-blue); }
 .ep-school-footer .ep-school-button--primary:hover { background: #f1e9ff; }
-.ep-school-contact-feedback:not(:empty) { margin-top: 10px; }
+.ep-school-contact-feedback:not(:empty) {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #ffffff50;
+  border-radius: var(--school-radius-sm);
+  background: var(--school-blue);
+}
 .ep-school-copyright {
   margin-top: clamp(25px, 5cqi, 55px);
   padding-top: 17px;
@@ -570,7 +606,7 @@
   overflow: hidden;
   padding: 0;
   border: 1px solid var(--school-rule);
-  border-radius: 8px;
+  border-radius: var(--school-radius-xl);
   background: white;
   color: var(--ep-ink);
 }
@@ -595,7 +631,12 @@
   padding: 0 var(--dialog-padding) var(--dialog-padding);
 }
 .ep-school-dialog-body:focus-visible { outline: 3px solid #6552a7; outline-offset: -4px; }
-.ep-school-dialog-photo { width: auto; justify-self: stretch; aspect-ratio: 1 / 1; }
+.ep-school-dialog-photo {
+  width: auto;
+  justify-self: stretch;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--school-radius-lg);
+}
 .ep-school-dialog h2 { font-size: clamp(2rem, 5vw, 3.35rem); }
 .ep-school-dialog h3 { margin-top: 16px; }
 .ep-school-dialog dl { margin-top: 17px; }
@@ -603,7 +644,7 @@
 .ep-school-profile-emoji { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 .ep-school-dialog dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; border-top: 1px solid var(--school-rule); padding-block: 9px; overflow-wrap: anywhere; }
 .ep-school-dialog dt { color: var(--school-blue); font-weight: 600; }
-.ep-school-close { width: 44px; height: 44px; background: var(--school-paper); border: 1px solid var(--school-rule); border-radius: 4px; color: var(--school-blue); font-size: 1.55rem; cursor: pointer; }
+.ep-school-close { width: 44px; height: 44px; background: var(--school-paper); border: 1px solid var(--school-rule); border-radius: var(--school-radius-sm); color: var(--school-blue); font-size: 1.55rem; cursor: pointer; }
 .ep-school-state { width: min(100%, 1260px); margin-inline: auto; padding: 55px var(--school-gutter); }
 .ep-school-state h1 { font-size: 3rem; margin-bottom: 14px; }
 .ep-school-state .ep-school-button { margin-top: 14px; }
@@ -631,6 +672,7 @@
     justify-content: space-between;
     gap: 8px;
     border: 0;
+    border-radius: var(--school-radius-sm);
     background: transparent;
     color: var(--school-blue);
     font: 600 1rem var(--ep-font-sans);
