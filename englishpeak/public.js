@@ -196,7 +196,8 @@ function renderPricing(settings, pricing, selection, destination) {
       '<div class="ep-school-pricing-grid"><div>' + calculator + '</div>' +
         '<div class="ep-school-rates">' +
           '<button class="ep-school-rates-toggle" type="button" aria-expanded="false" aria-controls="englishpeak-rates-body">Ver todas las mensualidades</button>' +
-          '<div id="englishpeak-rates-body"><h3>Mensualidad total estimada</h3>' + pricingTable(pricing) + '</div></div></div>' +
+          '<div id="englishpeak-rates-body"><h3>Mensualidad total estimada</h3>' +
+            '<div class="ep-school-rates-table">' + pricingTable(pricing) + '</div></div></div></div>' +
       '<p class="ep-school-disclaimer">' + escapeHtml(pricingDisclaimer(settings, pricing)) + '</p>' +
       '<div class="ep-school-payments"><div><h3>Formas de pago</h3>' +
         paragraphs(settings.payment_mexico) + paragraphs(settings.payment_international) +
@@ -227,12 +228,12 @@ function renderTeam(teachers) {
 
 function renderFaqs(faqs, settings, pricing) {
   return '<section class="ep-school-section ep-school-tint" id="englishpeak-faqs" tabindex="-1" aria-labelledby="englishpeak-faqs-heading">' +
-    '<div class="ep-school-wrap ep-school-editorial ep-school-faqs"><h2 id="englishpeak-faqs-heading">Preguntas frecuentes</h2><div>' +
-      (faqs.length ? faqs.map(faq => '<details name="englishpeak-faq">' +
+    '<div class="ep-school-wrap ep-school-editorial ep-school-faqs"><h2 id="englishpeak-faqs-heading">Preguntas frecuentes</h2>' +
+      (faqs.length ? '<div class="ep-school-faq-list">' + faqs.map(faq => '<details name="englishpeak-faq">' +
         '<summary>' + escapeHtml(faq.question) + '</summary>' +
-        '<div>' + paragraphs(faqAnswer(faq, settings, pricing)) + '</div></details>').join('') :
+        '<div>' + paragraphs(faqAnswer(faq, settings, pricing)) + '</div></details>').join('') + '</div>' :
         '<p>Por el momento no hay preguntas publicadas.</p>') +
-    '</div></div></section>';
+    '</div></section>';
 }
 
 function renderTestimonials(testimonials) {
