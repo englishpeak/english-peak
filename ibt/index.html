@@ -174,7 +174,7 @@ var testCollections = [
     id: 'updated-toefl-practice',
     title: 'UPDATED TOEFL PRACTICE',
     description: 'Practice with the task types and format introduced in the updated TOEFL iBT.',
-    tests: ['Test 31', 'Test 32', 'Test 33', 'Test 34', 'Test 35', 'Test 36', 'Test 37', 'Test 38', 'Test 39', 'Test 40']
+    tests: ['Test 31', 'Test 32', 'Test 33', 'Test 34', 'Test 35', 'Test 36', 'Test 37', 'Test 38', 'Test 39', 'Test 40', 'Test 41']
   }
 ];
 
@@ -8232,6 +8232,765 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
       }
     ];
 
+    testData["Test 41"] = [
+      {
+        "section": "Reading",
+        "type": "complete-words",
+        "taskFamily": "Complete the Words",
+        "title": "Task 1: How Thermal Cameras Work",
+        "instruction": "Complete the words in the passage.",
+        "text": "Thermal cameras produce images by detecting infrared energy emitted by objects. Every object above absolute zero emits some infrared radiation, but warmer surf[4] generally emit more energy than cool[2] ones. A sen[3] meas[4] differences in the incoming radiation and conv[4] them into elec[6] signals. Software then assi[3] visible colors or shades to represent esti[5] temperatures across the scene. Such cameras can help techni[5] locate areas where heat escapes from a building. However, reflec[4] materials may distort readings because the camera can detect radiation reflected from nearby surfaces. For reliable results, operators must consider surface properties and measurement conditions.",
+        "answers": [
+          "aces",
+          "er",
+          "sor",
+          "ures",
+          "erts",
+          "trical",
+          "gns",
+          "mated",
+          "cians",
+          "tive"
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "complete-words",
+        "taskFamily": "Complete the Words",
+        "title": "Task 2: Why Bread Dough Rises",
+        "instruction": "Complete the words in the passage.",
+        "text": "Yeast helps bread dough rise by producing gas during fermentation. When yeast cells cons[3] sugars in the dough, they rel[4] carbon dioxide and other substances. The gas becomes trap[3] in a network of prot[4] formed as flour mixes with water. As bubb[3] exp[3], the dough increases in vol[3] and develops a lighter text[3]. Bakers often allow the dough to rest before shaping it, giving the yeast time to remain active. Temperature affects the process: warm conditions generally speed fermentation, while exce[5] heat can damage the yeast. During baking, the expanding gas contributes to the bread's final struc[4].",
+        "answers": [
+          "ume",
+          "ease",
+          "ped",
+          "eins",
+          "les",
+          "and",
+          "ume",
+          "ure",
+          "ssive",
+          "ture"
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 3: Campus Language Exchange Schedule",
+        "instruction": "Read the schedule for a campus language exchange event.",
+        "text": "CAMPUS LANGUAGE EXCHANGE EVENING\n\nFRIDAY\n\nLocation:\nStudent Center, Room 204\n\n5:30–6:00 p.m.\nWelcome and Participant Introductions\n\n6:00–6:40 p.m.\nConversation Circles\nNo advance registration required\n\n6:50–7:20 p.m.\nPronunciation Clinic\nAdvance registration required\n\n7:20–8:00 p.m.\nOpen Conversation and Social Time\n\nIMPORTANT INFORMATION:\n\n- All activities are free.\n- Participants do not need to bring a language partner.\n- Registration for the Pronunciation Clinic closes Friday at noon.\n- Walk-in participants are welcome at the Conversation Circles and Open Conversation session.\n- Participants may join for individual activities rather than attending the entire evening.",
+        "questions": [
+          {
+            "q": "Which activity requires advance registration?",
+            "options": [
+              "Participant Introductions",
+              "The Pronunciation Clinic",
+              "Conversation Circles",
+              "Open Conversation and Social Time"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "When do the Conversation Circles take place?",
+            "options": [
+              "5:30–6:00 p.m.",
+              "6:50–7:20 p.m.",
+              "7:20–8:00 p.m.",
+              "6:00–6:40 p.m."
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 4: Field Equipment Return Policy",
+        "instruction": "Read the university field laboratory's equipment policy.",
+        "text": "UNIVERSITY FIELD LABORATORY\n\nEQUIPMENT LOAN REMINDER\n\nBorrowed equipment:\nPortable water-quality testing kit\n\nReturn deadline:\nWednesday, 5:00 p.m.\n\nReturn location:\nField Laboratory Service Desk\n\nIMPORTANT:\n\n- Borrowed equipment must be returned clean and in its original carrying case.\n- Requests for loan extensions must be submitted by email BEFORE the return deadline.\n- Extension approval depends on availability.\n- Kits containing calibrated electronic sensors must be returned directly to staff.\n- Such kits must NOT be left in the overnight equipment-return box.\n- Late returns may result in temporary suspension of borrowing privileges.",
+        "questions": [
+          {
+            "q": "What should a borrower do to request more time with the equipment?",
+            "options": [
+              "Email an extension request before the return deadline.",
+              "Leave the equipment in the overnight return box.",
+              "Wait until the service desk contacts them.",
+              "Return the carrying case without the sensors."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Which return method is prohibited for a kit containing calibrated electronic sensors?",
+            "options": [
+              "Returning it to the service desk during operating hours",
+              "Handing it directly to laboratory staff",
+              "Leaving it in the overnight equipment-return box",
+              "Returning it in the original carrying case"
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 5: Group Chat: Poetry Reading",
+        "instruction": "Read a group-message conversation.",
+        "text": "HANA — 4:02 p.m.\nThe poetry reading is still in the courtyard on Friday evening, right?\n\nELI — 4:04 p.m.\nNot anymore. Heavy rain is forecast, and the library offered us Seminar Room B instead.\n\nNOOR — 4:06 p.m.\nThat room only fits 35 people. We already have 29 registrations, so I'll close the signup form when we reach 35.\n\nHANA — 4:08 p.m.\nShould I bring the portable microphone?\n\nELI — 4:10 p.m.\nYes, please. I'll arrange the chairs at 5:15 before the audience arrives.\n\nNOOR — 4:12 p.m.\nI'll email everyone about the room change before lunch tomorrow.",
+        "questions": [
+          {
+            "q": "Why has the poetry reading been moved indoors?",
+            "options": [
+              "The performers requested better acoustics.",
+              "The courtyard is being renovated.",
+              "Too few people registered for the event.",
+              "Heavy rain is expected."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Who will arrange the chairs before the event?",
+            "options": [
+              "Hana",
+              "The library manager",
+              "Eli",
+              "Noor"
+            ],
+            "correct": 2
+          },
+          {
+            "q": "What will Noor do before lunch tomorrow?",
+            "options": [
+              "Email registered participants about the new location.",
+              "Bring a portable microphone to the library.",
+              "Arrange the chairs in Seminar Room B.",
+              "Cancel the poetry reading."
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "academic-reading",
+        "taskFamily": "Read an Academic Passage",
+        "title": "Task 6: How Octopuses Change Color",
+        "instruction": "Read the passage and answer the questions.",
+        "text": "<p>Octopuses can change the appearance of their skin with remarkable speed. This ability helps some species blend into their surroundings, communicate with other animals, and respond to potential threats. The changes are not produced by a single substance or structure. Instead, several kinds of specialized skin cells work together.</p><p>One important group consists of chromatophores, which contain colored pigment. Muscles surrounding these structures can expand or contract the visible area of pigment, allowing an octopus to alter patterns across its body. Other cells, including iridophores, reflect light and contribute to shimmering or changing visual effects. By coordinating these structures, an octopus can produce combinations of colors and patterns that vary over time.</p><p>Appearance also depends on texture. Small muscular structures in the skin can form bumps or projections, helping an octopus resemble the irregular surfaces of rocks or coral. These features may disrupt the outline of the animal and make it harder for predators to recognize.</p><p>However, changing color is not exclusively a means of hiding. Certain displays can communicate aggression or other responses to nearby animals. Researchers examine these patterns to understand how visual signals and camouflage serve different purposes. The octopus's changing appearance demonstrates the complexity of controlling multiple skin structures through the nervous system.</p>",
+        "questions": [
+          {
+            "q": "What is the passage mainly about?",
+            "options": [
+              "Why octopuses are unable to recognize predators",
+              "How specialized skin structures allow octopuses to change their appearance for different purposes",
+              "Why all marine animals use identical camouflage",
+              "How octopuses develop hard protective shells"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "How do chromatophores contribute to changes in an octopus's appearance?",
+            "options": [
+              "They produce sound signals underwater.",
+              "They alter the size of the octopus's entire body.",
+              "Surrounding muscles change how much colored pigment is visible.",
+              "They prevent light from reaching the skin."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "The word \"disrupt\" in paragraph 3 is closest in meaning to",
+            "options": [
+              "break up",
+              "strengthen",
+              "measure",
+              "preserve"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Why does the author mention iridophores?",
+            "options": [
+              "To explain how octopuses locate food through smell",
+              "To describe how pigments are carried in the blood",
+              "To show why octopuses cannot change appearance quickly",
+              "To identify another type of skin cell that contributes to visual effects by reflecting light"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "What can be inferred from the discussion of visual displays?",
+            "options": [
+              "Octopuses use color changes only to hide.",
+              "Changes in appearance can also convey information to other animals.",
+              "All color patterns have the same function.",
+              "Texture changes are unrelated to appearance."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "academic-reading",
+        "taskFamily": "Read an Academic Passage",
+        "title": "Task 7: How Ancient Aqueducts Delivered Water",
+        "instruction": "Read the passage and answer the questions.",
+        "text": "<p>Aqueducts allowed some ancient cities to transport water from distant springs or other sources. Although images of Roman aqueducts often show impressive rows of stone arches, many water channels actually ran underground. The essential engineering principle was to maintain a gentle downward gradient so water could flow toward a settlement under the influence of gravity.</p><p>Builders surveyed the landscape carefully to choose a route. When the ground was suitable, they could construct a covered channel close to the surface. Where the route crossed a valley, an elevated structure might be necessary to maintain the required height without forcing the water to descend and rise again. These decisions balanced the length of the route with the difficulty and cost of construction.</p><p>Aqueducts also required maintenance. Sediment could accumulate in channels, mineral deposits could narrow passages, and structural damage could interrupt the water supply. Workers needed access to certain sections for inspection and cleaning. Some systems included settling areas designed to reduce the amount of suspended material moving through the channels.</p><p>The water carried by an aqueduct might supply fountains, public baths, or other facilities. However, access was not necessarily equal for every resident. Archaeologists therefore study aqueducts as both engineering achievements and evidence about the organization of urban life. Their construction reveals how cities invested resources in infrastructure and managed essential services.</p>",
+        "questions": [
+          {
+            "q": "What is the passage mainly about?",
+            "options": [
+              "Why all ancient aqueducts were built above ground",
+              "Why ancient cities avoided transporting water",
+              "How aqueducts supplied cities and what their construction and maintenance involved",
+              "How modern pumps replaced gravity in ancient times"
+            ],
+            "correct": 2
+          },
+          {
+            "q": "What allowed water to travel through many ancient aqueducts?",
+            "options": [
+              "Continuous pumping by mechanical engines",
+              "The movement of tides through underground tunnels",
+              "Compressed air pushing water through closed pipes",
+              "Gravity acting along a gently downward-sloping channel"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "The word \"gradient\" in paragraph 1 is closest in meaning to",
+            "options": [
+              "water pressure",
+              "gradual slope",
+              "stone surface",
+              "channel width"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "Why might builders construct an elevated aqueduct structure across a valley?",
+            "options": [
+              "To maintain an appropriate channel height while crossing lower ground",
+              "To increase evaporation from the water supply",
+              "To prevent the aqueduct from reaching the city",
+              "To ensure that all water traveled uphill"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Why did aqueducts require regular inspection and cleaning?",
+            "options": [
+              "Water could only flow through completely dry channels.",
+              "Their stone arches had to be rebuilt every week.",
+              "Sediment, mineral deposits, and structural problems could interfere with water delivery.",
+              "All aqueducts were designed for temporary use only."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 8: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-41/task-8.mp3",
+        "script": "I could've sworn I attached the diagram to my email, but apparently I sent the message without it.",
+        "question": "Choose the best response.",
+        "options": [
+          "The diagram was included in yesterday's lecture.",
+          "I usually check my inbox in the morning.",
+          "You could send a follow-up email with the attachment.",
+          "The email program has several display settings."
+        ],
+        "correct": 2
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 9: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-41/task-9.mp3",
+        "script": "If you finish with the projector remote before I get there, could you leave it at the front desk?",
+        "question": "Choose the best response.",
+        "options": [
+          "Of course. I'll leave it there when I'm done.",
+          "The projector was installed last semester.",
+          "I'll be attending the presentation tomorrow.",
+          "The remote uses rechargeable batteries."
+        ],
+        "correct": 0
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 10: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-41/task-10.mp3",
+        "script": "I thought I'd missed my chance to volunteer at the science fair, but they opened a few extra positions this morning.",
+        "question": "Choose the best response.",
+        "options": [
+          "The science fair was held in the main auditorium.",
+          "Volunteers usually work in pairs at that event.",
+          "The application form was published last week.",
+          "That's great! I'm glad you still have a chance to join."
+        ],
+        "correct": 3
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 11: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-41/task-11.mp3",
+        "script": "The hallway's being repainted this afternoon, so we may have to use the side entrance.",
+        "question": "Choose the best response.",
+        "options": [
+          "The hallway was built several years ago.",
+          "That's fine. Just let me know which entrance is open.",
+          "The paint color looks brighter than before.",
+          "I left my jacket inside the classroom."
+        ],
+        "correct": 1
+      },
+      {
+        "section": "Listening",
+        "type": "listen-conversation",
+        "taskFamily": "Listen to a Conversation",
+        "title": "Task 15: Finding an Old Newspaper Article",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-41/task-15.mp3",
+        "script": "Narrator:\nListen to a conversation at a university library.\n\nWoman:\nHi. I'm looking for an issue of the City Herald from 1982 for my urban history project. The library website says the newspaper is digitized, but I can't find the Sunday editions.\n\nMan:\nYou're not missing anything. Our digital collection has the weekday editions, but several Sundays were never scanned.\n\nWoman:\nThat's frustrating. One of those issues has an article I need for my presentation next week.\n\nMan:\nA partner library has the original issues on microfilm. We can request a scan through our document-delivery service.\n\nWoman:\nWould I need to visit their library?\n\nMan:\nNo. Just submit a request here with the date and, if you know it, the article's title. They usually send a scan within two business days.\n\nWoman:\nI know the date but not the page number. Is that okay?\n\nMan:\nYes, the date is enough to start. The more detail you provide, the easier it is for them to locate the article.\n\nWoman:\nPerfect. I'll fill out the request now.",
+        "questions": [
+          {
+            "q": "Why can't the student find the newspaper article in the library's digital collection?",
+            "options": [
+              "The newspaper has never been published in print.",
+              "The library restricts digital access to professors.",
+              "The student is searching the wrong newspaper title.",
+              "Some Sunday editions were never digitized."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "What should the student do to obtain the article?",
+            "options": [
+              "Travel to the partner library immediately.",
+              "Submit a document-delivery request with the newspaper date and other available details.",
+              "Wait for the library to digitize all its newspapers.",
+              "Ask her professor to replace the assignment."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-conversation",
+        "taskFamily": "Listen to a Conversation",
+        "title": "Task 16: Research Participant Withdrawal",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-41/task-16.mp3",
+        "script": "Narrator:\nListen to a conversation between a student and his anthropology professor.\n\nMan:\nProfessor Bennett, one of the nine people I interviewed for my neighborhood-history project just emailed to say they don't want their interview used. I've already transcribed it, though.\n\nWoman:\nHave you started analyzing the interviews?\n\nMan:\nNot yet. I was going to start this weekend.\n\nWoman:\nThen check the consent agreement. In your study, participants were told they could withdraw their recordings before analysis began.\n\nMan:\nCould I still use the comments if I removed the person's name?\n\nWoman:\nNo. Removing a name protects identity, but it doesn't override their decision to withdraw. You need to exclude both the recording and its transcript.\n\nMan:\nWill that make the whole project invalid?\n\nWoman:\nNot necessarily. You still have eight interviews. Explain the change in your methods section, and be careful about the conclusions you draw from that sample.\n\nMan:\nShould I contact the participant again?\n\nWoman:\nJust acknowledge their message and confirm that you won't use their interview, following the project protocol.\n\nMan:\nOkay. I'll update my records today.",
+        "questions": [
+          {
+            "q": "Why does the professor reject the student's suggestion to remove the participant's name?",
+            "options": [
+              "Removing identifying information does not override the participant's decision to withdraw.",
+              "Interview transcripts are never useful in research.",
+              "Participants cannot withdraw from research studies.",
+              "The student has already published the interview."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What does the professor advise the student to do with the remaining research data?",
+            "options": [
+              "Discard all eight remaining interviews.",
+              "Complete the project without acknowledging the withdrawal.",
+              "Continue with the remaining interviews while documenting the change and drawing cautious conclusions.",
+              "Replace the withdrawn interview with invented responses."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-announcement-updated",
+        "taskFamily": "Listen to an Announcement",
+        "title": "Task 18: Residence Hall Fire Drill",
+        "instruction": "Listen and answer the question.",
+        "audioUrl": "../audio/ibt/test-41/task-18.mp3",
+        "script": "Narrator:\nListen to an announcement in a university residence hall.\n\nWoman:\nResidents, the scheduled fire-alarm drill has been moved from Wednesday to Thursday at ten thirty in the morning. When the alarm sounds, please leave the building by the marked stairwells and meet at the courtyard assembly point. Do not use the elevators during the drill. If you need assistance evacuating, contact the residence office today so staff can arrange support. The drill should last approximately fifteen minutes.",
+        "questions": [
+          {
+            "q": "What should residents do when the alarm sounds during the drill?",
+            "options": [
+              "Remain in their rooms until staff knock.",
+              "Use the nearest elevator to reach the ground floor.",
+              "Gather in the residence hall's main lobby.",
+              "Leave by the marked stairwells and meet at the courtyard assembly point."
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-announcement-updated",
+        "taskFamily": "Listen to an Announcement",
+        "title": "Task 19: History Seminar Preparation",
+        "instruction": "Listen and answer the question.",
+        "audioUrl": "../audio/ibt/test-41/task-19.mp3",
+        "script": "Narrator:\nListen to an announcement in a history seminar.\n\nMan:\nFor Thursday's seminar, please read the two short primary-source documents I uploaded this morning instead of Chapter Six of the textbook. Come prepared with one question about how the authors' perspectives differ. You do not need to hand in a written response, but we'll use your questions to guide small-group discussion. The seminar still meets in our usual classroom at eleven.",
+        "questions": [
+          {
+            "q": "What should students prepare for Thursday's seminar?",
+            "options": [
+              "A written summary of Chapter Six",
+              "A question comparing the perspectives of the two primary-source authors",
+              "A presentation about the history of the classroom",
+              "A completed worksheet to submit before class"
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-academic-talk",
+        "taskFamily": "Listen to an Academic Talk",
+        "title": "Task 20: How Plants Survive Wildfires",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-41/task-20.mp3",
+        "script": "Narrator:\nListen to part of a talk about plant ecology.\n\nMan:\nTo people watching a forest burn, the fire may appear to destroy every possibility of future growth. Yet in many ecosystems, some plants have adaptations that help them survive or reproduce after a wildfire.\n\nOne strategy is to protect the parts needed for regrowth underground. In certain shrubs and grasses, buds remain sheltered beneath the soil surface, where temperatures may not rise as high as they do above ground. After the flames have passed, these plants can produce new shoots from surviving roots or stems.\n\nOther species depend on seeds. In some pine species, cones remain closed for years, holding seeds inside. Heat from a fire can help open these cones, releasing seeds onto ground where competing vegetation has been reduced.\n\nSmoke can also play a role. Chemical compounds in smoke stimulate germination in the seeds of certain plants, although the effect varies by species.\n\nBut it's important not to conclude that wildfire always benefits vegetation. If fires occur too frequently, young plants may be killed before they produce seeds. Intense fires can also damage the soil and destroy structures that would normally support regrowth.\n\nThat means a plant's response depends on both its adaptations and the pattern of fire in its environment.\n\nBy studying which species return after fires of different intensities, ecologists can better understand how plant communities recover—and how changing fire patterns may alter their future.",
+        "questions": [
+          {
+            "q": "How can certain shrubs and grasses survive a wildfire and grow again afterward?",
+            "options": [
+              "They move their roots into nearby rivers.",
+              "Their leaves become completely resistant to fire.",
+              "Underground buds or other surviving tissues can produce new shoots.",
+              "They stop producing new stems after a fire."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "Why can heat help some pine species reproduce?",
+            "options": [
+              "It can help open cones and release seeds.",
+              "It prevents all seeds from reaching the soil.",
+              "It immediately turns every seed into a mature tree.",
+              "It causes roots to produce new cones underground."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "According to the speaker, what effect can chemical compounds in smoke have?",
+            "options": [
+              "They prevent all plant species from growing.",
+              "They eliminate the need for water during germination.",
+              "They permanently change every plant's leaf color.",
+              "They can stimulate seed germination in certain species."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Why might very frequent fires harm the recovery of plant communities?",
+            "options": [
+              "All fires eliminate competition among plants.",
+              "Young plants may be killed before they can produce seeds.",
+              "Underground buds can never survive any fire.",
+              "Frequent fires always increase soil nutrients."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-academic-talk",
+        "taskFamily": "Listen to an Academic Talk",
+        "title": "Task 21: How GPS Determines Location",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-41/task-21.mp3",
+        "script": "Narrator:\nListen to part of a talk about satellite navigation.\n\nWoman:\nYour phone can often tell you where you are within a few meters. It may seem as though a satellite simply looks down and identifies your location, but that's not how the Global Positioning System, or GPS, works.\n\nGPS relies on a network of satellites that continuously broadcast radio signals containing precise timing information and details about their positions.\n\nA receiver, such as a smartphone, compares when each signal was transmitted with when it arrived. Because radio signals travel at the speed of light, even a tiny difference in time corresponds to a measurable distance.\n\nNow, knowing your distance from just one satellite doesn't pinpoint where you are. It places you somewhere on a large imaginary sphere around that satellite. Signals from several satellites allow the receiver to narrow down the possible locations.\n\nIn practice, a GPS receiver normally needs signals from at least four satellites to calculate its three-dimensional position and correct an error in its own clock.\n\nStill, the result isn't always perfectly accurate. Signals may be delayed as they pass through the atmosphere, or they may reflect off tall buildings before reaching the receiver. This can make locations less reliable in city centers or other challenging environments.\n\nModern devices may combine satellite information with other sensors or additional navigation systems to improve the estimate.\n\nSo the small blue dot on your screen isn't the result of a satellite photograph. It's the product of extremely precise timing and calculations based on signals traveling through space.",
+        "questions": [
+          {
+            "q": "How does a GPS receiver estimate its distance from a satellite?",
+            "options": [
+              "By comparing the satellite's color with its surroundings",
+              "By measuring how much the satellite's signal changes pitch",
+              "By counting the number of nearby mobile phones",
+              "By using the signal's travel time and the known speed of radio waves"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Why does a receiver need signals from several satellites?",
+            "options": [
+              "Each satellite sends a photograph of the receiver.",
+              "The receiver must compare their temperatures.",
+              "Distances from multiple satellites help narrow down the receiver's possible position.",
+              "A satellite can only transmit one signal per day."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "Why are signals from at least four satellites normally needed for a GPS position calculation?",
+            "options": [
+              "To determine a three-dimensional position and correct the receiver's clock error",
+              "To provide four different maps of the same city",
+              "To allow the phone to take a satellite photograph",
+              "To calculate the temperature of the atmosphere"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What can reduce GPS accuracy in urban areas?",
+            "options": [
+              "The absence of any radio signals in cities",
+              "Signals reflecting off tall buildings or being delayed before reaching the receiver",
+              "Satellite signals traveling faster than light",
+              "The fact that smartphones contain cameras"
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 1: Build a Sentence",
+        "context": "Speaker A: “Did the library receive the donated maps?”",
+        "scaffold": "They ______ ______ ______ ______.",
+        "words": [
+          "receiving",
+          "the maps",
+          "by now",
+          "should have",
+          "received"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "should have",
+          "received",
+          "the maps",
+          "by now"
+        ],
+        "distractor": "receiving",
+        "completedSentence": "They should have received the maps by now."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 2: Build a Sentence",
+        "context": "Speaker A: “Can Nadia begin her presentation?”",
+        "scaffold": "She can present ______ ______ ______ ______.",
+        "words": [
+          "repaired",
+          "the projector",
+          "repairing",
+          "as soon as",
+          "has been"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "as soon as",
+          "the projector",
+          "has been",
+          "repaired"
+        ],
+        "distractor": "repairing",
+        "completedSentence": "She can present as soon as the projector has been repaired."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 3: Build a Sentence",
+        "context": "Speaker A: “Why is the timetable different?”",
+        "scaffold": "They changed it ______ ______ ______ ______.",
+        "words": [
+          "a conflict",
+          "laboratory session",
+          "avoiding",
+          "to avoid",
+          "with the"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "to avoid",
+          "a conflict",
+          "with the",
+          "laboratory session"
+        ],
+        "distractor": "avoiding",
+        "completedSentence": "They changed it to avoid a conflict with the laboratory session."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 4: Build a Sentence",
+        "context": "Speaker A: “How did you hear about the workshop?”",
+        "scaffold": "I heard about it ______ ______ ______ ______.",
+        "words": [
+          "sent yesterday",
+          "that our adviser",
+          "through",
+          "sending",
+          "a message"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "through",
+          "a message",
+          "that our adviser",
+          "sent yesterday"
+        ],
+        "distractor": "sending",
+        "completedSentence": "I heard about it through a message that our adviser sent yesterday."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 5: Build a Sentence",
+        "context": "Speaker A: “What happens if the materials don't arrive today?”",
+        "scaffold": "We'll have to ______ ______ ______ ______.",
+        "words": [
+          "supplies arrive",
+          "until the",
+          "arriving",
+          "postpone",
+          "the experiment"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "postpone",
+          "the experiment",
+          "until the",
+          "supplies arrive"
+        ],
+        "distractor": "arriving",
+        "completedSentence": "We'll have to postpone the experiment until the supplies arrive."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 6: Build a Sentence",
+        "context": "Speaker A: “Why haven't they submitted the results?”",
+        "scaffold": "They were waiting ______ ______ ______ ______.",
+        "words": [
+          "the updated",
+          "reviewing",
+          "to review",
+          "figures",
+          "for the committee"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "for the committee",
+          "to review",
+          "the updated",
+          "figures"
+        ],
+        "distractor": "reviewing",
+        "completedSentence": "They were waiting for the committee to review the updated figures."
+      },
+      {
+        "section": "Writing",
+        "type": "writing-email",
+        "taskFamily": "Write an Email",
+        "title": "Write an Email",
+        "instruction": "Write as much as you can and in complete sentences.",
+        "time": 420,
+        "text": "<p>You submitted a research poster for your university's annual student conference.</p><p>Yesterday, you reviewed the online preview and noticed that it displays an older version of your poster.</p><p>The old version is missing an important chart and includes information you have already corrected.</p><p>Write an email to Ms. Coleman, the student conference coordinator.</p><p>In your email:</p><ul><li>identify the poster you submitted;</li><li>explain how the displayed version differs from the correct version;</li><li>request permission to replace the file before the conference materials are finalized; and</li><li>ask how you can confirm that the updated poster has been received.</li></ul>"
+      },
+      {
+        "section": "Writing",
+        "type": "academic-discussion",
+        "taskFamily": "Write for an Academic Discussion",
+        "title": "Write for an Academic Discussion",
+        "time": 600,
+        "professor": "Professor Ahmed",
+        "professorPrompt": "<p>Universities sometimes require students to complete major projects in groups. Supporters believe group projects develop communication, cooperation, and problem-solving skills that students will need in their professional lives.</p><p>Others argue that individual projects allow students to work at their own pace and make it easier for instructors to evaluate each person's contribution.</p><p>Should universities give students more freedom to choose between individual and group projects, or should group projects remain a regular requirement? Why?</p>",
+        "studentAName": "Isabel",
+        "studentA": "I think group projects should continue to be required in some courses. Many jobs involve collaboration, and university is a good place to practice sharing responsibilities and solving disagreements. Even when a project is challenging, learning to work with people who have different ideas can be valuable.",
+        "studentBName": "Ryan",
+        "studentB": "I prefer giving students a choice. In group projects, some members may contribute much more than others, and coordinating schedules can be difficult. When students work individually, they have more control over the final result, and instructors can evaluate their abilities more directly. Students who enjoy collaboration could still choose to work in groups.",
+        "studentInstruction": "Write a response to the professor's question.<br><br>In your response:<br><br>- express and support your own opinion;<br>- make a meaningful contribution to the discussion; and<br>- use your own words.<br><br>An effective response will contain at least 100 words."
+      },
+      {
+        "section": "Speaking",
+        "type": "listen-repeat-updated",
+        "taskFamily": "Listen and Repeat",
+        "title": "Listen and Repeat",
+        "scenario": "You are visiting the university meteorite collection. Listen and repeat what the guide says.",
+        "sentences": [
+          {
+            "script": "Welcome to the university meteorite collection.",
+            "text": "Welcome to the university meteorite collection.",
+            "audio": "../audio/ibt/test-41/sentence-1.mp3"
+          },
+          {
+            "script": "Please keep food and drinks outside the exhibition area.",
+            "text": "Please keep food and drinks outside the exhibition area.",
+            "audio": "../audio/ibt/test-41/sentence-2.mp3"
+          },
+          {
+            "script": "Each table contains a sample tray, a magnifying glass, and a label showing the specimen's identification number.",
+            "text": "Each table contains a sample tray, a magnifying glass, and a label showing the specimen's identification number.",
+            "audio": "../audio/ibt/test-41/sentence-3.mp3"
+          },
+          {
+            "script": "Before examining a meteorite, put on the gloves provided and make sure the sample is resting securely on the tray.",
+            "text": "Before examining a meteorite, put on the gloves provided and make sure the sample is resting securely on the tray.",
+            "audio": "../audio/ibt/test-41/sentence-4.mp3"
+          },
+          {
+            "script": "If you notice any damage or loose fragments, inform the curator immediately rather than attempting to repair the specimen yourself.",
+            "text": "If you notice any damage or loose fragments, inform the curator immediately rather than attempting to repair the specimen yourself.",
+            "audio": "../audio/ibt/test-41/sentence-5.mp3"
+          },
+          {
+            "script": "Although many meteorites resemble ordinary rocks, researchers can identify unusual mineral compositions and structures by examining carefully prepared samples under specialized instruments.",
+            "text": "Although many meteorites resemble ordinary rocks, researchers can identify unusual mineral compositions and structures by examining carefully prepared samples under specialized instruments.",
+            "audio": "../audio/ibt/test-41/sentence-6.mp3"
+          },
+          {
+            "script": "Students interested in helping catalog newly acquired specimens should complete the collection-handling workshop, review the museum's documentation procedures, and submit an application to the curator before the end of the month.",
+            "text": "Students interested in helping catalog newly acquired specimens should complete the collection-handling workshop, review the museum's documentation procedures, and submit an application to the curator before the end of the month.",
+            "audio": "../audio/ibt/test-41/sentence-7.mp3"
+          }
+        ]
+      },
+      {
+        "section": "Speaking",
+        "type": "take-interview",
+        "taskFamily": "Take an Interview",
+        "title": "Take an Interview",
+        "responseTime": 45,
+        "adaptationNote": "Self-study practice: Read each interview question and answer aloud. In a teacher-led session, your teacher may ask the questions.",
+        "introduction": "You are participating in a research interview about public spaces and how people use them.",
+        "questions": [
+          "Describe a public place in your city or neighborhood where you enjoy spending time. What makes that place appealing to you?",
+          "Think of a time when a public place you wanted to visit was crowded, closed, or unavailable. What did you do instead?",
+          "What do you think is more important when designing a public space: providing opportunities for social activities or creating a quiet place for people to relax? Why?",
+          "Imagine your city has enough money to improve either an existing public park or an indoor community center, but not both. Which project would you choose, and how would it benefit local residents?"
+        ]
+      }
+    ];
+
     let curSet = []; let idx = 0; let results = []; let timer; let _currentTestKey = '';
     let repeatSentenceIndex = 0; let interviewQuestionIndex = 0;
     let currentAudioObjectUrl = '';
@@ -8240,6 +8999,8 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
 
     function render() {
         clearInterval(timer);
+        // Start each task at its heading, even after a long catalog or passage.
+        document.scrollingElement?.scrollTo(0, 0);
         if (currentAudioObjectUrl) {
             URL.revokeObjectURL(currentAudioObjectUrl);
             currentAudioObjectUrl = '';
@@ -8395,6 +9156,7 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
 
     function nextRepeatSentence() {
         repeatSentenceIndex++;
+        document.scrollingElement?.scrollTo(0, 0);
         const ex = curSet[idx];
         document.getElementById('exercise-content').innerHTML = `<h2>${ex.title}</h2>`;
         renderRepeatSentence(ex);
@@ -8407,6 +9169,7 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
 
     function nextInterviewPrompt() {
         clearInterval(timer); interviewQuestionIndex++;
+        document.scrollingElement?.scrollTo(0, 0);
         const ex = curSet[idx];
         document.getElementById('exercise-content').innerHTML = `<h2>${ex.title}</h2>`;
         renderInterviewPrompt(ex);
@@ -8471,6 +9234,7 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
 
     function finish() {
         clearInterval(timer);
+        document.scrollingElement?.scrollTo(0, 0);
         switchScreen('screen-results');
         const unscoredTypes = ['speaking-timer', 'writing-email', 'academic-discussion', 'listen-repeat', 'listen-repeat-updated', 'take-interview'];
         const v = results.filter(r=>!r.skipped && !unscoredTypes.includes(r.type));
