@@ -106,6 +106,8 @@ body:has(#exercise-workouts.active) #_debugToast { bottom: 90px !important; }
   transition: var(--ew-transition);
 }
 .ew-card h2 { font-size: 1.65rem; }
+.ew-card .ew-row { flex-wrap: wrap; }
+.ew-access { align-self: flex-start; margin-top: 8px; color: var(--ew-accent); }
 .ew-card p { font-size: 1rem; color: var(--ew-muted); margin-top: 8px; }
 .ew-card p span { padding-inline: 4px; }
 .ew-card ul { list-style: none; margin-top: 22px; border-top: 1px solid var(--ew-line); padding-top: 14px; }
@@ -133,6 +135,7 @@ body:has(#exercise-workouts.active) #_debugToast { bottom: 90px !important; }
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
+h2.ew-prompt { white-space: pre-line; }
 .ew-blank { display: inline-block; min-width: 3.3em; border-bottom: .065em solid currentColor; vertical-align: baseline; }
 .ew-options, .ew-cloze { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(24px, 4.5vh, 54px); }
 .ew-option {

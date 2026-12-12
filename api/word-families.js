@@ -1,9 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
+import { serveWorkout } from './_lib/workouts.js';
 import { OPPOSITES } from './_lib/opposites-data.js';
 import { serveVideoConversationContent, serveVideoConversationsShell } from './_lib/video-conversations.js';
 
 const EXERCISE_NAMES = new Map([
+  ['workouts', 'English Workout'],
   ['opposites', 'Opposites'],
   ['writingpractice', 'Writing Practice'],
   ['videoconversations', 'Video Conversations'],
@@ -10726,9 +10728,10 @@ export function createWordFamiliesHandler({ supabase }) {
       if (error || !data?.user?.id) {
         return res.status(error?.status >= 500 ? 503 : 401).json({ error: 'Your account could not be verified. Please sign in again.' });
       }
-      if (data.user.is_anonymous && (exercise === 'opposites' || exercise === 'videoconversations')) {
+      if (data.user.is_anonymous && ['opposites', 'videoconversations', 'workouts'].includes(exercise)) {
         return res.status(401).json({ error: `Please sign in to access ${exerciseName}.` });
       }
+      if (exercise === 'workouts') return await serveWorkout(req.query.workout, data.user, supabase, res);
       // Opposites is available to every account. This shares the existing Vercel function and bearer-token check.
       if (exercise === 'opposites') {
         return res.status(200).json({ userId: data.user.id, entries: OPPOSITES });

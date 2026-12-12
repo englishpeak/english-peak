@@ -3,12 +3,15 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { createAttempt, formatTime, levels, nextAppearance, palette, prepareQuestions, sections, total, workouts } from './model.js';
+import { protectedSets } from '../api/_lib/workouts.js';
+import firstSet from './sets/01.js';
+import { canAccessWorkout, workoutAccess } from './access.js';
 import { setupAppearance } from './app.js';
 import { feedback, library, questionBody, questionHeader, results } from './views.js';
 
 const app = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
-const { default: firstSet } = await workouts[0].load();
+
 const questions = prepareQuestions(firstSet);
 
 test('both direct routes use the ePeak shell without a dashboard or sidebar entry', () => {
@@ -22,23 +25,71 @@ test('both direct routes use the ePeak shell without a dashboard or sidebar entr
   assert.equal((library(workouts, () => true, {}).match(/data-start=/g) || []).length, workouts.length);
 });
 
-test('Workout 01 follows ITP access for guests, free accounts and full members', () => {
-  const source = app.slice(app.indexOf('var ITP_TOTAL ='), app.indexOf('function getEpeakPlusPopupContent'));
-  const access = app.slice(app.indexOf('function updateWorkoutAccess()'), app.indexOf('async function openWorkouts()'));
-  for (const tier of ['visitor', 'free', 'premium', 'teacher', 'admin', 'student', 'courtesy']) {
-    const user = tier === 'visitor' ? null : { id: tier };
-    const sandbox = { _currentUser: user, workoutApp: { setAccess(id, allowed) {
-      assert.equal(id, user?.id ?? null);
-      assert.ok(allowed === null || allowed.includes(1));
-      assert.equal(allowed?.length ?? 'all', { visitor: 3, free: 6 }[tier] ?? 'all');
-    } } };
-    vm.runInNewContext(`${source}\n${access}\ncurrentTier = '${tier}'; updateWorkoutAccess();`, sandbox);
+test('workout access is independent of ITP, including future published numbers', () => {
+  const member = { id: 'member' };
+  const plus = { tier: 'premium', subscription_status: 'active' };
+  for (const number of [1, 2, 3, 4, 5, 100]) {
+    assert.equal(canAccessWorkout(number, null, plus), number === 1);
+    assert.equal(canAccessWorkout(number, { ...member, is_anonymous: true }, plus), number === 1);
+    assert.equal(canAccessWorkout(number, member, null), number <= 3);
+    assert.equal(canAccessWorkout(number, member, { tier: 'free' }), number <= 3);
+    assert.equal(canAccessWorkout(number, member, plus), true);
+    assert.equal(canAccessWorkout(number, member, { ...plus, subscription_status: 'past_due' }), number <= 3);
   }
+  for (const invalid of [null, 0, -1, 1.5, '1', Infinity]) assert.throws(() => workoutAccess(invalid));
+  const cards = library(workouts, n => canAccessWorkout(n, null), {});
+  assert.match(cards, /Free Access.*Start Workout 01.*Members Only.*Unlock Workout 02/s);
+  assert.doesNotMatch(cards, /Workout 03|ePeak\+/);
+  assert.match(library([{ number: 4 }], () => false, {}), /ePeak\+.*Unlock Workout 04/s);
+  assert.deepEqual(workouts.map(w => w.number), [1, ...protectedSets.keys()]);
+  assert.equal(config.rewrites.find(r => r.source === '/api/workouts').destination, '/api/word-families?exercise=workouts');
+  assert.doesNotMatch(app.slice(app.indexOf('function updateWorkoutAccess()'), app.indexOf('function isOppositesRoute()')), /itpTests/);
+});
+
+test('Workout 02 matches the official CEFR assignments, key, corrections and one-word answers', () => {
+  const bank = prepareQuestions(protectedSets.get(2));
+  assert.deepEqual(levels.map(level => bank.flatMap((q, i) => q.level === level ? [i + 1] : [])), [
+    [2, 5, 9, 12, 16], [1, 6, 10, 14, 17], [3, 8, 11, 15, 18], [4, 7, 13, 19, 20],
+  ]);
+  assert.deepEqual(bank.slice(0, 15).map(q => 'ABCD'[q.answer]), [...'CBDACADBABABCDB']);
+  assert.deepEqual(bank.slice(10, 15).map(q => q.options), [
+    ['collecting data, analysing results and to evaluate findings', 'before', 'presenting', 'to the committee'],
+    ['were', 'childrens', 'playing', 'in the garden'],
+    ['were stored', 'the key to', 'that', 'had been lost'],
+    ['decided', 'to continue', 'with the match', 'despite of the heavy rain'],
+    ['had better', 'to leave', 'now', 'if you want to catch the last train'],
+  ]);
+  assert.deepEqual(bank.slice(10).map(q => q.completed), [
+    'The research team is responsible for collecting data, analysing results and evaluating findings before presenting its conclusions to the committee.',
+    'There were several children playing in the garden.',
+    'The documents were stored in a safe, the key to which had been lost.',
+    'We decided to continue with the match despite the heavy rain.',
+    'You had better leave now if you want to catch the last train.',
+    'How much does this jacket cost?',
+    'The film was so boring that we left before the end.',
+    "I still can't get used to working night shifts.",
+    'No sooner had the presentation begun than the fire alarm went off.',
+    'Suffice it to say that the negotiations did not go as planned.',
+  ]);
+  assert.deepEqual(bank.slice(15).map(q => q.accepted), [['much'], ['so'], ['to'], ['than'], ['to']]);
+  const attempt = createAttempt(bank);
+  for (const [index, q] of bank.entries()) {
+    assert.doesNotMatch(questionBody(q), /data-state="(?:in)?correct"|disabled/);
+    assert.equal(feedback(q), '');
+    if (q.options) {
+      assert.equal(new Set(q.options).size, 4);
+      const correct = q.options.filter((_, i) => createAttempt([q]).submit(0, i).correct);
+      assert.deepEqual(correct, [q.options[q.answer]]);
+    }
+    const answer = q.accepted ? '  ' + q.accepted[0].toUpperCase() + '  ' : q.answer;
+    assert.equal(attempt.submit(index, answer).correct, true);
+  }
+  assert.equal(attempt.finish().score, 20);
 });
 
 for (const workout of workouts) {
-  test(`Workout ${workout.number} has 10/5/5 questions, balanced choices and five of each level`, async () => {
-    const { default: set } = await workout.load();
+  test(`Workout ${workout.number} has 10/5/5 questions, balanced choices and five of each level`, () => {
+    const set = workout.number === 1 ? firstSet : protectedSets.get(workout.number);
     const bank = prepareQuestions(set);
     assert.equal(bank.length, 20);
     assert.equal(total, 20);

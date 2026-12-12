@@ -1,3 +1,4 @@
+import { accessLabels, workoutAccess } from './access.js';
 import { formatTime, levels, sections, total, twoDigits, workoutName } from './model.js';
 
 const paths = {
@@ -36,6 +37,7 @@ export function library(workouts, canStart, scores) {
             <h2>${name}</h2>
             <span class="ew-badge">${completed ? icon('check') + 'Completed' : 'Not started'}</span>
           </div>
+          <span class="ew-badge ew-access">${accessLabels[workoutAccess(number)]}</span>
           <p>${total} questions <span aria-hidden="true">·</span> CEFR ${levels[0]}–${levels.at(-1)}</p>
           <ul>${sections.map(section => `<li>${section.name}<span>${section.count}</span></li>`).join('')}</ul>
           ${completed ? `<p class="ew-row">Previous score <strong>${last} / ${total}</strong></p>` : ''}

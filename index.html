@@ -2169,13 +2169,13 @@ function showNewPractice() {
 }
 
 function isWorkoutsRoute() {
-  return /^\/workouts\/?$/.test(location.pathname);
+  return /^\/workouts(?:\/0?[1-9]\d*)?\/?$/.test(location.pathname);
 }
 
 var workoutApp;
 function updateWorkoutAccess() {
   if (!workoutApp) return;
-  workoutApp.setAccess(_currentUser?.id || null, hasFullAccessTier(currentTier) ? null : TIERS[currentTier].itpTests);
+  workoutApp.setAccess(_currentUser, _currentProfile);
 }
 
 async function openWorkouts() {
@@ -2185,7 +2185,7 @@ async function openWorkouts() {
   document.getElementById('topbarTitle').textContent = 'English Workout';
   document.getElementById('topbarSub').textContent = '';
   closeMobileSidebar();
-  if (workoutApp) return;
+  if (workoutApp) return workoutApp.openRoute();
   if (!document.getElementById('workout-styles')) {
     var link = document.createElement('link');
     link.id = 'workout-styles';
@@ -2195,14 +2195,19 @@ async function openWorkouts() {
   }
   try {
     var { mountWorkouts } = await import('/workouts/app.js');
+    // Resolve a returning member's session before handling a protected deep link.
+    if (Number(location.pathname.split('/')[2]) > 1) await initialSession.catch(() => null);
     if (workoutApp || !isWorkoutsRoute()) return;
     workoutApp = mountWorkouts(screen, {
-      showModal,
+      signIn: () => showAuthModal('login'),
+      upgrade: () => showModal('subscription'),
+      getSession: async () => (await sb.auth.getSession()).data.session,
       loadHistory: userId => sb.from('exercise_log').select('exercise_name, score, completed_at')
         .eq('user_id', userId).eq('exercise_type', 'English Workout').order('completed_at', { ascending: false }),
       saveScore: (name, result, onSaved) => logActivity('English Workout', name, result.score, result.maxScore, result, onSaved),
     });
     updateWorkoutAccess();
+    workoutApp.openRoute();
   } catch (error) {
     console.warn('Could not open English Workout.', error);
     screen.textContent = 'English Workout could not load. Please refresh the page to try again.';
@@ -3070,8 +3075,9 @@ async function logActivity(exerciseType, exerciseName, score, maxScore, details,
 }
 
 // ═══ MODAL ═══
-function showModal() {
-  var includedContent = _currentUser ? getEpeakPlusPopupContent(_currentProfile) : null;
+function showModal(mode) {
+  // Subscription-only workouts require an active plan even for other full-access roles.
+  var includedContent = _currentUser && mode !== 'subscription' ? getEpeakPlusPopupContent(_currentProfile) : null;
   var includedStep = document.getElementById('stepIncludedAccess');
   var sp = document.getElementById('stepPlan');
   var sy = document.getElementById('stepPayment');
