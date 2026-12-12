@@ -1,8 +1,9 @@
 import { canAccessWorkout, workoutAccess } from '../../workouts/access.js';
 import secondSet from './workout-02.js';
+import thirdSet from './workout-03.js';
 
 // Only Workout 01 is a public asset. Keep all subsequent sets under api/_lib.
-export const protectedSets = new Map([[2, secondSet]]);
+export const protectedSets = new Map([[2, secondSet], [3, thirdSet]]);
 
 export async function serveWorkout(rawNumber, user, supabase, res) {
   if (typeof rawNumber !== 'string' || !/^[1-9]\d*$/.test(rawNumber) || !Number.isSafeInteger(Number(rawNumber))) {

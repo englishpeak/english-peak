@@ -38,8 +38,8 @@ test('workout access is independent of ITP, including future published numbers',
   }
   for (const invalid of [null, 0, -1, 1.5, '1', Infinity]) assert.throws(() => workoutAccess(invalid));
   const cards = library(workouts, n => canAccessWorkout(n, null), {});
-  assert.match(cards, /Free Access.*Start Workout 01.*Members Only.*Unlock Workout 02/s);
-  assert.doesNotMatch(cards, /Workout 03|ePeak\+/);
+  assert.match(cards, /Free Access.*Start Workout 01.*Members Only.*Unlock Workout 02.*Members Only.*Unlock Workout 03/s);
+  assert.doesNotMatch(cards, /Workout 04|ePeak\+/);
   assert.match(library([{ number: 4 }], () => false, {}), /ePeak\+.*Unlock Workout 04/s);
   assert.deepEqual(workouts.map(w => w.number), [1, ...protectedSets.keys()]);
   assert.equal(config.rewrites.find(r => r.source === '/api/workouts').destination, '/api/word-families?exercise=workouts');
@@ -72,25 +72,60 @@ test('Workout 02 matches the official CEFR assignments, key, corrections and one
     'Suffice it to say that the negotiations did not go as planned.',
   ]);
   assert.deepEqual(bank.slice(15).map(q => q.accepted), [['much'], ['so'], ['to'], ['than'], ['to']]);
-  const attempt = createAttempt(bank);
-  for (const [index, q] of bank.entries()) {
-    assert.doesNotMatch(questionBody(q), /data-state="(?:in)?correct"|disabled/);
-    assert.equal(feedback(q), '');
-    if (q.options) {
-      assert.equal(new Set(q.options).size, 4);
-      const correct = q.options.filter((_, i) => createAttempt([q]).submit(0, i).correct);
-      assert.deepEqual(correct, [q.options[q.answer]]);
-    }
-    const answer = q.accepted ? '  ' + q.accepted[0].toUpperCase() + '  ' : q.answer;
-    assert.equal(attempt.submit(index, answer).correct, true);
-  }
-  assert.equal(attempt.finish().score, 20);
+});
+
+test('Workout 03 matches the official CEFR assignments, key, segments and completed sentences', () => {
+  const bank = prepareQuestions(protectedSets.get(3));
+  assert.deepEqual(levels.map(level => bank.flatMap((q, i) => q.level === level ? [i + 1] : [])), [
+    [2, 5, 9, 13, 16], [4, 7, 10, 14, 17], [1, 6, 12, 15, 18], [3, 8, 11, 19, 20],
+  ]);
+  assert.deepEqual(bank.slice(0, 15).map(q => 'ABCD'[q.answer]), [...'CADBACBDABDCABB']);
+  assert.deepEqual(bank.slice(0, 10).map(q => q.options[q.answer]), [
+    'had read', 'is sleeping', 'did the public realise', 'unless', 'an',
+    'must have taken', 'spending', 'notwithstanding', 'them', 'used to',
+  ]);
+  assert.deepEqual(bank.slice(10, 15).map(q => q.options), [
+    ['has agreed', 'to the proposal', 'subject to', 'the necessary funds be made available'],
+    ['objected', 'to', 'be asked', 'to work overtime without additional pay'],
+    ['There is', 'three bottles', 'of water', 'on the kitchen counter'],
+    ['asked me', 'not tell', 'anyone', 'about the surprise party'],
+    ['are', 'being carry out', 'by a specialist', 'this week'],
+  ]);
+  assert.deepEqual(bank.slice(10).map(q => q.completed), [
+    'The committee has agreed to the proposal subject to the necessary funds being made available.',
+    'Several employees objected to being asked to work overtime without additional pay.',
+    'There are three bottles of water on the kitchen counter.',
+    'My colleague asked me not to tell anyone about the surprise party.',
+    'The repairs are being carried out by a specialist this week.',
+    'Does this bag belong to you?',
+    "I didn't enjoy the film, and neither did my brother, who sat next to me throughout the screening.",
+    'You can borrow my car on condition that you return it by six.',
+    'Be that as it may, we still need to find a solution.',
+    'Were it not for the volunteers, the shelter would have to close.',
+  ]);
+  assert.deepEqual(bank.slice(15).map(q => q.accepted), [['to'], ['did'], ['that'], ['as'], ['for']]);
 });
 
 for (const workout of workouts) {
+  const set = workout.number === 1 ? firstSet : protectedSets.get(workout.number);
+  const bank = prepareQuestions(set);
+  test(`Workout ${workout.number} hides answers until submission and accepts the full key`, () => {
+    const attempt = createAttempt(bank);
+    for (const [index, q] of bank.entries()) {
+      assert.doesNotMatch(questionBody(q), /data-state="(?:in)?correct"|disabled/);
+      assert.equal(feedback(q), '');
+      if (q.options) {
+        assert.equal(new Set(q.options).size, 4);
+        const correct = q.options.filter((_, i) => createAttempt([q]).submit(0, i).correct);
+        assert.deepEqual(correct, [q.options[q.answer]]);
+      }
+      const answer = q.accepted ? '  ' + q.accepted[0].toUpperCase() + '  ' : q.answer;
+      assert.equal(attempt.submit(index, answer).correct, true);
+    }
+    assert.equal(attempt.finish().score, 20);
+  });
+
   test(`Workout ${workout.number} has 10/5/5 questions, balanced choices and five of each level`, () => {
-    const set = workout.number === 1 ? firstSet : protectedSets.get(workout.number);
-    const bank = prepareQuestions(set);
     assert.equal(bank.length, 20);
     assert.equal(total, 20);
     assert.deepEqual(sections.map(({ type }) => set[type].length), [10, 5, 5]);
