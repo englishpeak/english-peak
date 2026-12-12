@@ -37,20 +37,21 @@ body:has(#exercise-workouts.active) #_debugToast { bottom: 90px !important; }
   --ew-muted: #405470;
   --ew-soft: #ffffffc9;
 }
+/* Match the navy palette in Opposites and Video Conversations. */
 #exercise-workouts[data-mode="dark"] {
   color-scheme: dark;
-  --ew-bg: #111318;
-  --ew-surface: #1c2028;
-  --ew-soft: #242a35;
-  --ew-line: #383f4d;
-  --ew-text: #f5f7fa;
-  --ew-muted: #aab3c2;
-  --ew-accent: #8cb4ff;
-  --ew-on-accent: #091c3e;
-  --ew-good: #86e6ae;
-  --ew-good-bg: #14372c;
-  --ew-bad: #ff9fa6;
-  --ew-bad-bg: #44252c;
+  --ew-bg: #101a2a;
+  --ew-surface: #19263a;
+  --ew-soft: #22324a;
+  --ew-line: #455770;
+  --ew-text: #edf2fa;
+  --ew-muted: #bdc9da;
+  --ew-accent: #96c4fc;
+  --ew-on-accent: #101a2a;
+  --ew-good: #99e2b6;
+  --ew-good-bg: #173b32;
+  --ew-bad: #ffb4ac;
+  --ew-bad-bg: #422830;
 }
 :where(#exercise-workouts) :is(button, input) {
   font: inherit;
@@ -116,9 +117,8 @@ body:has(#exercise-workouts.active) #_debugToast { bottom: 90px !important; }
 
 /* Session */
 #exercise-workouts[data-screen="practice"] .ew-content { display: flex; flex-direction: column; min-height: 100%; }
-.ew-header h1, .ew-metrics, .ew-clock { display: flex; gap: 10px; align-items: center; }
+.ew-metrics, .ew-clock { display: flex; gap: 10px; align-items: center; }
 .ew-header h1 { font-size: 1.5rem; }
-.ew-header h1 .ew-icon { color: var(--ew-accent); }
 .ew-mobile-brand { display: none; }
 .ew-metrics { font-size: 1.1rem; color: var(--ew-muted); font-weight: 500; gap: 22px; }
 .ew-metrics b, .ew-clock { color: var(--ew-text); }
@@ -296,8 +296,7 @@ body:has(#exercise-workouts.active) #_debugToast { bottom: 90px !important; }
   #exercise-workouts { --ew-gutter: 16px; }
   .ew-library { padding-top: 20px; }
   .ew-card { padding: 22px; }
-  .ew-header h1 { font-size: 1.1rem; gap: 6px; }
-  .ew-header h1 .ew-icon { display: none; }
+  .ew-header h1 { font-size: 1.1rem; }
   .ew-metrics { font-size: .95rem; gap: 10px; }
   .ew-clock { gap: 5px; padding-left: 10px; }
   .ew-progress { margin-top: 12px; height: 4px; }

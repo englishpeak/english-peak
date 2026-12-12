@@ -92,6 +92,18 @@ export function createAttempt(questions, now = Date.now) {
 
 export const palette = ['#EAE5FA', '#E0EFFB', '#E3EDE4', '#FBE5D6', '#F5E1E8', '#FFF2CC', '#DBF1ED', '#F1E4F5'];
 
+// The wand uses the original eight pastels. The extra shades give each question a distinct background.
+export const questionPalette = [
+  ...palette,
+  '#D5E1FC', '#FBD7D9', '#E9F3CE', '#D1F0F8', '#FFDEB9', '#DFD5F7',
+  '#D2F1D8', '#F8D7EE', '#F4EACD', '#D6E5ED', '#F9EBD9', '#C9E9E2',
+];
+
+export function pickQuestionColour(assigned, previous) {
+  const available = questionPalette.filter(colour => colour !== previous && !assigned.includes(colour));
+  return available[Math.floor(Math.random() * available.length)];
+}
+
 export function nextAppearance({ mode, colour }) {
   if (mode === 'white') {
     const available = palette.filter(value => value !== colour);

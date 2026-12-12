@@ -1,4 +1,4 @@
-import { createAttempt, formatTime, nextAppearance, palette, prepareQuestions, total, workoutName, workouts } from './model.js';
+import { createAttempt, formatTime, nextAppearance, pickQuestionColour, prepareQuestions, questionPalette, total, workoutName, workouts } from './model.js';
 import * as view from './views.js';
 
 function read(key) {
@@ -15,24 +15,26 @@ function save(key, data) {
 }
 
 const appearanceKey = 'ep-workouts-appearance';
-const appearances = {
-  white: ['⚪️', 'Switch to a random colour'],
-  colour: ['🪄', 'Switch to dark mode'],
-  dark: ['🌙', 'Switch to white mode'],
+const appearanceActions = {
+  white: ['🪄', 'Switch to a random colour'],
+  colour: ['🌙', 'Switch to dark mode'],
+  dark: ['⚪️', 'Switch to white mode'],
 };
 
-function setupAppearance(root) {
+export function setupAppearance(root) {
   const button = root.querySelector('.ew-appearance');
+  let currentQuestion = null;
+  let colours = [];
   let appearance = read(appearanceKey);
-  if (!appearance || !Object.hasOwn(appearances, appearance.mode) ||
-      (appearance.colour != null && !palette.includes(appearance.colour))) {
+  if (!appearance || !Object.hasOwn(appearanceActions, appearance.mode) ||
+      (appearance.colour != null && !questionPalette.includes(appearance.colour))) {
     appearance = { mode: 'white' };
   }
 
   function apply() {
-    const [icon, label] = appearances[appearance.mode];
+    const [icon, label] = appearanceActions[appearance.mode];
     root.dataset.mode = appearance.mode;
-    root.style.setProperty('--ew-colour', appearance.colour || palette[0]);
+    root.style.setProperty('--ew-colour', appearance.colour || questionPalette[0]);
     button.textContent = icon;
     button.title = label;
     button.setAttribute('aria-label', label);
@@ -41,9 +43,26 @@ function setupAppearance(root) {
   apply();
   button.addEventListener('click', () => {
     appearance = nextAppearance(appearance);
+    if (appearance.mode === 'colour' && currentQuestion !== null) {
+      colours = [];
+      colours[currentQuestion] = appearance.colour;
+    }
     apply();
     save(appearanceKey, appearance);
   });
+
+  return function setQuestion(index) {
+    currentQuestion = index;
+    if (index === null) {
+      colours = [];
+      return;
+    }
+    if (appearance.mode !== 'colour') return;
+    colours[index] ??= pickQuestionColour(colours, appearance.colour);
+    appearance.colour = colours[index];
+    apply();
+    save(appearanceKey, appearance);
+  };
 }
 
 export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
@@ -59,7 +78,7 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
         <button class="ew-primary" data-confirm>Finish Workout</button>
       </form>
     </dialog>`;
-  setupAppearance(root);
+  const setAppearanceQuestion = setupAppearance(root);
 
   const scroll = root.querySelector('.ew-scroll');
   const content = root.querySelector('.ew-content');
@@ -82,6 +101,7 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
     clearInterval(timer);
     dialog.close();
     workout = attempt = drafts = null;
+    setAppearanceQuestion(null);
     root.dataset.screen = 'library';
     content.innerHTML = view.library(workouts, canStart, scores);
     actions.replaceChildren();
@@ -146,6 +166,7 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
   function goTo(position) {
     if (!attempt.questions[position]) return;
     index = position;
+    setAppearanceQuestion(index);
     content.querySelector('header').innerHTML = view.questionHeader(workout.number, attempt, index);
     actions.innerHTML = view.questionActions(index);
     renderAnswer();
@@ -185,6 +206,7 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
     dialog.close();
     clearInterval(timer);
     const result = attempt.finish();
+    setAppearanceQuestion(null);
     root.dataset.screen = 'results';
     content.innerHTML = view.results(workout.number, attempt, result);
     actions.innerHTML = view.resultsActions;
