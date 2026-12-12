@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { protectedSets } from './_lib/workouts.js';
 import { OPPOSITES } from './_lib/opposites-data.js';
 import { WORD_FAMILIES, createWordFamiliesHandler } from './word-families.js';
 
@@ -180,32 +181,37 @@ test('all responses disable shared caching and unsupported methods do not touch 
   assert.equal(calls.length, 0);
 });
 
-test('protected workouts require a verified non-anonymous account, even on the underlying API', async () => {
-  const query = { exercise: 'workouts', workout: '2', userId: 'fake', tier: 'premium' };
-  for (const options of [{ user: null }, { user: { id: 'guest', is_anonymous: true } }, { authError: { status: 401 } }]) {
-    const { handler, res } = fixture(options);
-    await handler(request('Bearer forged', { query }), res);
-    assert.equal(res.statusCode, 401);
-    assert.equal(res.body.set, undefined);
-  }
-  const visitor = fixture();
-  await visitor.handler({ method: 'GET', query }, visitor.res);
-  assert.equal(visitor.res.statusCode, 401);
-  assert.equal(visitor.res.body.set, undefined);
+for (const workout of ['2', '3']) {
+  test(`Workout 0${workout} requires a verified non-anonymous account, even on the underlying API`, async () => {
+    const query = { exercise: 'workouts', workout, userId: 'fake', tier: 'premium' };
+    for (const options of [{ user: null }, { user: { id: 'guest', is_anonymous: true } }, { authError: { status: 401 } }]) {
+      const { handler, res } = fixture(options);
+      await handler(request('Bearer forged', { query }), res);
+      assert.equal(res.statusCode, 401);
+      assert.equal(res.body.set, undefined);
+    }
+    const visitor = fixture();
+    await visitor.handler({ method: 'GET', query }, visitor.res);
+    assert.equal(visitor.res.statusCode, 401);
+    assert.equal(visitor.res.body.set, undefined);
 
-  const { handler, calls, res } = fixture({ profile: null, profileError: { status: 500 } });
-  await handler(request('Bearer valid-token', { query }), res);
-  assert.equal(res.statusCode, 200);
-  assert.equal(res.body.userId, 'verified-user');
-  assert.equal(res.body.set.choice.length, 10);
-  assert.deepEqual(calls, [['getUser', 'valid-token']]);
-  assert.equal(res.headers.Vary, 'Authorization');
-  assert.match(res.headers['Cache-Control'], /private, no-store/);
-  assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'no-store');
-});
+    for (const profile of [null, { tier: 'free' }, { tier: 'premium', subscription_status: 'active' }]) {
+      const { handler, calls, res } = fixture({ profile, profileError: profile ? null : { status: 500 } });
+      await handler(request('Bearer valid-token', { query }), res);
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body.userId, 'verified-user');
+      assert.equal(res.body.set, protectedSets.get(Number(workout)));
+      assert.equal(res.body.set.choice.length, 10);
+      assert.deepEqual(calls, [['getUser', 'valid-token']]);
+      assert.equal(res.headers.Vary, 'Authorization');
+      assert.match(res.headers['Cache-Control'], /private, no-store/);
+      assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'no-store');
+    }
+  });
+}
 
 test('unpublished and malformed workout requests never return questions', async () => {
-  for (const workout of [undefined, ['2'], '2.0', '-2', '2e0', '../02.js', '3', '4', '999']) {
+  for (const workout of [undefined, ['2'], '2.0', '-2', '2e0', '../02.js', '4', '999']) {
     const { handler, res } = fixture();
     await handler(request('Bearer valid', { query: { exercise: 'workouts', workout } }), res);
     assert.ok([400, 404].includes(res.statusCode));
@@ -215,14 +221,13 @@ test('unpublished and malformed workout requests never return questions', async 
 
 test('future workout gates use the verified profile and fail closed on lookup errors', async t => {
   // Reuse the existing bank in memory only, without publishing another workout.
-  const { protectedSets } = await import('./_lib/workouts.js');
   const set = protectedSets.get(2);
-  for (const number of [3, 4, 10]) protectedSets.set(number, set);
-  t.after(() => { for (const number of [3, 4, 10]) protectedSets.delete(number); });
+  for (const number of [4, 10]) protectedSets.set(number, set);
+  t.after(() => { for (const number of [4, 10]) protectedSets.delete(number); });
 
   const active = { tier: 'premium', subscription_status: 'active' };
   for (const [workout, profile, expected] of [
-    ['3', null, 200], ['4', null, 403], ['4', { tier: 'free' }, 403],
+    ['4', null, 403], ['4', { tier: 'free' }, 403],
     ['4', { ...active, subscription_status: 'canceled' }, 403],
     ['4', active, 200], ['10', active, 200], ['10', { tier: 'free' }, 403],
     ['10', { ...active, subscription_status: 'canceling' }, 200],
@@ -232,7 +237,6 @@ test('future workout gates use the verified profile and fail closed on lookup er
     await handler(request('Bearer valid', { query: { exercise: 'workouts', workout, ...active, userId: 'fake' } }), res);
     assert.equal(res.statusCode, expected);
     assert.equal(res.body.set, expected === 200 ? set : undefined);
-    if (workout === '3') assert.equal(calls.length, 1);
-    else assert.deepEqual(calls.at(-1), ['eq', 'id', 'verified-user']);
+    assert.deepEqual(calls.at(-1), ['eq', 'id', 'verified-user']);
   }
 });

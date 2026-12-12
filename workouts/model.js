@@ -1,5 +1,5 @@
 // List published numbers only. Protected content is registered in api/_lib/workouts.js.
-export const workouts = [{ number: 1 }, { number: 2 }];
+export const workouts = [{ number: 1 }, { number: 2 }, { number: 3 }];
 
 export const levels = ['A2', 'B1', 'B2', 'C1'];
 export const sections = [
