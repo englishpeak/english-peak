@@ -24,7 +24,7 @@ const { Reading: reading, Listening: listening, Writing: writing, Speaking: spea
   Object.groupBy(JSON.parse(evaluate('JSON.stringify(testData["Test 40"])')), ({ section }) => section);
 
 test('Test 40 follows Test 39 and preserves all 39 previous test definitions', () => {
-  assert.deepEqual([...sandbox.testCollections[1].tests.slice(-2)], ['Test 39', 'Test 40']);
+  assert.deepEqual([...sandbox.testCollections[1].tests.slice(8, 10)], ['Test 39', 'Test 40']);
   const previous = evaluate('JSON.stringify(Object.fromEntries(Object.entries(testData).slice(0, 39)))');
   assert.equal(createHash('sha256').update(previous).digest('hex'),
     '11abf2856c68dd62fc567bf978f971c730ea5c256da5efc8afc1f925a1418366');

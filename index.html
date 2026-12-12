@@ -122,6 +122,8 @@ body.sidebar-collapsed .topbar-brand-logo{opacity:1;visibility:visible;transform
 .englishpeak-standalone .topbar-brand-logo{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
 .exercise-screen{display:none;flex-direction:column;height:calc(100vh - 0px);}
 .exercise-screen.active{display:flex}
+.main:has(> #exercise-ibt.active){height:100dvh;min-height:0}
+#exercise-ibt{flex:1;min-height:0}
 #exercise-idioms,#exercise-spelling-bee{height:calc(100dvh - 72px);min-height:0}
 .exercise-topbar{background:white;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;flex-shrink:0}
 #exercise-itp-tests .exercise-topbar{background:var(--navy);border-bottom-color:rgba(255,255,255,0.1)}
@@ -265,6 +267,7 @@ body.download-preview-lock{overflow:hidden}
   .topbar{padding:12px 16px;min-height:64px}
   .topbar-sub{display:none}
   .topbar-brand-logo{height:30px;max-width:132px;opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+  .main:has(> #exercise-ibt.active) .topbar-brand-logo{display:none}
   .parent-company-logo{display:none}
   .upgrade-btn{padding:8px 14px;font-size:0.75rem}
   #screen-dashboard .content{padding:16px}
@@ -433,9 +436,9 @@ body.download-preview-lock{overflow:hidden}
         <div class="lock-overlay" id="lock-itp-tests"><div class="lock-icon-big">🔒</div><div class="lock-title2">Unlock more mock tests</div><div class="lock-sub2">Create a free account for tests 1–6, or get ePeak+ for all 8.</div><button class="lock-cta" onclick="showModal();event.stopPropagation()">Unlock now →</button><button class="lock-dismiss" onclick="hideLock('itp-tests');event.stopPropagation()">Maybe later</button></div>
       </div>
       <div class="ex-card" onclick="openIBT()">
-        <div class="card-header"><div class="card-icon gold">🌐</div><div class="card-access access-partial" id="access-ibt">🔓 2 of 9</div></div>
-        <div class="card-body"><div class="card-title">TOEFL iBT Practice</div><div class="card-desc">Advanced iBT-style exercises updated to the latest 2026 format. Reading, listening and writing tasks. <strong>Immediate feedback</strong> and estimated result at the end of every test.</div><div class="card-meta"><span class="meta-item">🕐 Timed</span><span class="meta-item">🆕 2026 format</span><span class="meta-item" id="meta-ibt">9 tests · 2 unlocked</span></div><button class="card-btn btn-partial" id="btn-ibt">Start Practice →</button></div>
-        <div class="lock-overlay" id="lock-ibt"><div class="lock-icon-big">🔒</div><div class="lock-title2">Unlock more iBT tests</div><div class="lock-sub2">Free account unlocks tests 1–5. ePeak+ unlocks all 9.</div><button class="lock-cta" onclick="showModal();event.stopPropagation()">Unlock now →</button><button class="lock-dismiss" onclick="hideLock('ibt');event.stopPropagation()">Maybe later</button></div>
+        <div class="card-header"><div class="card-icon gold">🌐</div><div class="card-access access-partial" id="access-ibt">🔓 2 of 41</div></div>
+        <div class="card-body"><div class="card-title">TOEFL iBT Practice</div><div class="card-desc">Advanced iBT-style exercises updated to the latest 2026 format. Reading, listening and writing tasks. <strong>Immediate feedback</strong> and estimated result at the end of every test.</div><div class="card-meta"><span class="meta-item">🕐 Timed</span><span class="meta-item">🆕 2026 format</span><span class="meta-item" id="meta-ibt">41 tests · 2 unlocked</span></div><button class="card-btn btn-partial" id="btn-ibt">Start Practice →</button></div>
+        <div class="lock-overlay" id="lock-ibt"><div class="lock-icon-big">🔒</div><div class="lock-title2">Unlock more iBT tests</div><div class="lock-sub2">Free account unlocks tests 1–5. ePeak+ unlocks all iBT tests.</div><button class="lock-cta" onclick="showModal();event.stopPropagation()">Unlock now →</button><button class="lock-dismiss" onclick="hideLock('ibt');event.stopPropagation()">Maybe later</button></div>
       </div>
       <div class="ex-card" onclick="openToeflDictionary()">
         <div class="card-header"><div class="card-icon purple">📖</div><div class="card-access access-locked" id="access-toefl-dictionary">🔒 ePeak+</div></div>
@@ -650,7 +653,7 @@ body.download-preview-lock{overflow:hidden}
 
   <!-- ═══ iBT (iframe) ═══ -->
   <div class="exercise-screen" id="exercise-ibt">
-    <div class="exercise-topbar"><button class="back-btn" onclick="showDashboard()">← Dashboard</button><div class="exercise-title">TOEFL iBT Practice</div><div class="exercise-badge" id="ibt-badge">🔓 2 of 9</div></div>
+    <div class="exercise-topbar"><button class="back-btn" onclick="showDashboard()">← Dashboard</button><div class="exercise-title">TOEFL iBT Practice</div><div class="exercise-badge" id="ibt-badge">🔓 2 of 41</div></div>
     <iframe class="exercise-frame" id="frame-ibt" src="" style="width:100%;flex:1;border:none;min-height:0;display:block;"></iframe>
   </div>
 
@@ -1697,7 +1700,7 @@ function loadFrame(frameId, b64, replacements) {
 // ─── Configuración de acceso por tier ─────────────────────────────────────────
 // SOLO EDITA ESTAS 3 LÍNEAS cuando agregues tests nuevos:
 var ITP_TOTAL = 40;   // Total de tests ITP que existen
-var IBT_TOTAL = 40;   // Tests shown in the iBT library (Tests 31–40 use the updated format)
+var IBT_TOTAL = 41;   // Tests shown in the iBT library (Tests 31 onward use the updated format)
 var GEN_TOTAL = 10;   // ← Cambia este número al agregar nuevos General English tests
 var READING_TOTAL = 12; // Total de Reading tests that exist
 var LISTENING_TOTAL = 12; // Auto-synced from listening/index.html; fallback if fetch is unavailable
