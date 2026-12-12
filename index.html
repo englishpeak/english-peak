@@ -668,6 +668,8 @@ body.download-preview-lock{overflow:hidden}
     <iframe class="exercise-frame" id="frame-spelling-bee" src="about:blank" title="Spelling Bee"></iframe>
   </div>
 
+  <section class="exercise-screen" id="exercise-workouts" aria-label="English Workout" tabindex="-1"></section>
+
   <section class="exercise-screen" id="exercise-opposites" aria-labelledby="topbarTitle">
     <div class="opposites-content ep-brand-scope">
       <button class="back-btn" type="button" onclick="showNewPractice()">← Dashboard</button>
@@ -1237,6 +1239,10 @@ const initialSession = sb.auth.getSession();
       _currentUser = sessionData.session.user;
       if (returnToSpellingBeeAfterGoogle()) openSpellingBee();
       if (consumePracticeReturn('ep-opposites-return')) openOpposites();
+      if (consumePracticeReturn('ep-workouts-return') && location.pathname === '/') {
+        history.replaceState({ exercise: 'workouts' }, '', '/workouts');
+        openWorkouts();
+      }
       updateOppositesAccess(sessionData.session);
       await loadProfile();
     } else {
@@ -1260,6 +1266,7 @@ const initialSession = sb.auth.getSession();
           updateToeflDictionaryCard();
         }
         _currentUser = session.user;
+        updateWorkoutAccess();
         updateOppositesAccess(session);
         await loadProfile();
       }
@@ -1397,6 +1404,7 @@ function applyTier(tier) {
   var c = TIERS[tierKey];
   if (!c) return;
   currentTier = tierKey;
+  updateWorkoutAccess();
 
   document.getElementById('progCompleted').textContent = _currentUser ? (document.getElementById('progCompleted').textContent || '0') : c.completed;
   document.getElementById('progAvailable').textContent = c.available;
@@ -1660,7 +1668,9 @@ function consumePracticeReturn(key) {
 }
 
 async function signInGoogle() {
-  var returnKey = spellingBeeSignInPending ? 'ep-spelling-bee-return' : isOppositesRoute() ? 'ep-opposites-return' : null;
+  var returnKey = spellingBeeSignInPending ? 'ep-spelling-bee-return'
+    : isOppositesRoute() ? 'ep-opposites-return'
+    : isWorkoutsRoute() ? 'ep-workouts-return' : null;
   if (returnKey) {
     try { sessionStorage.setItem(returnKey, Date.now() + 15 * 60 * 1000); } catch {}
   }
@@ -1962,7 +1972,7 @@ function leaveEnglishPeakPage() {
 
 function showDashboard() {
   if (leaveEnglishPeakPage()) document.querySelector('.sidebar-nav .nav-item').classList.add('active');
-  if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
+  if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-dashboard').classList.add('active');
   document.getElementById('topbarTitle').textContent='';
@@ -1972,7 +1982,7 @@ function showDashboard() {
 
 async function showDownloads() {
   leaveEnglishPeakPage();
-  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
+  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-downloads').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -2156,6 +2166,47 @@ function showNewPractice() {
     var section = document.getElementById('new-practice-section');
     if(section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 40);
+}
+
+function isWorkoutsRoute() {
+  return /^\/workouts\/?$/.test(location.pathname);
+}
+
+var workoutApp;
+function updateWorkoutAccess() {
+  if (!workoutApp) return;
+  workoutApp.setAccess(_currentUser?.id || null, hasFullAccessTier(currentTier) ? null : TIERS[currentTier].itpTests);
+}
+
+async function openWorkouts() {
+  var screen = document.getElementById('exercise-workouts');
+  document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
+  screen.classList.add('active');
+  document.getElementById('topbarTitle').textContent = 'English Workout';
+  document.getElementById('topbarSub').textContent = '';
+  closeMobileSidebar();
+  if (workoutApp) return;
+  if (!document.getElementById('workout-styles')) {
+    var link = document.createElement('link');
+    link.id = 'workout-styles';
+    link.rel = 'stylesheet';
+    link.href = '/workouts/styles.css';
+    document.head.append(link);
+  }
+  try {
+    var { mountWorkouts } = await import('/workouts/app.js');
+    if (workoutApp || !isWorkoutsRoute()) return;
+    workoutApp = mountWorkouts(screen, {
+      showModal,
+      loadHistory: userId => sb.from('exercise_log').select('exercise_name, score, completed_at')
+        .eq('user_id', userId).eq('exercise_type', 'English Workout').order('completed_at', { ascending: false }),
+      saveScore: (name, result, onSaved) => logActivity('English Workout', name, result.score, result.maxScore, result, onSaved),
+    });
+    updateWorkoutAccess();
+  } catch (error) {
+    console.warn('Could not open English Workout.', error);
+    screen.textContent = 'English Workout could not load. Please refresh the page to try again.';
+  }
 }
 
 function isOppositesRoute() {
@@ -2571,7 +2622,7 @@ var _progressFilter = 'all';
 
 async function showProgress() {
   leaveEnglishPeakPage();
-  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
+  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-progress').classList.add('active');
   // update sidebar active state
@@ -2590,7 +2641,7 @@ async function showProfile() {
   if (/^\/idioms\/?$/.test(window.location.pathname)) history.pushState({}, '', '/');
   if (!_currentUser) { showAuthModal('login'); return; }
   leaveEnglishPeakPage();
-  if (isDebatesRoute() || isOppositesRoute()) history.pushState({}, '', '/');
+  if (isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-profile').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -2982,7 +3033,7 @@ function showToast(msg, isError) {
 }
 
 // ─── logActivity: saves exercise session to Supabase ───
-async function logActivity(exerciseType, exerciseName, score, maxScore, details) {
+async function logActivity(exerciseType, exerciseName, score, maxScore, details, onSaved) {
   if (!_currentUser) {
     showToast('⚠️ Not logged in — activity not saved', true);
     return;
@@ -2998,7 +3049,8 @@ async function logActivity(exerciseType, exerciseName, score, maxScore, details)
       completed_at: new Date().toISOString()
     });
     if (!error) {
-      showToast('✅ Progress saved: ' + exerciseType + ' — ' + exerciseName + (score != null ? ' (' + score + '/' + maxScore + ')' : ''), false);
+      if (onSaved) onSaved();
+      else showToast('✅ Progress saved: ' + exerciseType + ' — ' + exerciseName + (score != null ? ' (' + score + '/' + maxScore + ')' : ''), false);
       // Actualizar el contador del dashboard
       var el = document.getElementById('progCompleted');
       if (el) el.textContent = (parseInt(el.textContent, 10) || 0) + 1;
@@ -3417,6 +3469,7 @@ checkHamburger();
   if (isDebatesRoute()) { openDebates(); return; }
   if (isOppositesRoute()) { openOpposites(); return; }
   if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
+  if (isWorkoutsRoute()) { openWorkouts(); return; }
   var params = new URLSearchParams(window.location.search);
   var exercise = params.get('exercise') || (/^\/idioms\/?$/.test(window.location.pathname) ? 'idioms' : null);
   if (!exercise) return;
@@ -3463,8 +3516,9 @@ window.addEventListener('popstate', function() {
   if (leavingSchool) closeEnglishPeakPage();
   if (/^\/idioms\/?$/.test(window.location.pathname)) openIdioms();
   else if (isDebatesRoute()) openDebates();
+  else if (isWorkoutsRoute()) openWorkouts();
   else if (isOppositesRoute()) openOpposites();
-  else if (leavingSchool || ['idioms', 'debates', 'opposites'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) {
+  else if (leavingSchool || ['idioms', 'debates', 'opposites', 'workouts'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) {
     showDashboard();
     if (leavingSchool) document.querySelector('.sidebar-nav .nav-item').classList.add('active');
   }
