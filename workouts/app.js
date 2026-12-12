@@ -1,4 +1,5 @@
-import { createAttempt, formatTime, nextAppearance, pickQuestionColour, prepareQuestions, questionPalette, total, workoutName, workouts } from './model.js';
+import { canAccessWorkout, workoutAccess } from './access.js';
+import { createAttempt, formatTime, nextAppearance, pickQuestionColour, prepareQuestions, questionPalette, total, twoDigits, workoutName, workouts } from './model.js';
 import * as view from './views.js';
 
 function read(key) {
@@ -65,7 +66,7 @@ export function setupAppearance(root) {
   };
 }
 
-export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
+export function mountWorkouts(root, { signIn, upgrade, getSession, loadHistory, saveScore }) {
   root.innerHTML = `
     <div class="ew-scroll"><div class="ew-content"></div></div>
     <footer class="ew-footer"><div class="ew-actions"></div></footer>
@@ -86,7 +87,10 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
   const dialog = root.querySelector('dialog');
   window.addEventListener('popstate', () => dialog.close());
   let userId;
-  let allowed;
+  let user;
+  let profile;
+  let request = 0;
+  let loading = false;
   let scores;
   let workout;
   let attempt;
@@ -94,10 +98,12 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
   let index;
   let timer;
 
-  const canStart = number => !allowed || allowed.includes(number);
+  const canStart = number => canAccessWorkout(number, user, profile);
   const scoreKey = () => 'ep-workouts-scores:' + (userId || 'guest');
 
   function showLibrary(focus = false) {
+    request++;
+    loading = false;
     clearInterval(timer);
     dialog.close();
     workout = attempt = drafts = null;
@@ -109,14 +115,24 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
     if (focus) content.querySelector('h1').focus({ preventScroll: true });
   }
 
-  async function setAccess(id, allowedNumbers) {
+  function returnToLibrary() {
+    if (location.pathname.startsWith('/workouts/')) {
+      history.replaceState({ exercise: 'workouts' }, '', '/workouts');
+    }
+    showLibrary(true);
+  }
+
+  async function setAccess(account, details) {
+    const id = account && !account.is_anonymous ? account.id : null;
     const changed = userId !== id;
-    if (!changed && allowed === allowedNumbers) return;
+    if (!changed && profile === details) return;
     const previousUser = userId;
     userId = id;
-    allowed = allowedNumbers;
+    user = account;
+    profile = details;
     if (changed) scores = read(scoreKey()) || {};
-    if (!workout || !canStart(workout.number) || (changed && previousUser)) showLibrary();
+    if (!workout) showLibrary();
+    else if ((changed && previousUser) || (!loading && !canStart(workout.number))) returnToLibrary();
     if (!changed || !id) return;
 
     // Synchronize signed-in results without blocking practice or replacing a newer local score.
@@ -136,12 +152,51 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
     }
   }
 
+  function openRoute() {
+    const number = Number(location.pathname.split('/')[2]);
+    if (workout?.number === number && !loading) return;
+    const selected = workouts.find(item => item.number === number);
+    if (workout) showLibrary();
+    if (selected) start(selected);
+    else if (number) returnToLibrary();
+  }
+
+  async function loadSet(number) {
+    if (workoutAccess(number) === 'public') return { set: (await import('./sets/01.js')).default };
+    const session = await getSession();
+    if (!session?.access_token || session.user.id !== userId) return { status: 401 };
+    const response = await fetch('/api/workouts?workout=' + number, {
+      headers: { Authorization: 'Bearer ' + session.access_token },
+      cache: 'no-store',
+    });
+    if (response.status === 401 || response.status === 403) return { status: response.status };
+    if (!response.ok) throw new Error('Could not fetch workout');
+    const data = await response.json();
+    if (data.userId !== userId) throw new Error('Workout account changed');
+    return { set: data.set };
+  }
+
   async function start(selected) {
-    if (!canStart(selected.number)) return showModal();
+    if (!selected) return;
+    const { number } = selected;
+    const access = workoutAccess(number);
+    // A profile may still be loading on a deep link. The API always verifies protected sets.
+    if (!canStart(number) && (!userId || profile)) {
+      returnToLibrary();
+      return access === 'plus' ? upgrade() : signIn();
+    }
     workout = selected;
+    loading = true;
+    const pending = ++request;
+    const path = location.pathname;
     try {
-      const { default: set } = await selected.load();
-      if (workout !== selected) return;
+      const { set, status } = await loadSet(number);
+      if (pending !== request || location.pathname !== path) return;
+      loading = false;
+      if (status) {
+        returnToLibrary();
+        return status === 401 ? signIn() : upgrade();
+      }
       attempt = createAttempt(prepareQuestions(set));
       drafts = [];
       root.dataset.screen = 'practice';
@@ -152,13 +207,17 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
         </div>
         <nav class="ew-navigator" aria-label="Jump to question"></nav>`;
       goTo(0);
+      if (!Number(path.split('/')[2])) {
+        history.pushState({ exercise: 'workouts' }, '', '/workouts/' + twoDigits(number));
+      }
       clearInterval(timer);
       timer = setInterval(() => {
         content.querySelector('[role="timer"]').textContent = formatTime(attempt.elapsed);
       }, 1000);
     } catch (error) {
+      if (pending !== request || location.pathname !== path) return;
       console.warn('Could not start workout.', error);
-      showLibrary();
+      returnToLibrary();
       content.querySelector('.ew-load-error').textContent = 'This workout could not load. Please try again.';
     }
   }
@@ -243,7 +302,7 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
     if (data.go) goTo(Number(data.go));
     if (data.option) submit(Number(data.option));
     if (data.filter) filterReview(data.filter);
-    if ('library' in data) showLibrary(true);
+    if ('library' in data) returnToLibrary();
     if ('retry' in data) start(workout);
     if ('confirm' in data) {
       event.preventDefault();
@@ -278,5 +337,5 @@ export function mountWorkouts(root, { showModal, loadHistory, saveScore }) {
     submit('abcd'.indexOf(event.key.toLowerCase()));
   });
 
-  return { setAccess };
+  return { setAccess, openRoute };
 }
