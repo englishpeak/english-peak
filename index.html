@@ -3049,8 +3049,8 @@ async function logActivity(exerciseType, exerciseName, score, maxScore, details,
       completed_at: new Date().toISOString()
     });
     if (!error) {
+      showToast('✅ Progress saved: ' + exerciseType + ' — ' + exerciseName + (score != null ? ' (' + score + '/' + maxScore + ')' : ''), false);
       if (onSaved) onSaved();
-      else showToast('✅ Progress saved: ' + exerciseType + ' — ' + exerciseName + (score != null ? ' (' + score + '/' + maxScore + ')' : ''), false);
       // Actualizar el contador del dashboard
       var el = document.getElementById('progCompleted');
       if (el) el.textContent = (parseInt(el.textContent, 10) || 0) + 1;

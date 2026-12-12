@@ -1,7 +1,6 @@
 import { formatTime, levels, sections, total, twoDigits, workoutName } from './model.js';
 
 const paths = {
-  pulse: 'M2 12h5l3-9 4 18 3-9h5',
   clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
   back: 'M19 12H5m6-6-6 6 6 6',
   next: 'M5 12h14m-6-6 6 6-6 6',
@@ -51,7 +50,7 @@ export function library(workouts, canStart, scores) {
 export function questionHeader(number, attempt, index) {
   const { section, part } = attempt.questions[index];
   return `<div class="ew-row ew-header">
-    <h1>${icon('pulse')}<span><span class="ew-mobile-brand">English </span>${workoutName(number)}</span></h1>
+    <h1><span class="ew-mobile-brand">English </span>${workoutName(number)}</h1>
     <div class="ew-metrics">
       <span aria-label="Question ${index + 1} of ${total}"><b>${twoDigits(index + 1)}</b> / ${total}</span>
       <span class="ew-clock">${icon('clock')}<span role="timer" aria-label="Elapsed time">${formatTime(attempt.elapsed)}</span></span>

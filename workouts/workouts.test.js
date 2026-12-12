@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { createAttempt, formatTime, levels, nextAppearance, palette, prepareQuestions, sections, total, workouts } from './model.js';
-import { feedback, library, questionBody, results } from './views.js';
+import { setupAppearance } from './app.js';
+import { feedback, library, questionBody, questionHeader, results } from './views.js';
 
 const app = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
@@ -168,5 +169,76 @@ test('appearance cycles through the three modes and excludes the previous colour
     state = nextAppearance(dark);
     assert.equal(state.mode, 'white');
     assert.equal(state.colour, next.colour);
+  }
+});
+
+test('the title has no pulse icon and the appearance control advertises its next action', () => {
+  const header = questionHeader(1, createAttempt(questions), 0);
+  assert.doesNotMatch(header.match(/<h1>.*<\/h1>/)[0], /<svg/);
+  const button = {
+    addEventListener(type, callback) { this[type] = callback; },
+    setAttribute(name, value) { this[name] = value; },
+  };
+  const root = { dataset: {}, style: { setProperty() {} }, querySelector: () => button };
+  const setQuestion = setupAppearance(root);
+  setQuestion(0);
+  for (const [mode, icon, label] of [
+    ['white', '🪄', 'Switch to a random colour'],
+    ['colour', '🌙', 'Switch to dark mode'],
+    ['dark', '⚪️', 'Switch to white mode'],
+  ]) {
+    assert.equal(root.dataset.mode, mode);
+    assert.equal(button.textContent, icon);
+    assert.equal(button.title, label);
+    assert.equal(button['aria-label'], label);
+    button.click();
+  }
+  assert.equal(root.dataset.mode, 'white');
+});
+
+test('colour mode assigns twenty distinct backgrounds, including jumps, revisits and retries', () => {
+  const button = { addEventListener(type, callback) { this[type] = callback; }, setAttribute() {} };
+  const style = { setProperty(name, value) { this[name] = value; } };
+  const setQuestion = setupAppearance({ dataset: {}, style, querySelector: () => button });
+  setQuestion(10);
+  button.click();
+  const colours = new Map();
+  for (let step = 0; step < total; step++) {
+    const index = (10 + step * 7) % total;
+    setQuestion(index);
+    assert.match(style['--ew-colour'], /^#[A-F0-9]{6}$/);
+    colours.set(index, style['--ew-colour']);
+  }
+  assert.equal(new Set(colours.values()).size, total);
+  for (const [index, value] of colours) {
+    setQuestion(index);
+    assert.equal(style['--ew-colour'], value);
+  }
+  const last = style['--ew-colour'];
+  setQuestion(null);
+  setQuestion(0);
+  assert.notEqual(style['--ew-colour'], last);
+});
+
+test('a confirmed workout save shows the shared notification as well as the inline status', async () => {
+  const source = app.slice(app.indexOf('async function logActivity('), app.indexOf('// ═══ MODAL', app.indexOf('async function logActivity(')));
+  for (const error of [null, { message: 'Test failure' }]) {
+    const notifications = [];
+    let confirmed = false;
+    const sandbox = {
+      _currentUser: { id: 'member' },
+      sb: { from: () => ({ insert: async () => ({ error }) }) },
+      document: { getElementById: () => null },
+      console: { error() {} },
+      showToast: (message, failed) => notifications.push({ message, failed }),
+    };
+    vm.runInNewContext(source, sandbox);
+    const pending = sandbox.logActivity('English Workout', 'Workout 01', 16, 20, {}, () => { confirmed = true; });
+    assert.equal(notifications.length, 0);
+    await pending;
+    assert.equal(confirmed, !error);
+    assert.equal(notifications.length, 1);
+    assert.equal(notifications[0].failed, Boolean(error));
+    assert.match(notifications[0].message, error ? /Save failed/ : /Progress saved.*English Workout.*Workout 01.*16\/20/);
   }
 });
