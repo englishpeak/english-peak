@@ -2,6 +2,14 @@
   "functions": {
     "api/word-families.js": { "includeFiles": "index.html" }
   },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": { "inc": ["teacheralfred.com", "www.teacheralfred.com"] } }],
+      "destination": "https://epeak.app/teacheralfred",
+      "permanent": true
+    }
+  ],
   "headers": [
     { "source": "/englishpeak", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/englishpeak/", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
