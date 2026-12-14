@@ -61,7 +61,7 @@ test('all existing full-access tiers and the is_admin override retain access', a
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.userId, 'verified-user');
     assert.deepEqual(res.body.entries, TOEFL_DICTIONARY.map(({ audioPath, ...entry }) => entry));
-    assert.equal(res.body.entries.length, 120);
+    assert.equal(res.body.entries.length, 130);
   }
 });
 
