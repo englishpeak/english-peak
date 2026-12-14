@@ -13,10 +13,10 @@ const hard = ['accumulate', 'pervasive'];
 const recordings = [...easy, ...medium, ...hard];
 const members = ['free-member', 'plus-member'];
 const newWordsByLevel = {
-  A1: ['breakfast', 'daughter', 'elephant', 'hospital', 'restaurant'],
-  A2: ['beautiful', 'bicycle', 'mountain', 'neighbor', 'vegetable'],
-  B1: ['achievement', 'available', 'environment', 'necessary', 'recommend'],
-  B2: ['exaggerate', 'independent', 'responsibility', 'suspicious', 'colleague'],
+  A1: ['breakfast', 'daughter', 'elephant', 'hospital', 'restaurant', 'because', 'school', 'tomorrow'],
+  A2: ['beautiful', 'bicycle', 'mountain', 'neighbor', 'vegetable', 'sandwich', 'library'],
+  B1: ['achievement', 'available', 'environment', 'necessary', 'recommend', 'definitely', 'opportunity'],
+  B2: ['exaggerate', 'independent', 'responsibility', 'suspicious', 'colleague', 'embarrass', 'questionnaire', 'convenience'],
   C1: ['notion', 'outcome'],
 };
 const newHardDictionaryWords = [
