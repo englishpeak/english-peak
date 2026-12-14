@@ -2054,5 +2054,175 @@ export const TOEFL_DICTIONARY = [
       "economically viable",
       "viable solution"
     ]
+  },
+  {
+    "id": "set-8-anomaly",
+    "word": "Anomaly",
+    "partOfSpeech": "noun",
+    "cefrLevel": "C1",
+    "definition": "Something that differs from what is normal, expected or typical, especially in a way that is difficult to explain.",
+    "spanish": "anomalía",
+    "examples": [
+      "The researchers discovered an anomaly in the temperature data that could not be explained by seasonal changes.",
+      "Astronomers investigated an unusual pattern of light that appeared to be an anomaly in the observations."
+    ],
+    "collocations": [
+      "statistical anomaly",
+      "detect an anomaly",
+      "unexplained anomaly"
+    ]
+  },
+  {
+    "id": "set-8-bolster",
+    "word": "Bolster",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To strengthen, support or improve something, especially by providing additional resources, evidence or encouragement.",
+    "spanish": "reforzar; fortalecer",
+    "examples": [
+      "The discovery of additional fossils helped bolster the scientists' theory about early human migration.",
+      "The government introduced financial incentives to bolster economic growth in rural communities."
+    ],
+    "collocations": [
+      "bolster confidence",
+      "bolster the economy",
+      "bolster an argument"
+    ]
+  },
+  {
+    "id": "set-8-convey",
+    "word": "Convey",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "definition": "To communicate or express information, ideas, feelings or meanings to others.",
+    "spanish": "transmitir; expresar",
+    "examples": [
+      "The professor used several diagrams to convey the complexity of the geological process.",
+      "Historical paintings often convey important information about the social values of their time."
+    ],
+    "collocations": [
+      "convey information",
+      "convey a message",
+      "effectively convey"
+    ]
+  },
+  {
+    "id": "set-8-detrimental",
+    "word": "Detrimental",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Causing harm, damage or negative effects to something or someone.",
+    "spanish": "perjudicial; dañino",
+    "examples": [
+      "Excessive exposure to ultraviolet radiation can be detrimental to human health.",
+      "The introduction of invasive species may have detrimental effects on native ecosystems."
+    ],
+    "collocations": [
+      "detrimental effects",
+      "detrimental to health",
+      "potentially detrimental"
+    ]
+  },
+  {
+    "id": "set-8-distinct",
+    "word": "Distinct",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "definition": "Clearly different or separate from other things; having characteristics that make something easily recognisable.",
+    "spanish": "distinto; diferenciado",
+    "examples": [
+      "The archaeologists identified three distinct periods in the development of the ancient settlement.",
+      "Although the two species appear similar, they have distinct genetic characteristics."
+    ],
+    "collocations": [
+      "distinct characteristics",
+      "distinct differences",
+      "clearly distinct"
+    ]
+  },
+  {
+    "id": "set-8-formulate",
+    "word": "Formulate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To develop or create a plan, theory, idea or explanation by thinking carefully and systematically.",
+    "spanish": "formular; elaborar",
+    "examples": [
+      "The scientists formulated a new hypothesis after examining the results of several experiments.",
+      "Policymakers must formulate effective strategies to address the growing demand for renewable energy."
+    ],
+    "collocations": [
+      "formulate a hypothesis",
+      "formulate a strategy",
+      "formulate a plan"
+    ]
+  },
+  {
+    "id": "set-8-impede",
+    "word": "Impede",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To delay, obstruct or make it more difficult for something to happen or develop.",
+    "spanish": "impedir; obstaculizar",
+    "examples": [
+      "Poor infrastructure can impede the transportation of agricultural products to urban markets.",
+      "A lack of funding significantly impeded the progress of the research project."
+    ],
+    "collocations": [
+      "impede progress",
+      "impede development",
+      "severely impede"
+    ]
+  },
+  {
+    "id": "set-8-nuance",
+    "word": "Nuance",
+    "partOfSpeech": "noun",
+    "cefrLevel": "C1",
+    "definition": "A small or subtle difference in meaning, expression, opinion or interpretation.",
+    "spanish": "matiz",
+    "examples": [
+      "The professor explained the subtle nuances between the two philosophical theories.",
+      "Understanding the cultural nuances of historical documents requires careful interpretation."
+    ],
+    "collocations": [
+      "subtle nuance",
+      "cultural nuance",
+      "nuance of meaning"
+    ]
+  },
+  {
+    "id": "set-8-substantiate",
+    "word": "Substantiate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C2",
+    "definition": "To provide evidence or facts that support a statement, argument or claim and demonstrate that it is true or reasonable.",
+    "spanish": "fundamentar; respaldar con pruebas",
+    "examples": [
+      "The researchers conducted additional experiments to substantiate their original findings.",
+      "The historian used newly discovered letters to substantiate claims about the political agreement."
+    ],
+    "collocations": [
+      "substantiate a claim",
+      "substantiate an argument",
+      "substantiate findings"
+    ]
+  },
+  {
+    "id": "set-8-tentative",
+    "word": "Tentative",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Not yet final or certain; subject to further examination, discussion or change.",
+    "spanish": "provisional; tentativo",
+    "examples": [
+      "The research team reached a tentative conclusion based on the preliminary data.",
+      "Archaeologists proposed a tentative explanation for the unusual arrangement of the artifacts."
+    ],
+    "collocations": [
+      "tentative conclusion",
+      "tentative agreement",
+      "tentative explanation"
+    ]
   }
 ];
