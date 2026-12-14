@@ -12,16 +12,16 @@ export const LEVELS_BY_DIFFICULTY = {
 const BEE_WORDS_BY_LEVEL = {
   A1: [
     'apple', 'banana', 'brother', 'family', 'garden', 'kitchen', 'morning', 'picture', 'teacher', 'window',
-    'breakfast', 'daughter', 'elephant', 'hospital', 'restaurant',
+    'breakfast', 'daughter', 'elephant', 'hospital', 'restaurant', 'because', 'school', 'tomorrow',
   ],
   A2: [
     'appointment', 'calendar', 'customer', 'furniture', 'invitation', 'journey', 'luggage', 'medicine', 'passenger', 'suitcase',
-    'beautiful', 'bicycle', 'mountain', 'neighbor', 'vegetable',
+    'beautiful', 'bicycle', 'mountain', 'neighbor', 'vegetable', 'sandwich', 'library',
   ],
-  B1: ['achievement', 'available', 'environment', 'necessary', 'recommend'],
+  B1: ['achievement', 'available', 'environment', 'necessary', 'recommend', 'definitely', 'opportunity'],
   B2: [
     'accommodation', 'acknowledge', 'conscious', 'consequence', 'guarantee', 'maintenance', 'perspective', 'pronunciation', 'sufficient', 'thoroughly',
-    'exaggerate', 'independent', 'responsibility', 'suspicious', 'colleague',
+    'exaggerate', 'independent', 'responsibility', 'suspicious', 'colleague', 'embarrass', 'questionnaire', 'convenience',
   ],
   C1: ['notion', 'outcome'],
 };
