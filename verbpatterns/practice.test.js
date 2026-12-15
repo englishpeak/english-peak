@@ -26,6 +26,26 @@ test('the audited pilot preserves all 60 sentences, levels and exact keys', () =
   }
 });
 
+test('each choice shows its full form above its label before the learner answers', () => {
+  for (const entry of bank) {
+    const html = practice(new PracticeSession([entry]), null);
+    const buttons = [...html.matchAll(/<button data-pattern="([^"]+)"[^>]*>\s*<span class="vp-form">([^<]+)<\/span>\s*<span class="vp-pattern">([^<]+)<\/span>/g)];
+    assert.deepEqual(buttons.map(match => match.slice(1)), [
+      ['base', entry.complement, 'Base form'],
+      ['infinitive', 'to ' + entry.complement, 'To-infinitive'],
+      ['gerund', entry.forms.gerund, '-ing form'],
+    ], entry.verb);
+    assert.match(entry.forms.gerund, /ing\b/);
+    assert.doesNotMatch(html, /vp-right|vp-wrong/);
+  }
+  const forms = verb => bank.find(entry => entry.verb === verb).forms;
+  assert.deepEqual(forms('love'), { base: 'cook', infinitive: 'to cook', gerund: 'cooking' });
+  assert.deepEqual(forms('hate'), { base: 'wake up', infinitive: 'to wake up', gerund: 'waking up' });
+  assert.deepEqual(forms('resent'), { base: 'be treated', infinitive: 'to be treated', gerund: 'being treated' });
+  assert.equal(forms('hope').gerund, 'seeing');
+  assert.equal(forms('would like').gerund, 'having');
+});
+
 test('all 180 choices follow the sentence key and only correct ones reveal notes and alternatives', () => {
   for (const entry of bank) {
     for (const pattern of Object.keys(PATTERNS)) {
@@ -39,6 +59,8 @@ test('all 180 choices follow the sentence key and only correct ones reveal notes
       assert.equal(html.includes('vp-blank'), !valid);
       assert.equal(html.match(/class="vp-right"/g)?.length ?? 0, valid ? Object.keys(entry.answers).length : 0);
       if (valid) {
+        assert.equal(entry.forms[pattern], entry.answers[pattern]);
+        assert.ok(html.includes(`aria-label="${entry.forms[pattern]}, ${PATTERNS[pattern]}, correct"`));
         assert.ok(html.includes(entry.note));
         assert.ok(html.includes(entry.template.replace('________', '<strong>' + entry.answers[pattern] + '</strong>')));
         const sentences = html.split('class="vp-sentences"')[1].split('</div>')[0];

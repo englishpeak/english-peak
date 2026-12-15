@@ -8,6 +8,7 @@
  * @property {'A'|'B'|'C'|'D'} category
  * @property {string} template
  * @property {string} complement
+ * @property {Record<Pattern, string>} forms All three choices shown to the learner.
  * @property {Partial<Record<Pattern, string>>} answers Exact completions for this particular template.
  * @property {string} note
  * @property {string} [definition]

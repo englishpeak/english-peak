@@ -1,4 +1,4 @@
-import { PracticeSession, PATTERNS } from './session.js';
+import { PracticeSession } from './session.js';
 import { accessPanel, icon, practice, verbList } from './view.js';
 
 function savedLevels(key) {
@@ -88,9 +88,9 @@ export function mountVerbPatterns(root, { getSession, showAuth, upgrade, saveSco
       previous?.classList.remove('vp-wrong');
       previous?.querySelector('svg')?.remove();
       button.classList.add('vp-wrong');
-      button.insertAdjacentHTML('afterbegin', icon('cross'));
+      button.querySelector('.vp-pattern').insertAdjacentHTML('afterbegin', icon('cross'));
       const feedback = find('.vp-feedback');
-      feedback.textContent = PATTERNS[pattern] + ' doesn’t fit here. Try again.';
+      feedback.textContent = `“${currentRound.current.forms[pattern]}” doesn’t fit here. Try again.`;
       card.classList.add('vp-retry');
       feedbackTimer = setTimeout(() => {
         button.classList.remove('vp-wrong');

@@ -122,9 +122,12 @@ function sentences(entry, chosen) {
 function exercise(entry, chosen) {
   const buttons = Object.entries(PATTERNS).map(([pattern, label]) => {
     const right = chosen && Object.hasOwn(entry.answers, pattern);
-    const result = right ? `class="vp-right" aria-label="${label}, correct"` : '';
+    const form = escape(entry.forms[pattern]);
+    const result = right ? `class="vp-right" aria-label="${form}, ${label}, correct"` : '';
     return `<button data-pattern="${pattern}" ${chosen ? 'disabled' : ''} ${result}>
-      ${right ? icon('check') : ''}${label}</button>`;
+      <span class="vp-form">${form}</span>
+      <span class="vp-pattern">${right ? icon('check') : ''}${label}</span>
+    </button>`;
   });
   return `<div class="vp-question">
     <span class="ep-badge vp-tag">${escape(entry.level)}</span>
