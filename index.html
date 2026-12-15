@@ -48,6 +48,7 @@ if (isEnglishPeakRoute()) setEnglishPeakRoute(true);
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles/brand-tokens.css">
 <link rel="stylesheet" href="/opposites/styles.css">
+<link rel="stylesheet" href="/verbpatterns/styles.css">
 <style>
 /* ── RESET & VARS ── */
 :root{--navy:#0D3B6F;--purple:#470074;--ink:#1A1A2E;--sky:#4A90D9;--bg:#F7F8FC;--border:rgba(13,59,111,0.12);--green:#1a7a4a;--gold:#C9A84C;--sidebar:240px;}
@@ -446,7 +447,7 @@ body.download-preview-lock{overflow:hidden}
       </div>
     </div>
 
-    <div class="section-header"><h2>General English</h2><p>Grammar, vocabulary, reading &amp; listening · A1 to C1</p></div>
+    <div class="section-header"><h2>General English</h2><p>Grammar, vocabulary, reading &amp; listening · A1 to C2</p></div>
     <div class="cards-grid">
       <div class="ex-card" onclick="openIdioms()">
         <div class="card-header"><div class="card-icon purple">💡</div><div class="card-access access-free">Free Account · ePeak+</div></div>
@@ -464,6 +465,15 @@ body.download-preview-lock{overflow:hidden}
         <div class="card-header"><div class="card-icon purple">🌱</div><div class="card-access access-locked" id="access-word-families">🔒 ePeak+</div></div>
         <div class="card-body"><div class="card-title">Word Families</div><div class="card-desc">Build vocabulary by sorting and completing related word forms.</div><div class="card-meta"><span class="meta-item">📚 568 word families</span><span class="meta-item">🎯 Easy → Hard</span></div><button class="card-btn btn-locked" id="btn-word-families">🔐 Sign in to access</button></div>
       </div>
+      <a class="ex-card" id="card-verbpatterns" href="/verbpatterns" onclick="openVerbPatterns(event)">
+        <div class="card-header"><div class="card-icon blue" aria-hidden="true">Aa</div><div class="card-access access-locked" id="access-verbpatterns">Free account · A1</div></div>
+        <div class="card-body">
+          <div class="card-title">Verb Patterns</div>
+          <div class="card-desc">Choose the verb form that fits each sentence and see how the meaning can change.</div>
+          <div class="card-meta"><span class="meta-item">60 verbs</span><span class="meta-item">A1 → C2</span></div>
+          <span class="card-btn btn-locked" id="btn-verbpatterns">Create a free account →</span>
+        </div>
+      </a>
       <div class="ex-card" onclick="openGeneral()">
         <div class="card-header"><div class="card-icon blue">📝</div><div class="card-access access-free" id="access-general">🔓 Test 1 Free</div></div>
         <div class="card-body"><div class="card-title">General English Practice</div><div class="card-desc">Grammar, vocabulary and sentence structure exercises from A1 to C1 level. Immediate feedback with explanations.</div><div class="card-meta"><span class="meta-item">🎯 A1 → C1</span><span class="meta-item" id="meta-general">Loading tests...</span></div><button class="card-btn btn-partial" id="btn-general">Start Practice →</button></div>
@@ -669,6 +679,10 @@ body.download-preview-lock{overflow:hidden}
   </div>
 
   <section class="exercise-screen" id="exercise-workouts" aria-label="English Workout" tabindex="-1"></section>
+
+  <section class="exercise-screen" id="exercise-verbpatterns" lang="en" aria-labelledby="topbarTitle">
+    <p role="status">Opening Verb Patterns…</p>
+  </section>
 
   <section class="exercise-screen" id="exercise-opposites" aria-labelledby="topbarTitle">
     <div class="opposites-content ep-brand-scope">
@@ -1239,6 +1253,7 @@ const initialSession = sb.auth.getSession();
       _currentUser = sessionData.session.user;
       if (returnToSpellingBeeAfterGoogle()) openSpellingBee();
       if (consumePracticeReturn('ep-opposites-return')) openOpposites();
+      if (consumePracticeReturn('ep-verbpatterns-return') && location.pathname === '/') openVerbPatterns();
       if (consumePracticeReturn('ep-workouts-return') && location.pathname === '/') {
         history.replaceState({ exercise: 'workouts' }, '', '/workouts');
         openWorkouts();
@@ -1268,6 +1283,7 @@ const initialSession = sb.auth.getSession();
         _currentUser = session.user;
         updateWorkoutAccess();
         updateOppositesAccess(session);
+        updateVerbPatternsAccess(event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED');
         await loadProfile();
       }
     } else if (event === 'SIGNED_OUT') {
@@ -1405,6 +1421,7 @@ function applyTier(tier) {
   if (!c) return;
   currentTier = tierKey;
   updateWorkoutAccess();
+  updateVerbPatternsAccess();
 
   document.getElementById('progCompleted').textContent = _currentUser ? (document.getElementById('progCompleted').textContent || '0') : c.completed;
   document.getElementById('progAvailable').textContent = c.available;
@@ -1670,6 +1687,7 @@ function consumePracticeReturn(key) {
 async function signInGoogle() {
   var returnKey = spellingBeeSignInPending ? 'ep-spelling-bee-return'
     : isOppositesRoute() ? 'ep-opposites-return'
+    : isVerbPatternsRoute() ? 'ep-verbpatterns-return'
     : isWorkoutsRoute() ? 'ep-workouts-return' : null;
   if (returnKey) {
     try { sessionStorage.setItem(returnKey, Date.now() + 15 * 60 * 1000); } catch {}
@@ -1972,7 +1990,7 @@ function leaveEnglishPeakPage() {
 
 function showDashboard() {
   if (leaveEnglishPeakPage()) document.querySelector('.sidebar-nav .nav-item').classList.add('active');
-  if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
+  if (window.location.pathname === '/thisorthat' || /^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute() || isVerbPatternsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-dashboard').classList.add('active');
   document.getElementById('topbarTitle').textContent='';
@@ -1982,7 +2000,7 @@ function showDashboard() {
 
 async function showDownloads() {
   leaveEnglishPeakPage();
-  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
+  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute() || isVerbPatternsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-downloads').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -2211,6 +2229,53 @@ async function openWorkouts() {
   } catch (error) {
     console.warn('Could not open English Workout.', error);
     screen.textContent = 'English Workout could not load. Please refresh the page to try again.';
+  }
+}
+
+function isVerbPatternsRoute() {
+  return /^\/verbpatterns\/?$/.test(location.pathname);
+}
+
+var verbPatternsApp;
+function updateVerbPatternsAccess(refresh) {
+  var user = _currentUser?.is_anonymous ? null : _currentUser;
+  var plus = !!user && hasFullAccessTier(getEffectiveTier(_currentProfile));
+  var badge = document.getElementById('access-verbpatterns');
+  var button = document.getElementById('btn-verbpatterns');
+  badge.textContent = plus ? '✓ ePeak+' : 'Free account · A1';
+  badge.className = 'card-access ' + (plus ? 'access-premium' : user ? 'access-free' : 'access-locked');
+  button.textContent = user ? 'Start Practice →' : 'Create a free account →';
+  button.className = 'card-btn ' + (user ? 'btn-open' : 'btn-locked');
+  verbPatternsApp?.setAccess(user, plus, refresh);
+}
+
+async function openVerbPatterns(event) {
+  if (event?.metaKey || event?.ctrlKey || event?.shiftKey || event?.altKey) return;
+  event?.preventDefault();
+  var screen = document.getElementById('exercise-verbpatterns');
+  document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){ s.classList.remove('active'); });
+  screen.classList.add('active');
+  document.getElementById('topbarTitle').textContent = 'Verb Patterns';
+  document.getElementById('topbarSub').textContent = '';
+  if (!isVerbPatternsRoute()) history.pushState({ exercise: 'verbpatterns' }, '', '/verbpatterns');
+  closeMobileSidebar();
+  screen.scrollIntoView({ block: 'start' });
+  try {
+    var { mountVerbPatterns } = await import('/verbpatterns/app.js');
+    await initialSession.catch(() => null);
+    if (!screen.classList.contains('active')) return;
+    if (!verbPatternsApp) {
+      verbPatternsApp = mountVerbPatterns(screen, {
+        getSession: async () => (await sb.auth.getSession()).data.session,
+        showAuth: showAuthModal,
+        upgrade: () => showModal(),
+        saveScore: result => logActivity('Verb Patterns', (result.review ? 'Review · ' : '') + result.levels.join(', '),
+          result.first, result.total, result),
+      });
+    }
+    updateVerbPatternsAccess(true);
+  } catch {
+    screen.textContent = 'Verb Patterns could not load. Please refresh the page to try again.';
   }
 }
 
@@ -2627,7 +2692,7 @@ var _progressFilter = 'all';
 
 async function showProgress() {
   leaveEnglishPeakPage();
-  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
+  if (/^\/idioms\/?$/.test(window.location.pathname) || isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute() || isVerbPatternsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-progress').classList.add('active');
   // update sidebar active state
@@ -2646,7 +2711,7 @@ async function showProfile() {
   if (/^\/idioms\/?$/.test(window.location.pathname)) history.pushState({}, '', '/');
   if (!_currentUser) { showAuthModal('login'); return; }
   leaveEnglishPeakPage();
-  if (isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute()) history.pushState({}, '', '/');
+  if (isDebatesRoute() || isOppositesRoute() || isWorkoutsRoute() || isVerbPatternsRoute()) history.pushState({}, '', '/');
   document.querySelectorAll('.screen,.exercise-screen').forEach(function(s){s.classList.remove('active');});
   document.getElementById('screen-profile').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -3474,6 +3539,7 @@ checkHamburger();
 (function() {
   if (isDebatesRoute()) { openDebates(); return; }
   if (isOppositesRoute()) { openOpposites(); return; }
+  if (isVerbPatternsRoute()) { openVerbPatterns(); return; }
   if (isEnglishPeakRoute()) { openEnglishPeakPage(); return; }
   if (isWorkoutsRoute()) { openWorkouts(); return; }
   var params = new URLSearchParams(window.location.search);
@@ -3499,6 +3565,7 @@ checkHamburger();
     else if (exercise === 'debates') openDebates();
     else if (exercise === 'general') openGeneral();
     else if (exercise === 'word-families') openWordFamilies();
+    else if (exercise === 'verbpatterns') openVerbPatterns();
     else if (exercise === 'toefl-dictionary') openToeflDictionary();
   }
 
@@ -3524,7 +3591,8 @@ window.addEventListener('popstate', function() {
   else if (isDebatesRoute()) openDebates();
   else if (isWorkoutsRoute()) openWorkouts();
   else if (isOppositesRoute()) openOpposites();
-  else if (leavingSchool || ['idioms', 'debates', 'opposites', 'workouts'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) {
+  else if (isVerbPatternsRoute()) openVerbPatterns();
+  else if (leavingSchool || ['idioms', 'debates', 'opposites', 'workouts', 'verbpatterns'].some(id => document.getElementById('exercise-' + id).classList.contains('active'))) {
     showDashboard();
     if (leavingSchool) document.querySelector('.sidebar-nav .nav-item').classList.add('active');
   }

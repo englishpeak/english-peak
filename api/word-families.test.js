@@ -252,3 +252,46 @@ test('Workout 04 and future workouts require a verified ePeak+ subscription', as
     assert.deepEqual(calls.at(-1), ['eq', 'id', 'verified-user']);
   }
 });
+
+test('Verb Patterns rejects missing, invalid and anonymous sessions and fails closed on lookup errors', async () => {
+  const query = { exercise: 'verbpatterns', tier: 'premium', userId: 'other-user' };
+  for (const [options, code] of [
+    [{ user: null }, 401], [{ user: { id: 'anonymous', is_anonymous: true } }, 401],
+    [{ authError: { status: 401 } }, 401], [{ profileError: { message: 'private' } }, 503], [{ throws: true }, 503],
+  ]) {
+    const { handler, res } = fixture(options);
+    await handler(request('Bearer token', { query }), res);
+    assert.equal(res.statusCode, code);
+    assert.equal(res.body.entries, undefined);
+    assert.match(res.headers['Cache-Control'], /private, no-store/);
+    assert.equal(res.headers.Vary, 'Authorization');
+  }
+  const { handler, res } = fixture();
+  await handler({ method: 'GET', query }, res);
+  assert.equal(res.statusCode, 401);
+  assert.equal(res.body.entries, undefined);
+});
+
+test('Verb Patterns filters the actual payload by the verified profile despite client claims', async () => {
+  for (const profile of [null, { tier: 'free' }, { tier: 'unknown' }, { tier: 'free', is_admin: 'true' }]) {
+    const { handler, res, calls } = fixture({ profile });
+    await handler(request('Bearer token', {
+      query: { exercise: 'verbpatterns', level: 'C2', userId: 'another-member', tier: 'premium', plusAccess: true },
+    }), res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(calls.at(-1), ['eq', 'id', 'verified-user']);
+    assert.equal(res.body.plusAccess, false);
+    assert.equal(res.body.entries.length, 15);
+    assert.ok(res.body.entries.every(entry => entry.level === 'A1'));
+    assert.equal(res.headers['CDN-Cache-Control'], 'no-store');
+    assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'no-store');
+  }
+  for (const profile of [{ tier: 'premium' }, { tier: 'teacher' }, { tier: 'student' }, { tier: 'courtesy' }, { is_admin: true }]) {
+    const { handler, res } = fixture({ profile });
+    await handler(request('Bearer token', { query: { exercise: 'verbpatterns' } }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.plusAccess, true);
+    assert.equal(res.body.entries.length, 60);
+    assert.deepEqual([...new Set(res.body.entries.map(entry => entry.level))], ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+  }
+});

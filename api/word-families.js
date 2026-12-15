@@ -1,12 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
 import { serveWorkout } from './_lib/workouts.js';
+import { VERB_PATTERNS } from './_lib/verbpatterns-data.js';
 import { OPPOSITES } from './_lib/opposites-data.js';
 import { serveVideoConversationContent, serveVideoConversationsShell } from './_lib/video-conversations.js';
 
 const EXERCISE_NAMES = new Map([
   ['workouts', 'English Workout'],
   ['opposites', 'Opposites'],
+  ['verbpatterns', 'Verb Patterns'],
   ['writingpractice', 'Writing Practice'],
   ['videoconversations', 'Video Conversations'],
 ]);
@@ -10728,7 +10730,7 @@ export function createWordFamiliesHandler({ supabase }) {
       if (error || !data?.user?.id) {
         return res.status(error?.status >= 500 ? 503 : 401).json({ error: 'Your account could not be verified. Please sign in again.' });
       }
-      if (data.user.is_anonymous && ['opposites', 'videoconversations', 'workouts'].includes(exercise)) {
+      if (data.user.is_anonymous && ['opposites', 'videoconversations', 'workouts', 'verbpatterns'].includes(exercise)) {
         return res.status(401).json({ error: `Please sign in to access ${exerciseName}.` });
       }
       if (exercise === 'workouts') return await serveWorkout(req.query.workout, data.user, supabase, res);
@@ -10743,7 +10745,13 @@ export function createWordFamiliesHandler({ supabase }) {
         .maybeSingle();
       if (profileError) return res.status(503).json({ error: 'Access could not be checked. Please try again.' });
       const tier = profile?.is_admin === true ? 'admin' : profile?.tier;
-      if (!hasFullAccessTier(tier)) {
+      const plusAccess = hasFullAccessTier(tier);
+      if (exercise === 'verbpatterns') {
+        // Never send locked levels to the browser, even on the underlying route.
+        const entries = plusAccess ? VERB_PATTERNS : VERB_PATTERNS.filter(entry => entry.level === 'A1');
+        return res.status(200).json({ userId: data.user.id, plusAccess, entries });
+      }
+      if (!plusAccess) {
         return res.status(403).json({ error: `${exerciseName} is included with ePeak+.` });
       }
       if (exercise === 'videoconversations') return serveVideoConversationContent(req.query?.lesson, data.user.id, res);
