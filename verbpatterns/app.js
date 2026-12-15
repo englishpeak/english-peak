@@ -9,7 +9,7 @@ function savedLevels(key) {
   }
 }
 
-export function mountVerbPatterns(root, { getSession, showAuth, upgrade, saveScore }) {
+export function mountVerbPatterns(root, { getSession, requestBank, showAuth, upgrade, saveScore }) {
   const find = selector => root.querySelector(selector);
   let account;
   let request;
@@ -36,9 +36,11 @@ export function mountVerbPatterns(root, { getSession, showAuth, upgrade, saveSco
   // Recheck when returning to the section without restarting a valid round.
   async function setAccess(user, profilePlus, refresh = false) {
     const id = user && !user.is_anonymous ? user.id : null;
-    // The profile can arrive after the protected bank on initial sign-in.
-    // A matching tier confirms the existing round rather than resetting it.
-    if (account?.id === id && account.plus === profilePlus) account.profilePlus = profilePlus;
+    // The initial profile can arrive during the API check. The API already
+    // verifies the tier, so let that request finish instead of restarting it.
+    if (account?.id === id && (account.plus === profilePlus || (account.profilePlus === null && !session))) {
+      account.profilePlus = profilePlus;
+    }
     const changed = account?.id !== id || account?.profilePlus !== profilePlus;
     if (!changed && !refresh) return;
     request?.abort();
@@ -55,9 +57,7 @@ export function mountVerbPatterns(root, { getSession, showAuth, upgrade, saveSco
       const auth = await getSession();
       if (signal.aborted) return;
       if (!auth?.access_token || auth.user?.id !== id || auth.user.is_anonymous) return clear('signIn');
-      const response = await fetch('/api/verbpatterns', {
-        cache: 'no-store', signal, headers: { Authorization: 'Bearer ' + auth.access_token },
-      });
+      const response = await requestBank(auth.access_token, signal);
       if (signal.aborted) return;
       if (response.status === 401) return clear('signIn');
       if (!response.ok) throw new Error('Access check failed');

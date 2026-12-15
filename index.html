@@ -2237,9 +2237,84 @@ function isVerbPatternsRoute() {
 }
 
 var verbPatternsApp;
+let preparedVerbPatterns;
+const VERB_PATTERNS_PREFETCH_MS = 15000;
+
+function verbPatternsProfilePlus() {
+  return _currentProfile ? hasFullAccessTier(getEffectiveTier(_currentProfile)) : null;
+}
+
+function discardPreparedVerbs() {
+  if (!preparedVerbPatterns) return;
+  clearTimeout(preparedVerbPatterns.timer);
+  preparedVerbPatterns.controller.abort();
+  preparedVerbPatterns = null;
+}
+
+function fetchVerbPatterns(token, signal) {
+  return fetch('/api/verbpatterns', {
+    cache: 'no-store', signal, headers: { Authorization: 'Bearer ' + token },
+  });
+}
+
+// Start the first protected request alongside the module download. Hold a
+// single response in memory until the first open or the short expiry.
+async function prepareVerbPatterns() {
+  if (verbPatternsApp || preparedVerbPatterns || !_currentUser || _currentUser.is_anonymous) return;
+  const { data: { session } } = await sb.auth.getSession();
+  if (verbPatternsApp || preparedVerbPatterns || !session?.access_token || !session.user?.id ||
+      session.user.id !== _currentUser?.id || session.user.is_anonymous) return;
+  const controller = new AbortController();
+  const pending = {
+    id: session.user.id, token: session.access_token, plus: verbPatternsProfilePlus(), controller,
+    expires: Date.now() + VERB_PATTERNS_PREFETCH_MS,
+    timer: setTimeout(discardPreparedVerbs, VERB_PATTERNS_PREFETCH_MS),
+    response: fetchVerbPatterns(session.access_token, controller.signal),
+  };
+  preparedVerbPatterns = pending;
+  pending.response.catch(() => null).then(response => {
+    // Drop a failed prefetch. Once the user opens the section, hand the
+    // result to the exercise so a fast failure doesn't trigger a second GET.
+    if (!response?.ok && preparedVerbPatterns === pending && !isVerbPatternsRoute()) discardPreparedVerbs();
+  });
+}
+
+function requestVerbPatterns(token, signal) {
+  const pending = preparedVerbPatterns;
+  if (!pending || pending.token !== token || Date.now() >= pending.expires) {
+    discardPreparedVerbs();
+    return fetchVerbPatterns(token, signal);
+  }
+  preparedVerbPatterns = null;
+  clearTimeout(pending.timer);
+  const { controller } = pending;
+  signal.addEventListener('abort', () => controller.abort(), { once: true });
+  return pending.response;
+}
+
+window.addEventListener('pagehide', discardPreparedVerbs);
+
+// Avoid requesting the bank for visitors or members who never reach the card.
+if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    import('/verbpatterns/app.js').catch(() => {});
+    initialSession.then(prepareVerbPatterns).catch(() => {});
+  });
+  observer.observe(document.getElementById('card-verbpatterns'));
+}
+
 function updateVerbPatternsAccess(refresh) {
   var user = _currentUser?.is_anonymous ? null : _currentUser;
-  var plus = !!user && hasFullAccessTier(getEffectiveTier(_currentProfile));
+  var plus = user && verbPatternsProfilePlus();
+  if (preparedVerbPatterns) {
+    if (preparedVerbPatterns.id !== user?.id || (preparedVerbPatterns.plus !== null && preparedVerbPatterns.plus !== plus)) {
+      discardPreparedVerbs();
+    } else {
+      preparedVerbPatterns.plus = plus;
+    }
+  }
   var badge = document.getElementById('access-verbpatterns');
   var button = document.getElementById('btn-verbpatterns');
   badge.textContent = plus ? '✓ ePeak+' : 'Free account · A1';
@@ -2261,12 +2336,15 @@ async function openVerbPatterns(event) {
   closeMobileSidebar();
   screen.scrollIntoView({ block: 'start' });
   try {
-    var { mountVerbPatterns } = await import('/verbpatterns/app.js');
-    await initialSession.catch(() => null);
+    var [{ mountVerbPatterns }] = await Promise.all([
+      import('/verbpatterns/app.js'),
+      initialSession.then(prepareVerbPatterns).catch(() => {}),
+    ]);
     if (!screen.classList.contains('active')) return;
     if (!verbPatternsApp) {
       verbPatternsApp = mountVerbPatterns(screen, {
         getSession: async () => (await sb.auth.getSession()).data.session,
+        requestBank: requestVerbPatterns,
         showAuth: showAuthModal,
         upgrade: () => showModal(),
         saveScore: result => logActivity('Verb Patterns', (result.review ? 'Review · ' : '') + result.levels.join(', '),
@@ -3545,8 +3623,9 @@ checkHamburger();
   var params = new URLSearchParams(window.location.search);
   var exercise = params.get('exercise') || (/^\/idioms\/?$/.test(window.location.pathname) ? 'idioms' : null);
   if (!exercise) return;
-  // Idioms performs its own protected API checks; show the shell immediately.
+  // These exercises perform their own protected API checks.
   if (exercise === 'idioms') { openIdioms(); return; }
+  if (exercise === 'verbpatterns') { openVerbPatterns(); return; }
   if (exercise === 'spelling-bee') {
     if (!['login', 'register'].includes(params.get('auth'))) openSpellingBee();
     return;
@@ -3565,7 +3644,6 @@ checkHamburger();
     else if (exercise === 'debates') openDebates();
     else if (exercise === 'general') openGeneral();
     else if (exercise === 'word-families') openWordFamilies();
-    else if (exercise === 'verbpatterns') openVerbPatterns();
     else if (exercise === 'toefl-dictionary') openToeflDictionary();
   }
 
