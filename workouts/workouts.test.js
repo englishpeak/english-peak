@@ -39,8 +39,10 @@ test('workout access is independent of ITP, including future published numbers',
   for (const invalid of [null, 0, -1, 1.5, '1', Infinity]) assert.throws(() => workoutAccess(invalid));
   const cards = library(workouts, n => canAccessWorkout(n, null), {});
   assert.match(cards, /Free Access.*Start Workout 01.*Members Only.*Unlock Workout 02.*Members Only.*Unlock Workout 03/s);
-  assert.doesNotMatch(cards, /Workout 04|ePeak\+/);
-  assert.match(library([{ number: 4 }], () => false, {}), /ePeak\+.*Unlock Workout 04/s);
+  assert.match(cards, /Workout 04.*ePeak\+.*Unlock Workout 04/s);
+  assert.match(library(workouts, n => canAccessWorkout(n, member, { tier: 'free' }), {}),
+    /Start Workout 02.*Start Workout 03.*Unlock Workout 04/s);
+  assert.match(library(workouts, n => canAccessWorkout(n, member, plus), {}), /ePeak\+.*Start Workout 04/s);
   assert.deepEqual(workouts.map(w => w.number), [1, ...protectedSets.keys()]);
   assert.equal(config.rewrites.find(r => r.source === '/api/workouts').destination, '/api/word-families?exercise=workouts');
   assert.doesNotMatch(app.slice(app.indexOf('function updateWorkoutAccess()'), app.indexOf('function isOppositesRoute()')), /itpTests/);
@@ -104,6 +106,38 @@ test('Workout 03 matches the official CEFR assignments, key, segments and comple
     'Were it not for the volunteers, the shelter would have to close.',
   ]);
   assert.deepEqual(bank.slice(15).map(q => q.accepted), [['to'], ['did'], ['that'], ['as'], ['for']]);
+});
+
+test('Workout 04 matches the official CEFR assignments, key, segments and completed sentences', () => {
+  const bank = prepareQuestions(protectedSets.get(4));
+  assert.deepEqual(levels.map(level => bank.flatMap((q, i) => q.level === level ? [i + 1] : [])), [
+    [2, 5, 9, 12, 16], [1, 7, 10, 14, 17], [3, 6, 11, 15, 18], [4, 8, 13, 19, 20],
+  ]);
+  assert.deepEqual(bank.slice(0, 15).map(q => 'ABCD'[q.answer]), [...'DBACDBCABDCADBC']);
+  assert.deepEqual(bank.slice(0, 10).map(q => q.options[q.answer]), [
+    'spacious enough', 'those', 'would be living', 'insofar as', 'the tallest',
+    'should have told', 'whether', 'having been made', 'fluently', 'explain to me',
+  ]);
+  assert.deepEqual(bank.slice(10, 15).map(q => q.options), [
+    ['denied', 'having', 'took', 'the confidential documents'],
+    ['can plays', 'the guitar', 'quite well', 'for his age'],
+    ['were unable', 'to draw', 'any firm conclusions', 'what few evidence was available'],
+    ["haven't received", 'nothing', 'from the supplier', 'so far'],
+    ['the end of this month', 'will have', 'complete', 'all the necessary training'],
+  ]);
+  assert.deepEqual(bank.slice(10).map(q => q.completed), [
+    'The employee denied having taken the confidential documents.',
+    'My younger brother can play the guitar quite well for his age.',
+    'The investigators were unable to draw any firm conclusions from what little evidence was available.',
+    "We haven't received anything from the supplier so far.",
+    'By the end of this month, our team will have completed all the necessary training.',
+    'I usually go to work on foot because I live nearby.',
+    'It took us nearly three hours to assemble the furniture.',
+    'The same regulations apply to every employee, irrespective of their position within the company.',
+    'The company can barely afford to maintain its existing offices, let alone open another branch overseas.',
+    'It was only after the independent audit had been completed that the full extent of the financial losses became apparent.',
+  ]);
+  assert.deepEqual(bank.slice(15).map(q => q.accepted), [['on'], ['to'], ['of'], ['let'], ['that']]);
 });
 
 for (const workout of workouts) {
