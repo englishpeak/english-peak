@@ -1,4 +1,5 @@
-#card-verbpatterns { text-decoration: none; }
+.verbpatterns-card { color: var(--ep-navy); text-decoration: none; }
+.verbpatterns-card .btn-locked { color: var(--ep-navy); cursor: pointer; }
 #exercise-verbpatterns {
   scroll-margin-top: 72px;
   --vp-blue: #002662;

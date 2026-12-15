@@ -11,12 +11,17 @@ const member = { id: 'member' };
 
 function fixture() {
   const requests = [];
+  const cards = ['new', 'general'].map(() => ({
+    badge: {}, button: {},
+    querySelector(selector) { return selector === '.card-access' ? this.badge : this.button; },
+  }));
   const session = { user: member, access_token: 'member-token' };
   const page = {
     location: { pathname: '/' }, _currentUser: member, _currentProfile: { tier: 'premium' },
     getEffectiveTier: profile => profile.tier, hasFullAccessTier: tier => tier === 'premium',
     sb: { auth: { getSession: async () => ({ data: { session } }) } },
-    window: { addEventListener() {} }, document: { addEventListener() {}, getElementById: () => ({}) },
+    window: { addEventListener() {} },
+    document: { addEventListener() {}, querySelectorAll: selector => selector === '.verbpatterns-card' ? cards : [] },
     AbortController, Date: { now: () => 0 }, setTimeout() {}, clearTimeout() {},
     fetch(url, options) {
       assert.equal(url, '/api/verbpatterns');
@@ -29,8 +34,30 @@ function fixture() {
   };
   vm.runInNewContext(loader, page);
   const open = (token = session.access_token) => page.requestVerbPatterns(token, new AbortController().signal);
-  return { page, requests, session, open };
+  return { page, requests, session, open, cards };
 }
+
+test('New Practice and General English both open Verb Patterns and reflect account changes', () => {
+  for (const [start, end] of [['New Practice', 'Free Exercises'], ['General English', 'Business']]) {
+    const section = shell.slice(shell.indexOf('<h2>' + start + '</h2>'), shell.indexOf('<h2>' + end + '</h2>'));
+    assert.equal(section.match(/href="\/verbpatterns"/g)?.length, 1);
+    assert.match(section, /class="ex-card verbpatterns-card"[^>]*href="\/verbpatterns" onclick="openVerbPatterns\(event\)"/);
+  }
+  const { page, cards } = fixture();
+  for (const [tier, badge, label] of [
+    ['premium', '✓ ePeak+', 'Start Practice →'],
+    ['free', 'Free account · A1', 'Start Practice →'],
+    [null, 'Free account · A1', 'Create a free account →'],
+  ]) {
+    page._currentUser = tier ? member : null;
+    page._currentProfile = tier ? { tier } : null;
+    page.updateVerbPatternsAccess();
+    for (const card of cards) {
+      assert.equal(card.badge.textContent, badge);
+      assert.equal(card.button.textContent, label);
+    }
+  }
+});
 
 test('preparation skips guests, anonymous users and mismatched sessions', async () => {
   const { page, requests } = fixture();

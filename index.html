@@ -156,6 +156,9 @@ body.sidebar-collapsed .topbar-brand-logo{opacity:1;visibility:visible;transform
 .section-header h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--navy)}
 .section-header p{font-size:0.82rem;color:#888}
 .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-bottom:28px}
+#new-practice-section + .cards-grid :is(.ex-card,.card-body){display:flex;flex-direction:column}
+#new-practice-section + .cards-grid :is(.card-body,.card-desc){flex-grow:1}
+#new-practice-section + .cards-grid .card-btn{display:grid;place-items:center;min-height:44px}
 .ex-card{background:white;border-radius:18px;overflow:hidden;border:1.5px solid var(--border);transition:transform .22s,box-shadow .22s;position:relative;cursor:pointer}
 .spelling-bee-card{text-decoration:none}
 .ex-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(13,59,111,0.1)}
@@ -411,6 +414,15 @@ body.download-preview-lock{overflow:hidden}
         <div class="card-header"><div class="card-icon blue" aria-hidden="true">🐝</div><div class="card-access access-free">Free Account · ePeak+</div></div>
         <div class="card-body"><div class="card-title">Spelling Bee</div><div class="card-desc">Listen to English words and practice spelling them at your level.</div><div class="card-meta"><span class="meta-item">A1–C2</span></div><span class="card-btn btn-open">Start Practice →</span></div>
       </a>
+      <a class="ex-card verbpatterns-card" id="card-verbpatterns-new" href="/verbpatterns" onclick="openVerbPatterns(event)">
+        <div class="card-header"><div class="card-icon blue" aria-hidden="true">Aa</div><div class="card-access access-locked">Free account · A1</div></div>
+        <div class="card-body">
+          <div class="card-title">Verb Patterns</div>
+          <div class="card-desc">Choose the verb form that best completes each sentence.</div>
+          <div class="card-meta"><span class="meta-item">60 verbs</span><span class="meta-item">A1 → C2</span></div>
+          <span class="card-btn btn-locked">Create a free account →</span>
+        </div>
+      </a>
     </div>
 
     <div class="section-header"><h2>Free Exercises</h2><p>No account needed</p></div>
@@ -465,7 +477,7 @@ body.download-preview-lock{overflow:hidden}
         <div class="card-header"><div class="card-icon purple">🌱</div><div class="card-access access-locked" id="access-word-families">🔒 ePeak+</div></div>
         <div class="card-body"><div class="card-title">Word Families</div><div class="card-desc">Build vocabulary by sorting and completing related word forms.</div><div class="card-meta"><span class="meta-item">📚 568 word families</span><span class="meta-item">🎯 Easy → Hard</span></div><button class="card-btn btn-locked" id="btn-word-families">🔐 Sign in to access</button></div>
       </div>
-      <a class="ex-card" id="card-verbpatterns" href="/verbpatterns" onclick="openVerbPatterns(event)">
+      <a class="ex-card verbpatterns-card" id="card-verbpatterns" href="/verbpatterns" onclick="openVerbPatterns(event)">
         <div class="card-header"><div class="card-icon blue" aria-hidden="true">Aa</div><div class="card-access access-locked" id="access-verbpatterns">Free account · A1</div></div>
         <div class="card-body">
           <div class="card-title">Verb Patterns</div>
@@ -2237,6 +2249,7 @@ function isVerbPatternsRoute() {
 }
 
 var verbPatternsApp;
+const verbPatternsCards = document.querySelectorAll('.verbpatterns-card');
 let preparedVerbPatterns;
 const VERB_PATTERNS_PREFETCH_MS = 15000;
 
@@ -2302,7 +2315,7 @@ if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
     import('/verbpatterns/app.js').catch(() => {});
     initialSession.then(prepareVerbPatterns).catch(() => {});
   });
-  observer.observe(document.getElementById('card-verbpatterns'));
+  verbPatternsCards.forEach(card => observer.observe(card));
 }
 
 function updateVerbPatternsAccess(refresh) {
@@ -2315,12 +2328,14 @@ function updateVerbPatternsAccess(refresh) {
       preparedVerbPatterns.plus = plus;
     }
   }
-  var badge = document.getElementById('access-verbpatterns');
-  var button = document.getElementById('btn-verbpatterns');
-  badge.textContent = plus ? '✓ ePeak+' : 'Free account · A1';
-  badge.className = 'card-access ' + (plus ? 'access-premium' : user ? 'access-free' : 'access-locked');
-  button.textContent = user ? 'Start Practice →' : 'Create a free account →';
-  button.className = 'card-btn ' + (user ? 'btn-open' : 'btn-locked');
+  verbPatternsCards.forEach(card => {
+    const badge = card.querySelector('.card-access');
+    const button = card.querySelector('.card-btn');
+    badge.textContent = plus ? '✓ ePeak+' : 'Free account · A1';
+    badge.className = 'card-access ' + (plus ? 'access-premium' : user ? 'access-free' : 'access-locked');
+    button.textContent = user ? 'Start Practice →' : 'Create a free account →';
+    button.className = 'card-btn ' + (user ? 'btn-open' : 'btn-locked');
+  });
   verbPatternsApp?.setAccess(user, plus, refresh);
 }
 
