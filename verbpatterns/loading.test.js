@@ -41,6 +41,8 @@ test('New Practice and General English both open Verb Patterns and reflect accou
   for (const [start, end] of [['New Practice', 'Free Exercises'], ['General English', 'Business']]) {
     const section = shell.slice(shell.indexOf('<h2>' + start + '</h2>'), shell.indexOf('<h2>' + end + '</h2>'));
     assert.equal(section.match(/href="\/verbpatterns"/g)?.length, 1);
+    const card = section.split('class="ex-card verbpatterns-card"')[1].split('</a>')[0];
+    assert.ok(card.includes(VERB_PATTERNS.length + ' verbs'));
     assert.match(section, /class="ex-card verbpatterns-card"[^>]*href="\/verbpatterns" onclick="openVerbPatterns\(event\)"/);
   }
   const { page, cards } = fixture();
@@ -134,7 +136,7 @@ test('a late initial profile leaves the in-flight check intact and logout still 
   const response = { ok: true, json: async () => ({ userId: member.id, entries: VERB_PATTERNS, plusAccess: true }) };
   requests[0].resolve(response);
   await first;
-  assert.match(root.innerHTML, /60 verbs available/);
+  assert.match(root.innerHTML, /120 verbs available/);
   const refresh = app.setAccess(member, true, true);
   await Promise.resolve();
   await app.setAccess(null, null);
@@ -142,5 +144,5 @@ test('a late initial profile leaves the in-flight check intact and logout still 
   requests[1].resolve(response);
   await refresh;
   assert.doesNotMatch(root.innerHTML, /vp-question/);
-  assert.match(root.innerHTML, /Create a free account/);
+  assert.match(root.innerHTML, /Create a free account to practise 25 A1 verbs.*all 120 verbs/);
 });

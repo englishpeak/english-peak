@@ -7,21 +7,27 @@ import { LEVELS, PATTERNS, PracticeSession } from './session.js';
 import { practice, verbList } from './view.js';
 
 test('the audited pilot preserves all 60 sentences, levels and exact keys', () => {
-  assert.equal(bank.length, 60);
-  assert.equal(new Set(bank.map(item => item.id)).size, 60);
-  assert.equal(new Set(bank.map(item => item.verb)).size, 60);
-  assert.deepEqual(LEVELS.map(level => bank.filter(item => item.level === level).length), [15, 15, 15, 5, 5, 5]);
-  const keys = bank.map(({ verb, level, template, answers }) => [verb, level, template, answers]);
+  const pilot = bank.slice(0, 60);
+  const keys = pilot.map(({ verb, level, template, answers }) => [verb, level, template, answers]);
   assert.equal(createHash('sha256').update(JSON.stringify(keys)).digest('hex'),
     '0d6662cce9f33d5d4d163a0b7a39baa2cd82012852fe4612efff880b3388ac7a');
-  assert.deepEqual(bank.filter(item => item.comparison).map(item => item.verb),
+  assert.deepEqual(pilot.filter(item => item.comparison).map(item => item.verb),
     ['forget', 'remember', 'stop', 'try', 'have', 'regret', 'mean', 'go on']);
+});
+
+test('the full bank has 120 distinct verbs and sentences across all six levels', () => {
+  assert.equal(bank.length, 120);
+  for (const key of ['id', 'verb', 'template']) {
+    assert.equal(new Set(bank.map(item => item[key])).size, bank.length, key);
+  }
+  assert.deepEqual(LEVELS.map(level => bank.filter(item => item.level === level).length), [25, 25, 25, 15, 15, 15]);
   for (const entry of bank) {
+    assert.ok(Object.keys(entry.answers).length, entry.verb);
     assert.match(entry.verb, /^[a-z]+( [a-z]+)*$/);
     assert.ok(entry.note && entry.complement);
     assert.equal(entry.template.split('________').length, 2);
     assert.match(entry.category, /^[A-D]$/);
-    if (entry.level.startsWith('C')) assert.ok(entry.definition);
+    if (['B2', 'C1', 'C2'].includes(entry.level)) assert.ok(entry.definition);
     if (entry.comparison) assert.equal(entry.comparison.length, 2);
   }
 });
@@ -46,7 +52,7 @@ test('each choice shows its full form above its label before the learner answers
   assert.equal(forms('would like').gerund, 'having');
 });
 
-test('all 180 choices follow the sentence key and only correct ones reveal notes and alternatives', () => {
+test('all choices follow the sentence key and only correct ones reveal notes and alternatives', () => {
   for (const entry of bank) {
     for (const pattern of Object.keys(PATTERNS)) {
       const session = new PracticeSession([entry]);
@@ -87,10 +93,10 @@ test('levels, search and manual navigation stay confined to the current pool', (
   const session = new PracticeSession(bank);
   for (const level of ['A1', 'A2', 'C1', 'C2']) session.toggle(level);
   assert.deepEqual(session.levels, ['B1', 'B2']);
-  assert.equal(session.pool.length, 20);
+  assert.equal(session.pool.length, 40);
   const list = verbList(session);
   assert.ok(list.indexOf('admit') < list.indexOf('afford'));
-  assert.equal(list.match(/data-verb=/g).length, 20);
+  assert.equal(list.match(/data-verb=/g).length, 40);
   assert.equal(list.match(/aria-current="true"/g).length, 1);
   assert.doesNotMatch(list, /to hire|suggested|C1|data-pattern/);
   assert.equal(verbList(session, ' SUGG ').match(/data-verb=/g).length, 1);
@@ -115,7 +121,7 @@ test('shuffle visits every unseen verb before returning to skipped prompts', () 
     seen.add(session.current.id);
     session.shuffle();
   }
-  assert.equal(seen.size, 10);
+  assert.equal(seen.size, 30);
   assert.equal(session.summary.total, 0);
 });
 
@@ -139,8 +145,8 @@ test('next and shuffle skip completed entries, retain the chosen form and count 
     session.answer(Object.keys(answers)[0]);
     session.next();
   }
-  assert.equal(seen.size, 60);
-  assert.deepEqual(session.summary, { total: 60, first: 58, retries: 2, accuracy: 97 });
+  assert.equal(seen.size, 120);
+  assert.deepEqual(session.summary, { total: 120, first: 118, retries: 2, accuracy: 98 });
   assert.match(practice(session, null), /Session summary/);
   const review = session.review();
   assert.deepEqual(review.pool.map(item => item.verb).sort(), ['continue', 'forget']);
