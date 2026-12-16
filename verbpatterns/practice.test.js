@@ -15,12 +15,12 @@ test('the audited pilot preserves all 60 sentences, levels and exact keys', () =
     ['forget', 'remember', 'stop', 'try', 'have', 'regret', 'mean', 'go on']);
 });
 
-test('the full bank has 120 distinct verbs and sentences across all six levels', () => {
-  assert.equal(bank.length, 120);
+test('the full bank has 180 distinct verbs and sentences across all six levels', () => {
+  assert.equal(bank.length, 180);
   for (const key of ['id', 'verb', 'template']) {
     assert.equal(new Set(bank.map(item => item[key])).size, bank.length, key);
   }
-  assert.deepEqual(LEVELS.map(level => bank.filter(item => item.level === level).length), [25, 25, 25, 15, 15, 15]);
+  assert.deepEqual(LEVELS.map(level => bank.filter(item => item.level === level).length), [35, 35, 35, 25, 25, 25]);
   for (const entry of bank) {
     assert.ok(Object.keys(entry.answers).length, entry.verb);
     assert.match(entry.verb, /^[a-z]+( [a-z]+)*$/);
@@ -30,6 +30,17 @@ test('the full bank has 120 distinct verbs and sentences across all six levels',
     if (['B2', 'C1', 'C2'].includes(entry.level)) assert.ok(entry.definition);
     if (entry.comparison) assert.equal(entry.comparison.length, 2);
   }
+});
+
+test('the third block accepts every alternative for sentences with two valid forms', () => {
+  const alternatives = bank.slice(120, 180).filter(entry => Object.keys(entry.answers).length > 1);
+  assert.deepEqual(Object.fromEntries(alternatives.map(entry => [entry.verb, entry.answers])), {
+    'listen to': { base: 'read', gerund: 'reading' },
+    go: { gerund: 'shopping', infinitive: 'to shop' },
+    feel: { base: 'shake', gerund: 'shaking' },
+    dare: { base: 'question', infinitive: 'to question' },
+    disdain: { infinitive: 'to mingle', gerund: 'mingling' },
+  });
 });
 
 test('each choice shows its full form above its label before the learner answers', () => {
@@ -66,6 +77,7 @@ test('all choices follow the sentence key and only correct ones reveal notes and
       assert.equal(html.match(/class="vp-right"/g)?.length ?? 0, valid ? Object.keys(entry.answers).length : 0);
       if (valid) {
         assert.equal(entry.forms[pattern], entry.answers[pattern]);
+        assert.doesNotMatch(entry.template.replace('________', entry.answers[pattern]), /\bto to\b/i);
         assert.ok(html.includes(`aria-label="${entry.forms[pattern]}, ${PATTERNS[pattern]}, correct"`));
         assert.ok(html.includes(entry.note));
         assert.ok(html.includes(entry.template.replace('________', '<strong>' + entry.answers[pattern] + '</strong>')));
@@ -93,10 +105,10 @@ test('levels, search and manual navigation stay confined to the current pool', (
   const session = new PracticeSession(bank);
   for (const level of ['A1', 'A2', 'C1', 'C2']) session.toggle(level);
   assert.deepEqual(session.levels, ['B1', 'B2']);
-  assert.equal(session.pool.length, 40);
+  assert.equal(session.pool.length, 60);
   const list = verbList(session);
   assert.ok(list.indexOf('admit') < list.indexOf('afford'));
-  assert.equal(list.match(/data-verb=/g).length, 40);
+  assert.equal(list.match(/data-verb=/g).length, 60);
   assert.equal(list.match(/aria-current="true"/g).length, 1);
   assert.doesNotMatch(list, /to hire|suggested|C1|data-pattern/);
   assert.equal(verbList(session, ' SUGG ').match(/data-verb=/g).length, 1);
@@ -121,7 +133,7 @@ test('shuffle visits every unseen verb before returning to skipped prompts', () 
     seen.add(session.current.id);
     session.shuffle();
   }
-  assert.equal(seen.size, 30);
+  assert.equal(seen.size, 50);
   assert.equal(session.summary.total, 0);
 });
 
@@ -145,8 +157,8 @@ test('next and shuffle skip completed entries, retain the chosen form and count 
     session.answer(Object.keys(answers)[0]);
     session.next();
   }
-  assert.equal(seen.size, 120);
-  assert.deepEqual(session.summary, { total: 120, first: 118, retries: 2, accuracy: 98 });
+  assert.equal(seen.size, 180);
+  assert.deepEqual(session.summary, { total: 180, first: 178, retries: 2, accuracy: 99 });
   assert.match(practice(session, null), /Session summary/);
   const review = session.review();
   assert.deepEqual(review.pool.map(item => item.verb).sort(), ['continue', 'forget']);

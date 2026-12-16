@@ -136,7 +136,7 @@ test('a late initial profile leaves the in-flight check intact and logout still 
   const response = { ok: true, json: async () => ({ userId: member.id, entries: VERB_PATTERNS, plusAccess: true }) };
   requests[0].resolve(response);
   await first;
-  assert.match(root.innerHTML, /120 verbs available/);
+  assert.match(root.innerHTML, /180 verbs available/);
   const refresh = app.setAccess(member, true, true);
   await Promise.resolve();
   await app.setAccess(null, null);
@@ -144,5 +144,5 @@ test('a late initial profile leaves the in-flight check intact and logout still 
   requests[1].resolve(response);
   await refresh;
   assert.doesNotMatch(root.innerHTML, /vp-question/);
-  assert.match(root.innerHTML, /Create a free account to practise 25 A1 verbs.*all 120 verbs/);
+  assert.match(root.innerHTML, /Create a free account to practise 35 A1 verbs.*all 180 verbs/);
 });

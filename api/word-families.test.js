@@ -281,7 +281,7 @@ test('Verb Patterns filters the actual payload by the verified profile despite c
     assert.equal(res.statusCode, 200);
     assert.deepEqual(calls.at(-1), ['eq', 'id', 'verified-user']);
     assert.equal(res.body.plusAccess, false);
-    assert.equal(res.body.entries.length, 25);
+    assert.equal(res.body.entries.length, 35);
     assert.ok(res.body.entries.every(entry => entry.level === 'A1'));
     assert.equal(res.headers['CDN-Cache-Control'], 'no-store');
     assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'no-store');
@@ -291,7 +291,7 @@ test('Verb Patterns filters the actual payload by the verified profile despite c
     await handler(request('Bearer token', { query: { exercise: 'verbpatterns' } }), res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.plusAccess, true);
-    assert.equal(res.body.entries.length, 120);
+    assert.equal(res.body.entries.length, 180);
     assert.deepEqual([...new Set(res.body.entries.map(entry => entry.level))], ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
   }
 });
