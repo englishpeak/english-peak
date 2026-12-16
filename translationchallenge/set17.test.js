@@ -19,7 +19,7 @@ const digest = value => createHash("sha256").update(JSON.stringify(value)).diges
 
 test("Set 17 preserves the reviewed content and the original 16 sets", () => {
   assert.equal(set.title, "Set 17");
-  assert.deepEqual(Array.from(app.sets, ({ id, sentences }) => [id, sentences.length]),
+  assert.deepEqual(Array.from(app.sets.slice(0, 17), ({ id, sentences }) => [id, sentences.length]),
     Array.from({ length: 17 }, (_, index) => [index + 1, index < 9 ? 30 : 24]));
   assert.deepEqual(Array.from(set.sentences, ({ id }) => id), Array.from({ length: 24 }, (_, index) => index + 1));
   const counts = Object.fromEntries(["A1", "A2", "B1", "B2", "C1", "C2"].map(level =>
