@@ -208,18 +208,6 @@ h2.ew-prompt { white-space: pre-line; }
 .ew-actions > button { min-height: 48px; }
 .ew-actions .ew-primary span { margin-left: -6px; }
 .ew-actions .ew-next { padding-inline: 30px; }
-.ew-appearance {
-  position: absolute;
-  bottom: calc(18px + var(--ew-safe));
-  right: 18px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  font-size: 1.36rem;
-  border-radius: 50%;
-  box-shadow: 0 3px 10px #00266210;
-  background-color: var(--ew-surface);
-}
 [data-screen="library"] .ew-footer { border-color: transparent; }
 .ew-confirm {
   margin: auto;
@@ -289,7 +277,6 @@ h2.ew-prompt { white-space: pre-line; }
   .main:has(> #exercise-workouts.active) .user-topbar-name { display: none; }
   #exercise-workouts { --ew-gutter: 22px; }
   .ew-mobile-brand { display: inline; }
-  .ew-appearance { height: 44px; min-height: 44px; width: 44px; right: 14px; bottom: calc(12px + var(--ew-safe)); }
   .ew-footer { padding: 12px 70px calc(12px + var(--ew-safe)) var(--ew-gutter); }
   .ew-actions { gap: 8px; min-height: 44px; }
   .ew-actions > button, .ew-actions .ew-next { padding: 8px 14px; min-height: 44px; }

@@ -1,3 +1,6 @@
+import { palette } from '../src/appearance.js';
+export { palette, nextAppearance } from '../src/appearance.js';
+
 // List published numbers only. Protected content is registered in api/_lib/workouts.js.
 export const workouts = [{ number: 1 }, { number: 2 }, { number: 3 }, { number: 4 }];
 
@@ -88,8 +91,6 @@ export function createAttempt(questions, now = Date.now) {
   };
 }
 
-export const palette = ['#EAE5FA', '#E0EFFB', '#E3EDE4', '#FBE5D6', '#F5E1E8', '#FFF2CC', '#DBF1ED', '#F1E4F5'];
-
 // The wand uses the original eight pastels. The extra shades give each question a distinct background.
 export const questionPalette = [
   ...palette,
@@ -100,12 +101,4 @@ export const questionPalette = [
 export function pickQuestionColour(assigned, previous) {
   const available = questionPalette.filter(colour => colour !== previous && !assigned.includes(colour));
   return available[Math.floor(Math.random() * available.length)];
-}
-
-export function nextAppearance({ mode, colour }) {
-  if (mode === 'white') {
-    const available = palette.filter(value => value !== colour);
-    return { mode: 'colour', colour: available[Math.floor(Math.random() * available.length)] };
-  }
-  return { mode: mode === 'colour' ? 'dark' : 'white', colour };
 }
