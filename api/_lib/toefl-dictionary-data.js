@@ -2224,5 +2224,175 @@ export const TOEFL_DICTIONARY = [
       "tentative agreement",
       "tentative explanation"
     ]
+  },
+  {
+    "id": "set-9-causal",
+    "word": "Causal",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Relating to a relationship in which one event or factor directly produces or influences another.",
+    "spanish": "causal",
+    "examples": [
+      "The researchers investigated whether there was a causal relationship between air pollution and respiratory disease.",
+      "Although the two variables were correlated, the study did not establish a causal connection between them."
+    ],
+    "collocations": [
+      "causal relationship",
+      "causal connection",
+      "causal explanation"
+    ]
+  },
+  {
+    "id": "set-9-compensate",
+    "word": "Compensate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "definition": "To make up for a disadvantage, loss or deficiency by providing something that balances its effects.",
+    "spanish": "compensar",
+    "examples": [
+      "Some desert plants develop extensive root systems to compensate for the lack of rainfall.",
+      "The university introduced additional tutoring programs to compensate for gaps in students' previous education."
+    ],
+    "collocations": [
+      "compensate for",
+      "adequately compensate",
+      "compensate for a loss"
+    ]
+  },
+  {
+    "id": "set-9-criterion",
+    "word": "Criterion",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "definition": "A standard or principle used to judge, evaluate or make decisions about something.",
+    "spanish": "criterio",
+    "examples": [
+      "Academic performance was the primary criterion used to select participants for the scholarship program.",
+      "The researchers established several criteria for evaluating the reliability of historical documents."
+    ],
+    "collocations": [
+      "selection criterion",
+      "evaluation criterion",
+      "meet a criterion"
+    ]
+  },
+  {
+    "id": "set-9-eliminate",
+    "word": "Eliminate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "definition": "To completely remove, get rid of or exclude something that is unwanted, unnecessary or harmful.",
+    "spanish": "eliminar",
+    "examples": [
+      "Scientists used advanced filtration techniques to eliminate harmful substances from the water samples.",
+      "The researchers adjusted the experimental conditions to eliminate potential sources of error."
+    ],
+    "collocations": [
+      "eliminate the risk",
+      "eliminate errors",
+      "completely eliminate"
+    ]
+  },
+  {
+    "id": "set-9-extrapolate",
+    "word": "Extrapolate",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C2",
+    "definition": "To estimate or predict unknown information by extending patterns or trends found in existing data.",
+    "spanish": "extrapolar",
+    "examples": [
+      "Economists extrapolated future population growth from historical demographic trends.",
+      "Researchers cautioned against extrapolating the study's findings to populations that were not represented in the sample."
+    ],
+    "collocations": [
+      "extrapolate from data",
+      "extrapolate results",
+      "extrapolate trends"
+    ]
+  },
+  {
+    "id": "set-9-hierarchy",
+    "word": "Hierarchy",
+    "partOfSpeech": "noun",
+    "cefrLevel": "C1",
+    "definition": "A system in which people, groups or things are arranged according to their level of importance, authority or classification.",
+    "spanish": "jerarquía",
+    "examples": [
+      "The professor described the complex social hierarchy that existed in ancient civilizations.",
+      "Ecologists study food chains to understand the feeding hierarchy within an ecosystem."
+    ],
+    "collocations": [
+      "social hierarchy",
+      "organizational hierarchy",
+      "hierarchical structure"
+    ]
+  },
+  {
+    "id": "set-9-incentive",
+    "word": "Incentive",
+    "partOfSpeech": "noun",
+    "cefrLevel": "C1",
+    "definition": "Something that encourages or motivates a person, organization or group to take a particular action.",
+    "spanish": "incentivo",
+    "examples": [
+      "The government introduced tax incentives to encourage companies to invest in renewable energy.",
+      "Financial incentives can influence consumer behavior and investment decisions."
+    ],
+    "collocations": [
+      "financial incentive",
+      "economic incentive",
+      "provide an incentive"
+    ]
+  },
+  {
+    "id": "set-9-marginal",
+    "word": "Marginal",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Relatively small or limited in amount, degree or importance, especially when compared with something else.",
+    "spanish": "marginal; mínimo",
+    "examples": [
+      "The researchers observed only a marginal improvement in performance after introducing the new teaching method.",
+      "The additional investment produced marginal benefits compared with the original expenditure."
+    ],
+    "collocations": [
+      "marginal improvement",
+      "marginal increase",
+      "marginal benefits"
+    ]
+  },
+  {
+    "id": "set-9-offset",
+    "word": "Offset",
+    "partOfSpeech": "verb",
+    "cefrLevel": "C1",
+    "definition": "To balance or reduce the effects of something, especially a cost, disadvantage or negative consequence.",
+    "spanish": "compensar; contrarrestar",
+    "examples": [
+      "The company invested in renewable energy to offset part of its carbon emissions.",
+      "Increased agricultural productivity helped offset the economic losses caused by the drought."
+    ],
+    "collocations": [
+      "offset the cost",
+      "offset losses",
+      "partially offset"
+    ]
+  },
+  {
+    "id": "set-9-underlying",
+    "word": "Underlying",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "C1",
+    "definition": "Existing beneath the surface or forming the basic cause, foundation or explanation of something.",
+    "spanish": "subyacente",
+    "examples": [
+      "The study attempted to identify the underlying causes of regional economic inequality.",
+      "The professor explained the underlying principles that govern the movement of tectonic plates."
+    ],
+    "collocations": [
+      "underlying cause",
+      "underlying factors",
+      "underlying principles"
+    ]
   }
 ];
