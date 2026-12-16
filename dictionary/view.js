@@ -18,8 +18,7 @@ export const layout = `
   <div class="dict-scroll">
     <div class="dict-page">
       <header class="dict-intro">
-        <h1 class="ep-heading">ePeak Dictionary</h1>
-        <p>No ads. No distractions. Just English.</p>
+        <h1 class="ep-heading">Dictionary</h1>
       </header>
       <div class="dict-toolbar">
         <form role="search" aria-label="Dictionary">
