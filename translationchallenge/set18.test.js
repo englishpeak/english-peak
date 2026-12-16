@@ -47,10 +47,10 @@ test("Every Set 18 prompt gains Medium and Hard alternatives, especially longer 
   for (const [index, sentence] of set.sentences.entries()) {
     const additions = sentence.acceptedAnswers.slice(originalSet.sentences[index].acceptedAnswers.length);
     const longer = sentence.spanish.split(/\s+/).length >= 10;
-    assert.ok(additions.length >= (longer ? 24 : 12), `Hard alternatives for item ${sentence.id}`);
+    assert.ok(additions.length >= (longer ? 52 : 22), `Hard alternatives for item ${sentence.id}`);
     const opening = sentence.mediumPrompt.slice(0, -3);
     const completions = additions.filter(answer => answer.startsWith(`${opening} `));
-    assert.ok(completions.length >= (longer ? 8 : 5), `Medium completions for item ${sentence.id}`);
+    assert.ok(completions.length >= (longer ? 16 : 8), `Medium completions for item ${sentence.id}`);
   }
 });
 
@@ -110,10 +110,16 @@ test("Set 18 rejects errors in auxiliaries, word order, tense, conditionals, phr
 test("Set 18 paraphrases retain key details and grammatical constraints", () => {
   for (const [id, answer, phrase, error] of [
     [1, "Can you recall where you left the car keys?", "where you left", "where did you leave"],
+    [5, "She said it as a joke, but it landed badly and nobody knew where to look.", "badly", "well"],
+    [7, "My boss wants me to submit the report by the end of the day, which is impossible.", "by", "after"],
     [9, "I just found out my flight is two hours late.", "late", "early"],
+    [9, "I've just found out my flight is running two hours late.", "late", "early"],
+    [12, "Have you bought all your presents yet, or are you waiting until the last minute?", "bought", "buy"],
     [16, "Without a strainer, you'll have to drain the pasta using the pot lid. Be careful not to burn yourself.", "not to", "to"],
     [17, "I would've paid full price from the start if I'd known how exhausting haggling would be.", "if I'd known", "if I would've known"],
+    [17, "I would have paid full price from the start if I had known how exhausting haggling was.", "had known", "would have known"],
     [20, "Excluding superhero movies, what's the best movie you've seen this year?", "Excluding", "Including"],
+    [20, "Superhero movies aside, what's the best movie you've seen this year?", "aside", "included"],
     [22, "We're already going stir-crazy after three straight days of rain.", "days", "weeks"]
   ]) {
     const sentence = set.sentences[id - 1];
