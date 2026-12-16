@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { hasFullAccessTier } from '../businesscases/access.js';
+import { serveDictionary } from './_lib/dictionary.js';
 import { serveWorkout } from './_lib/workouts.js';
 import { VERB_PATTERNS } from './_lib/verbpatterns-data.js';
 import { OPPOSITES } from './_lib/opposites-data.js';
@@ -10780,6 +10781,7 @@ const configuredHandler = process.env.SUPABASE_URL && process.env.SUPABASE_SERVI
   : null;
 
 export default async function handler(req, res) {
+  if (req.query?.exercise === 'dictionary') return serveDictionary(req, res);
   if (req.query?.exercise === 'videoconversations-shell') return serveVideoConversationsShell(req, res);
   if (!configuredHandler) {
     res.setHeader('Cache-Control', 'private, no-store, max-age=0');

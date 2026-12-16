@@ -1,0 +1,15 @@
+.ew-appearance {
+  position: absolute;
+  bottom: calc(18px + var(--ew-safe));
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 1.36rem;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px #00266210;
+  background-color: var(--ew-surface);
+}
+@media (max-width: 768px) {
+  .ew-appearance { height: 44px; min-height: 44px; width: 44px; right: 14px; bottom: calc(12px + var(--ew-safe)); }
+}

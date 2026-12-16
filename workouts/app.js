@@ -1,5 +1,6 @@
 import { canAccessWorkout, workoutAccess } from './access.js';
-import { createAttempt, formatTime, nextAppearance, pickQuestionColour, prepareQuestions, questionPalette, total, twoDigits, workoutName, workouts } from './model.js';
+import { createAttempt, formatTime, pickQuestionColour, prepareQuestions, questionPalette, total, twoDigits, workoutName, workouts } from './model.js';
+import { mountAppearance } from '../src/appearance.js';
 import * as view from './views.js';
 
 function read(key) {
@@ -15,41 +16,14 @@ function save(key, data) {
   try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
 }
 
-const appearanceKey = 'ep-workouts-appearance';
-const appearanceActions = {
-  white: ['🪄', 'Switch to a random colour'],
-  colour: ['🌙', 'Switch to dark mode'],
-  dark: ['⚪️', 'Switch to white mode'],
-};
-
 export function setupAppearance(root) {
-  const button = root.querySelector('.ew-appearance');
   let currentQuestion = null;
   let colours = [];
-  let appearance = read(appearanceKey);
-  if (!appearance || !Object.hasOwn(appearanceActions, appearance.mode) ||
-      (appearance.colour != null && !questionPalette.includes(appearance.colour))) {
-    appearance = { mode: 'white' };
-  }
-
-  function apply() {
-    const [icon, label] = appearanceActions[appearance.mode];
-    root.dataset.mode = appearance.mode;
-    root.style.setProperty('--ew-colour', appearance.colour || questionPalette[0]);
-    button.textContent = icon;
-    button.title = label;
-    button.setAttribute('aria-label', label);
-  }
-
-  apply();
-  button.addEventListener('click', () => {
-    appearance = nextAppearance(appearance);
-    if (appearance.mode === 'colour' && currentQuestion !== null) {
+  const appearance = mountAppearance(root, 'ep-workouts-appearance', questionPalette, ({ mode, colour }) => {
+    if (mode === 'colour' && currentQuestion !== null) {
       colours = [];
-      colours[currentQuestion] = appearance.colour;
+      colours[currentQuestion] = colour;
     }
-    apply();
-    save(appearanceKey, appearance);
   });
 
   return function setQuestion(index) {
@@ -58,11 +32,9 @@ export function setupAppearance(root) {
       colours = [];
       return;
     }
-    if (appearance.mode !== 'colour') return;
+    if (root.dataset.mode !== 'colour') return;
     colours[index] ??= pickQuestionColour(colours, appearance.colour);
     appearance.colour = colours[index];
-    apply();
-    save(appearanceKey, appearance);
   };
 }
 
