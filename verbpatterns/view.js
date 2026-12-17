@@ -24,7 +24,7 @@ function escape(value) {
 export function accessPanel(state) {
   const messages = {
     loading: 'Checking your account…',
-    signIn: 'Create a free account to practise 45 A1 verbs. With ePeak+, you can practise all 240 verbs from A1 to C2.',
+    signIn: 'Create a free account to practise 55 A1 verbs. With ePeak+, you can practise all 300 verbs from A1 to C2.',
     error: 'We couldn’t load the verbs. Check your connection and try again.',
   };
   return `<div class="vp-wrap"><section class="ep-card vp-access">
