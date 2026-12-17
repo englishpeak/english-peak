@@ -15,12 +15,12 @@ test('the audited pilot preserves all 60 sentences, levels and exact keys', () =
     ['forget', 'remember', 'stop', 'try', 'have', 'regret', 'mean', 'go on']);
 });
 
-test('the full bank has 240 distinct verbs and sentences across all six levels', () => {
-  assert.equal(bank.length, 240);
+test('the full bank has 300 distinct verbs and sentences across all six levels', () => {
+  assert.equal(bank.length, 300);
   for (const key of ['id', 'verb', 'template']) {
     assert.equal(new Set(bank.map(item => item[key])).size, bank.length, key);
   }
-  assert.deepEqual(LEVELS.map(level => bank.filter(item => item.level === level).length), [45, 45, 45, 35, 35, 35]);
+  assert.deepEqual(LEVELS.map(level => bank.filter(item => item.level === level).length), [55, 55, 55, 45, 45, 45]);
   for (const entry of bank) {
     assert.ok(Object.keys(entry.answers).length, entry.verb);
     assert.match(entry.verb, /^[a-z]+( [a-z]+)*$/);
@@ -55,6 +55,22 @@ test('the fourth block adds ten verbs per level and accepts both forms where app
     'cannot stand': { gerund: 'seeing', infinitive: 'to see' },
     overhear: { base: 'discuss', gerund: 'discussing' },
     propose: { gerund: 'extending', infinitive: 'to extend' },
+  });
+});
+
+test('the fifth block adds ten verbs per level and accepts each valid alternative', () => {
+  const additions = bank.slice(240, 300);
+  for (const level of LEVELS) {
+    assert.equal(additions.filter(entry => entry.level === level).length, 10, level);
+  }
+  const alternatives = additions.filter(entry => Object.keys(entry.answers).length > 1);
+  assert.deepEqual(Object.fromEntries(alternatives.map(entry => [entry.verb, entry.answers])), {
+    'look at': { base: 'jump', gerund: 'jumping' },
+    'stay up': { gerund: 'watching', infinitive: 'to watch' },
+    bother: { gerund: 'washing', infinitive: 'to wash' },
+    observe: { base: 'spin', gerund: 'spinning' },
+    'rely on': { infinitive: 'to water', gerund: 'watering' },
+    witness: { base: 'break', gerund: 'breaking' },
   });
 });
 
@@ -120,10 +136,10 @@ test('levels, search and manual navigation stay confined to the current pool', (
   const session = new PracticeSession(bank);
   for (const level of ['A1', 'A2', 'C1', 'C2']) session.toggle(level);
   assert.deepEqual(session.levels, ['B1', 'B2']);
-  assert.equal(session.pool.length, 80);
+  assert.equal(session.pool.length, 100);
   const list = verbList(session);
   assert.ok(list.indexOf('admit') < list.indexOf('afford'));
-  assert.equal(list.match(/data-verb=/g).length, 80);
+  assert.equal(list.match(/data-verb=/g).length, 100);
   assert.equal(list.match(/aria-current="true"/g).length, 1);
   assert.doesNotMatch(list, /to hire|suggested|C1|data-pattern/);
   assert.equal(verbList(session, ' SUGG ').match(/data-verb=/g).length, 1);
@@ -148,7 +164,7 @@ test('shuffle visits every unseen verb before returning to skipped prompts', () 
     seen.add(session.current.id);
     session.shuffle();
   }
-  assert.equal(seen.size, 70);
+  assert.equal(seen.size, 90);
   assert.equal(session.summary.total, 0);
 });
 
@@ -172,8 +188,8 @@ test('next and shuffle skip completed entries, retain the chosen form and count 
     session.answer(Object.keys(answers)[0]);
     session.next();
   }
-  assert.equal(seen.size, 240);
-  assert.deepEqual(session.summary, { total: 240, first: 238, retries: 2, accuracy: 99 });
+  assert.equal(seen.size, 300);
+  assert.deepEqual(session.summary, { total: 300, first: 298, retries: 2, accuracy: 99 });
   assert.match(practice(session, null), /Session summary/);
   const review = session.review();
   assert.deepEqual(review.pool.map(item => item.verb).sort(), ['continue', 'forget']);
