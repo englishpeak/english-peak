@@ -15,6 +15,7 @@
     { "source": "/englishpeak/", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ],
   "rewrites": [
+    { "source": "/45", "destination": "/45/index.html" },
     { "source": "/englishpeak", "destination": "/index.html" },
     { "source": "/englishpeak/", "destination": "/index.html" },
     { "source": "/admin/englishpeak", "destination": "/english_peak_admin.html" },
