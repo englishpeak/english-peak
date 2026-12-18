@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const appHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(match => match[1]);
-const testNumbers = Array.from({ length: 41 }, (_, i) => i + 1);
+const testNumbers = Array.from({ length: 42 }, (_, i) => i + 1);
 
 function loadPage(search = '') {
   const elements = new Map();
@@ -59,6 +59,7 @@ for (const [testNumber, firstQuestion] of [
   [39, /The review panel could not agree on/],
   [40, /For the past eight months, the conservation team/],
   [41, /For the past eight months, the conservation team/],
+  [42, /After several months of working early shifts/],
 ]) {
   test(`Test ${testNumber} opens, renders all 20 questions, reports its score, and returns to the menu`, () => {
     const page = loadPage(`?allowed=1,${testNumber}`);

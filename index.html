@@ -474,8 +474,8 @@ body.download-preview-lock{overflow:hidden}
     <div class="section-header"><h2>TOEFL Practice</h2><p>Mock tests and academic vocabulary</p></div>
     <div class="cards-grid">
       <div class="ex-card" onclick="openITPTests()">
-        <div class="card-header"><div class="card-icon purple">🎯</div><div class="card-access access-partial" id="access-itp-tests">🔓 3 of 41</div></div>
-        <div class="card-body"><div class="card-title">TOEFL ITP Mock Tests</div><div class="card-desc">Full timed ITP sessions with multiple choice and error detection. <strong>Immediate feedback</strong> included after every test!</div><div class="card-meta"><span class="meta-item">🕐 Timed</span><span class="meta-item">📅 Weekly updates</span><span class="meta-item" id="meta-itp-tests">41 tests · 3 unlocked</span></div><button class="card-btn btn-partial" id="btn-itp-tests">Start Practice →</button></div>
+        <div class="card-header"><div class="card-icon purple">🎯</div><div class="card-access access-partial" id="access-itp-tests">🔓 3 of 42</div></div>
+        <div class="card-body"><div class="card-title">TOEFL ITP Mock Tests</div><div class="card-desc">Full timed ITP sessions with multiple choice and error detection. <strong>Immediate feedback</strong> included after every test!</div><div class="card-meta"><span class="meta-item">🕐 Timed</span><span class="meta-item">📅 Weekly updates</span><span class="meta-item" id="meta-itp-tests">42 tests · 3 unlocked</span></div><button class="card-btn btn-partial" id="btn-itp-tests">Start Practice →</button></div>
         <div class="lock-overlay" id="lock-itp-tests"><div class="lock-icon-big">🔒</div><div class="lock-title2">Unlock more mock tests</div><div class="lock-sub2">Create a free account for tests 1–6, or get ePeak+ for all ITP tests.</div><button class="lock-cta" onclick="showModal();event.stopPropagation()">Unlock now →</button><button class="lock-dismiss" onclick="hideLock('itp-tests');event.stopPropagation()">Maybe later</button></div>
       </div>
       <div class="ex-card" onclick="openIBT()">
@@ -699,7 +699,7 @@ body.download-preview-lock{overflow:hidden}
 
   <!-- ═══ ITP TESTS (iframe) ═══ -->
   <div class="exercise-screen" id="exercise-itp-tests">
-    <div class="exercise-topbar"><button class="back-btn" onclick="showDashboard()">← Dashboard</button><div class="exercise-title">TOEFL ITP Mock Tests</div><div class="exercise-badge" id="itp-tests-badge">🔓 3 of 41</div></div>
+    <div class="exercise-topbar"><button class="back-btn" onclick="showDashboard()">← Dashboard</button><div class="exercise-title">TOEFL ITP Mock Tests</div><div class="exercise-badge" id="itp-tests-badge">🔓 3 of 42</div></div>
     <iframe class="exercise-frame" id="frame-itp-tests" src="" style="width:100%;flex:1;border:none;min-height:0;display:block;"></iframe>
   </div>
 
@@ -1773,7 +1773,7 @@ function loadFrame(frameId, b64, replacements) {
 // ═══ TIER STATE ═══
 // ─── Configuración de acceso por tier ─────────────────────────────────────────
 // SOLO EDITA ESTAS 3 LÍNEAS cuando agregues tests nuevos:
-var ITP_TOTAL = 41;   // Total de tests ITP que existen
+var ITP_TOTAL = 42;   // Total de tests ITP que existen
 var IBT_TOTAL = 41;   // Tests shown in the iBT library (Tests 31 onward use the updated format)
 var GEN_TOTAL = 10;   // ← Cambia este número al agregar nuevos General English tests
 var READING_TOTAL = 12; // Total de Reading tests that exist
