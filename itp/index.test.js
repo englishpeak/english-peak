@@ -58,7 +58,7 @@ for (const [testNumber, firstQuestion] of [
   [38, /Scarcely ______ when the monitoring screens went blank/],
   [39, /The review panel could not agree on/],
   [40, /For the past eight months, the conservation team/],
-  [41, /For the past eight months, the conservation team/],
+  [41, /By next June, the volunteers ______ water quality/],
   [42, /After several months of working early shifts/],
 ]) {
   test(`Test ${testNumber} opens, renders all 20 questions, reports its score, and returns to the menu`, () => {
