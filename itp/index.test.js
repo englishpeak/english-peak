@@ -6,6 +6,7 @@ import vm from 'node:vm';
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const appHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(match => match[1]);
+const testNumbers = Array.from({ length: 41 }, (_, i) => i + 1);
 
 function loadPage(search = '') {
   const elements = new Map();
@@ -39,15 +40,13 @@ function loadPage(search = '') {
   return { sandbox, element, messages, run: source => vm.runInContext(source, sandbox) };
 }
 
-test('ITP boots and renders all 40 menu buttons with guest access restrictions', () => {
+test('ITP renders the complete menu and locks tests after the first three for guests', () => {
   const page = loadPage();
   const buttons = page.element('menu').children;
-  assert.equal(buttons.length, 40);
-  assert.deepEqual(buttons.slice(0, 3).map(button => button.textContent), ['Test 1', 'Test 2', 'Test 3']);
-  assert.ok(buttons.slice(3).every(button => button.textContent.startsWith('🔒 Test ')));
-  assert.equal(buttons[39].textContent, '🔒 Test 40');
+  assert.deepEqual(buttons.map(button => button.textContent),
+    testNumbers.map(n => n <= 3 ? `Test ${n}` : `🔒 Test ${n}`));
   let prevented = false;
-  buttons[39].onclick({ preventDefault() { prevented = true; } });
+  buttons.at(-1).onclick({ preventDefault() { prevented = true; } });
   assert.ok(prevented);
   assert.equal(page.messages[0].message.type, 'showModal');
 });
@@ -59,6 +58,7 @@ for (const [testNumber, firstQuestion] of [
   [38, /Scarcely ______ when the monitoring screens went blank/],
   [39, /The review panel could not agree on/],
   [40, /For the past eight months, the conservation team/],
+  [41, /For the past eight months, the conservation team/],
 ]) {
   test(`Test ${testNumber} opens, renders all 20 questions, reports its score, and returns to the menu`, () => {
     const page = loadPage(`?allowed=1,${testNumber}`);
@@ -71,7 +71,7 @@ for (const [testNumber, firstQuestion] of [
     for (let question = 0; question < 20; question++) {
       if (question > 0) page.run(`index = ${question}; render();`);
       assert.match(page.element('app').innerHTML, new RegExp(`Question ${question + 1} of 20`));
-      if (question >= 10) assert.match(page.element('app').innerHTML, /class="error-segment"/);
+      if (question >= 10) assert.equal(page.element('app').innerHTML.match(/class="error-segment"/g)?.length, 4);
       page.run(`check((index < 10 ? tests[${testNumber}].mc[index] : tests[${testNumber}].ed[index - 10]).a, (index < 10 ? tests[${testNumber}].mc[index] : tests[${testNumber}].ed[index - 10]).a, {classList: {add() {}}});`);
       if (question === 9) {
         page.run('showTransition();');
@@ -81,15 +81,17 @@ for (const [testNumber, firstQuestion] of [
     page.run('index = 20; render();');
     assert.match(page.element('app').innerHTML, /Test Complete!/);
     assert.match(page.element('app').innerHTML, /Score: 20\/20/);
+    assert.equal(page.messages.at(-1).message.exerciseType, 'TOEFL ITP');
     assert.equal(page.messages.at(-1).message.exerciseName, `Test ${testNumber}`);
+    assert.equal(page.messages.at(-1).message.score, 20);
     assert.equal(page.messages.at(-1).message.maxScore, 20);
     page.run('backToMenu();');
-    assert.equal(page.element('app').children.length, 40);
+    assert.equal(page.element('app').children.length, testNumbers.length);
     assert.equal(page.element('app').children[testNumber - 1].textContent, `Test ${testNumber}`);
   });
 }
 
-test('the public ITP routes serve the current catalog and full-access tiers include Test 40', () => {
+test('the public ITP routes serve the current catalog and every tier gets its allowed tests', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   for (const source of ['/itp', '/itp/:path*']) {
     assert.equal(config.rewrites.find(rule => rule.source === source).destination, '/itp/index.html');
@@ -97,14 +99,10 @@ test('the public ITP routes serve the current catalog and full-access tiers incl
   const tierSource = appHtml.slice(appHtml.indexOf('var ITP_TOTAL ='), appHtml.indexOf('function getEffectiveTier'));
   const sandbox = {};
   vm.runInNewContext(tierSource, sandbox);
-  assert.equal(sandbox.ITP_TOTAL, 40);
+  assert.equal(sandbox.ITP_TOTAL, testNumbers.length);
   for (const tier of ['admin', 'premium', 'teacher', 'student', 'courtesy']) {
-    assert.ok(sandbox.TIERS[tier].itpTests.includes(36), tier);
-    assert.ok(sandbox.TIERS[tier].itpTests.includes(37), tier);
-    assert.ok(sandbox.TIERS[tier].itpTests.includes(38), tier);
-    assert.ok(sandbox.TIERS[tier].itpTests.includes(39), tier);
-    assert.ok(sandbox.TIERS[tier].itpTests.includes(40), tier);
+    assert.deepEqual([...sandbox.TIERS[tier].itpTests], testNumbers, tier);
   }
-  assert.equal(sandbox.TIERS.visitor.itpTests.length, 3);
-  assert.equal(sandbox.TIERS.free.itpTests.length, 6);
+  assert.deepEqual([...sandbox.TIERS.visitor.itpTests], testNumbers.slice(0, 3));
+  assert.deepEqual([...sandbox.TIERS.free.itpTests], testNumbers.slice(0, 6));
 });
