@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box} body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#002662;color:white;font-family:Georgia,serif} main{text-align:center;padding:24px} #timer{font-size:clamp(100px,25vw,280px);font-variant-numeric:tabular-nums;line-height:1;margin-bottom:38px} .controls{display:flex;justify-content:center;gap:14px} button{font:600 17px system-ui,sans-serif;padding:14px 28px;border:1px solid white;border-radius:6px;cursor:pointer;background:transparent;color:white} button.primary{background:#470074;border-color:#470074} button:hover{filter:brightness(1.25)} button:focus-visible{outline:3px solid white;outline-offset:4px}
 img{display:block;width:110px;margin:0 auto 24px}
-</style></head><body><main><img src="/images/englishpeak/logo/logo.png" alt="English Peak"><div id="timer" role="timer" aria-label="Seconds remaining">45</div><div class="controls"><button id="reset">Reset</button><button id="restart" class="primary">Restart</button></div></main>
+</style></head><body><main><img src="/images/epeak.png" alt="ePeak.app"><div id="timer" role="timer" aria-label="Seconds remaining">45</div><div class="controls"><button id="reset">Reset</button><button id="restart" class="primary">Restart</button></div></main>
 <script>
 const timer=document.getElementById('timer');let interval=null;let deadline=0;
 function reset(){clearInterval(interval);interval=null;timer.textContent='45';}
