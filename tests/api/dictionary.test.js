@@ -53,7 +53,9 @@ test('public dictionary shares the shell and dispatches independently of Supabas
     assert.equal(rewrites.find(r => r.source === path).destination, '/index.html');
   }
   assert.equal(rewrites.find(r => r.source === '/api/dictionary').destination, '/api/word-families?exercise=dictionary');
-  const section = html.slice(html.indexOf('<h2>Free Exercises'), html.indexOf('<h2>TOEFL Practice'));
+  const section = html.slice(html.indexOf('id="new-practice-section"'), html.indexOf('<h2>Free Exercises'));
+  const titles = Array.from(section.matchAll(/class="card-title">([^<]+)/g), match => match[1]);
+  assert.deepEqual(titles, ['Dictionary', 'Opposites', 'Verb Patterns']);
   assert.match(section, /id="card-dictionary" href="\/dictionary"[^]*?📖[^]*?✓ Free/);
   assert.match(html, /<section class="exercise-screen" id="exercise-dictionary"/);
   assert.equal((await call(handler, ' ')).code, 400);
