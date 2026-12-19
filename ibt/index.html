@@ -174,7 +174,7 @@ var testCollections = [
     id: 'updated-toefl-practice',
     title: 'UPDATED TOEFL PRACTICE',
     description: 'Practice with the task types and format introduced in the updated TOEFL iBT.',
-    tests: ['Test 31', 'Test 32', 'Test 33', 'Test 34', 'Test 35', 'Test 36', 'Test 37', 'Test 38', 'Test 39', 'Test 40', 'Test 41']
+    tests: ['Test 31', 'Test 32', 'Test 33', 'Test 34', 'Test 35', 'Test 36', 'Test 37', 'Test 38', 'Test 39', 'Test 40', 'Test 41', 'Test 42']
   }
 ];
 
@@ -8991,6 +8991,765 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
       }
     ];
 
+    testData["Test 42"] = [
+      {
+        "section": "Reading",
+        "type": "complete-words",
+        "taskFamily": "Complete the Words",
+        "title": "Task 1: How Fog Forms",
+        "instruction": "Complete the words in the passage.",
+        "text": "Fog often forms when air near the ground cools enough for water vapor to condense. Unlike clouds higher in the atmos[5], fog dev[5] close to the surface and can reduce visib[5] along roads. At night, the ground may lose heat rap[4], cooling the air dir[5] above it. If the air contains suff[6] moisture, tiny droplets begin to form and remain susp[5]. Gentle winds sometimes help distr[5] this moisture, whereas stronger winds can mix the air and prevent fog from developing. Conditions often change after sun[4], when warming temperatures allow the droplets to evaporate. Meteo[9] study these patterns to improve travel forecasts.",
+        "answers": [
+          "phere",
+          "elops",
+          "ility",
+          "idly",
+          "ectly",
+          "icient",
+          "ended",
+          "ibute",
+          "rise",
+          "rologists"
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "complete-words",
+        "taskFamily": "Complete the Words",
+        "title": "Task 2: How Recycled Paper Is Made",
+        "instruction": "Complete the words in the passage.",
+        "text": "Recycled paper is produced by recovering used paper and processing its fibers into new sheets. At a recycling fac[5], workers sort materials to remove conta[7] such as plastic coatings or metal staples. The sele[4] paper is mixed with water to create a pulp, which may be cleaned to separate unwanted part[5]. Machines spread the mixt[3] into a thin layer and drain away much of the water. Pres[4] and heating remove additional mois[4] before the material is cut or rolled. Reusing fibers can reduce demand for new wood, although repeated processing grad[5] short[3] them and may weaken the finished paper. Different products require different levels of strength and smooth[4].",
+        "answers": [
+          "ility",
+          "minants",
+          "cted",
+          "icles",
+          "ure",
+          "sing",
+          "ture",
+          "ually",
+          "ens",
+          "ness"
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 3: Campus Makers' Market",
+        "instruction": "Read a notice about a campus event.",
+        "text": "CAMPUS MAKERS' MARKET\n\nSATURDAY\n\nLocation: Student Union Atrium\n\nSCHEDULE\n\n9:00–10:00 a.m.\nVendor Setup\n\n10:00 a.m.–2:00 p.m.\nMarket Open to Visitors\n\n12:30–1:15 p.m.\nClothing Repair Workshop\n\nIMPORTANT INFORMATION\n\n- Entry to the market is free.\n- Visitors may browse stalls without registering.\n- The Clothing Repair Workshop requires advance registration.\n- Workshop registration closes Friday at 5:00 p.m.\n- Vendors must finish setting up before 10:00 a.m.\n- Visitors are encouraged to bring reusable shopping bags.",
+        "questions": [
+          {
+            "q": "Which activity requires advance registration?",
+            "options": [
+              "Browsing the market stalls",
+              "Entering the Student Union Atrium",
+              "Visiting the market after noon",
+              "Attending the Clothing Repair Workshop"
+            ],
+            "correct": 3
+          },
+          {
+            "q": "When can visitors browse the market stalls?",
+            "options": [
+              "9:00–10:00 a.m.",
+              "10:00 a.m.–2:00 p.m.",
+              "12:30–1:15 p.m. only",
+              "After 2:00 p.m."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 4: Campus Bicycle Repair Clinic",
+        "instruction": "Read a bicycle repair appointment confirmation.",
+        "text": "UNIVERSITY BICYCLE REPAIR CLINIC\n\nAPPOINTMENT CONFIRMED\n\nThursday, 2:00 p.m.\n\nLocation: Science Quad Bicycle Station\n\nSERVICE INCLUDED\n\nFree basic inspection of:\n\n- Brakes\n- Tires\n- Chain condition\n\nIMPORTANT INFORMATION\n\n- Replacement parts are not included in the free inspection.\n- Any necessary replacement parts must be purchased separately.\n- Please bring your bicycle to the station at the scheduled time.\n- To cancel or reschedule, notify the clinic at least 24 hours before your appointment.\n- Late arrivals may need to book another appointment.",
+        "questions": [
+          {
+            "q": "Which service is included at no cost?",
+            "options": [
+              "A basic inspection of brakes, tires, and chain condition",
+              "Replacement of all damaged bicycle parts",
+              "Installation of a new bicycle wheel",
+              "A complete bicycle repainting service"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What should a student do to cancel an appointment?",
+            "options": [
+              "Visit the clinic after the appointment time.",
+              "Return a completed repair form the following week.",
+              "Notify the clinic at least 24 hours in advance.",
+              "Wait until a mechanic contacts them."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "read-daily",
+        "taskFamily": "Read in Daily Life",
+        "title": "Task 5: Group Chat — Science Exhibition",
+        "instruction": "Read a group-message conversation.",
+        "text": "JULIET — 5:02 p.m.\nAre we still setting up the science poster exhibition in the main atrium on Tuesday?\n\nKAI — 5:05 p.m.\nNo. The atrium is being used for exam registration that day, so the exhibition has been moved to the North Gallery.\n\nMARA — 5:07 p.m.\nThe gallery already has display boards, but there aren't enough tables. I'll borrow three from the events office.\n\nJULIET — 5:09 p.m.\nGreat. Can we still begin setting up at eight in the morning?\n\nKAI — 5:11 p.m.\nYes. The gallery will be open to us from 7:30.\n\nEVA — 5:13 p.m.\nI'll print the poster captions tonight and deliver them before eight tomorrow morning.",
+        "questions": [
+          {
+            "q": "Why has the exhibition been moved from the main atrium?",
+            "options": [
+              "The gallery has better lighting.",
+              "The main atrium is being renovated.",
+              "The atrium is needed for exam registration.",
+              "The exhibition has attracted more visitors than expected."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "What has Mara agreed to do?",
+            "options": [
+              "Borrow three tables from the events office.",
+              "Print the poster captions.",
+              "Open the gallery at 7:30.",
+              "Notify students about exam registration."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What will Eva deliver before eight tomorrow morning?",
+            "options": [
+              "Additional display boards",
+              "The borrowed tables",
+              "New exhibition posters",
+              "Printed poster captions"
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "academic-reading",
+        "taskFamily": "Read an Academic Passage",
+        "title": "Task 6: How Ants Follow Chemical Trails",
+        "instruction": "Read the passage and answer the questions.",
+        "text": "<p>Many species of ants use chemical signals to help other members of their colony locate food. These signals, called pheromones, can guide workers between a food source and their nest. However, chemical communication is only one of several ways ants navigate their surroundings.</p><p>When a foraging ant discovers food, it may deposit pheromones on the ground while returning to the colony. Other ants can detect the chemical trail and follow it toward the food. As additional workers use the route, they may deposit more pheromones, reinforcing the signal. A frequently used path can therefore become easier for other ants to recognize.</p><p>These trails are not permanent. Pheromones gradually fade as chemicals evaporate or are altered by environmental conditions. If ants stop reinforcing a path, its signal weakens. This can be useful when a food source has been exhausted because the colony is less likely to continue following an outdated route indefinitely.</p><p>Scientists have also observed that some ants use visual landmarks or information about the position of the sun to navigate. The importance of these cues varies among species and environments. Researchers studying ant movement therefore consider how chemical signals interact with other sources of information.</p><p>The behavior of foraging ants illustrates how simple individual actions can contribute to coordinated activity across a colony.</p>",
+        "questions": [
+          {
+            "q": "What is the passage mainly about?",
+            "options": [
+              "Why ants cannot locate food without sunlight",
+              "How ants use chemical trails and other cues while searching for food",
+              "Why all insects navigate in exactly the same way",
+              "How ant colonies produce food underground"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "What happens when additional ants repeatedly follow a pheromone trail?",
+            "options": [
+              "The chemical signal immediately disappears.",
+              "The ants lose their ability to detect the trail.",
+              "The food source automatically becomes larger.",
+              "The trail may become stronger as more pheromones are deposited."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "The word \"fade\" in paragraph 3 is closest in meaning to",
+            "options": [
+              "change direction",
+              "become visible",
+              "become weaker",
+              "increase in quantity"
+            ],
+            "correct": 2
+          },
+          {
+            "q": "Why can the gradual disappearance of pheromone trails be useful?",
+            "options": [
+              "It reduces the likelihood that ants will keep following an outdated route.",
+              "It prevents ants from ever returning to their nests.",
+              "It allows ants to communicate without producing chemicals.",
+              "It causes food sources to replenish automatically."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What does the passage indicate about ant navigation?",
+            "options": [
+              "Every ant species relies exclusively on pheromones.",
+              "Some ants also use visual landmarks or the sun's position.",
+              "Ants cannot navigate when chemical trails are absent.",
+              "Environmental conditions never influence ant movement."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Reading",
+        "type": "academic-reading",
+        "taskFamily": "Read an Academic Passage",
+        "title": "Task 7: How Ancient Glassmakers Created Glass",
+        "instruction": "Read the passage and answer the questions.",
+        "text": "<p>Glassmaking developed in several ancient societies as artisans learned to transform mineral materials into objects for everyday use and decoration. One essential ingredient was silica, often obtained from sand. However, pure silica requires extremely high temperatures to melt, so glassmakers commonly added other substances to make the process more manageable.</p><p>These additives included materials known as fluxes, which lowered the temperature needed to produce workable glass. Other ingredients could improve its durability, helping finished objects resist deterioration. By controlling ingredients and heating conditions, artisans gradually developed methods for producing glass with different characteristics.</p><p>Color was another important feature. Certain minerals and metallic compounds could create green, blue, or other shades. Some colors resulted from impurities in the raw materials, while others were produced deliberately. Glassmakers used different techniques to shape heated glass, including molding and forming it around a temporary core. Later developments, such as glassblowing, made it possible to produce a wider variety of vessels more efficiently.</p><p>Today, archaeologists study glass fragments to learn about ancient manufacturing and trade. Chemical analysis can provide clues about raw materials and production methods. However, two objects with similar colors were not necessarily made in the same workshop. Different recipes could produce similar appearances, and finished products could travel long distances through trade networks.</p><p>Researchers therefore examine both the composition of glass and the archaeological context in which it was discovered. Even broken vessels can reveal valuable information about technological knowledge and connections between ancient communities.</p>",
+        "questions": [
+          {
+            "q": "What is the passage mainly about?",
+            "options": [
+              "Why ancient societies avoided using colored glass",
+              "Why all ancient glass objects were made from identical ingredients",
+              "How ancient glass was produced and what archaeologists can learn from it",
+              "How glass completely replaced pottery in ancient societies"
+            ],
+            "correct": 2
+          },
+          {
+            "q": "Why did ancient glassmakers add fluxes to silica?",
+            "options": [
+              "To reduce the temperature needed to produce workable glass",
+              "To prevent glass from being shaped into containers",
+              "To remove all minerals from the final material",
+              "To make glass impossible to break"
+            ],
+            "correct": 0
+          },
+          {
+            "q": "The word \"durability\" in paragraph 2 is closest in meaning to",
+            "options": [
+              "transparency",
+              "resistance to damage or deterioration",
+              "flexibility while melting",
+              "ability to produce color"
+            ],
+            "correct": 1
+          },
+          {
+            "q": "Why does the author caution against assuming that similarly colored glass objects came from the same workshop?",
+            "options": [
+              "Ancient glass was never transported between cities.",
+              "Archaeologists cannot examine the chemical composition of glass.",
+              "All workshops used exactly the same production methods.",
+              "Different recipes and workshops could produce similar colors."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "Why do archaeologists consider the context in which glass fragments are found?",
+            "options": [
+              "Glass cannot survive outside its original workshop.",
+              "The location of a fragment always identifies its exact manufacturer.",
+              "Context can help researchers interpret production, use, dating, and trade.",
+              "Archaeological context eliminates the need to examine materials."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 8: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-42/task-8.mp3",
+        "script": "I ordered the replacement battery last week, but the supplier says it won't arrive until Thursday.",
+        "question": "Choose the best response.",
+        "options": [
+          "The supplier opened a new store last year.",
+          "Could you borrow another battery until yours arrives?",
+          "Batteries are usually sold in different sizes.",
+          "Thursday is the fourth day of the workweek."
+        ],
+        "correct": 1
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 9: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-42/task-9.mp3",
+        "script": "When you said the meeting had been pushed back, did you mean it's starting later or that it's been moved to another day?",
+        "question": "Choose the best response.",
+        "options": [
+          "The meeting room is on the second floor.",
+          "I attended a similar meeting last month.",
+          "We received the agenda this morning.",
+          "It's still on Tuesday, but it'll start an hour later."
+        ],
+        "correct": 3
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 10: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-42/task-10.mp3",
+        "script": "I completely forgot to send you the updated schedule yesterday. I'm so sorry about that.",
+        "question": "Choose the best response.",
+        "options": [
+          "No worries. Could you send it to me today?",
+          "The schedule was printed on blue paper.",
+          "Yesterday's meeting lasted almost an hour.",
+          "I usually update my calendar on Fridays."
+        ],
+        "correct": 0
+      },
+      {
+        "section": "Listening",
+        "type": "listen-response",
+        "taskFamily": "Listen and Choose a Response",
+        "title": "Task 11: Listen and Choose a Response",
+        "audioUrl": "../audio/ibt/test-42/task-11.mp3",
+        "script": "If the outdoor tables are all taken, we could just have lunch in the student lounge.",
+        "question": "Choose the best response.",
+        "options": [
+          "The tables were delivered last semester.",
+          "Lunch is served between noon and two.",
+          "That sounds good. The lounge should work for us.",
+          "The student lounge has recently been painted."
+        ],
+        "correct": 2
+      },
+      {
+        "section": "Listening",
+        "type": "listen-conversation",
+        "taskFamily": "Listen to a Conversation",
+        "title": "Task 15: Borrowing Costumes for a Student Production",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-42/task-15.mp3",
+        "script": "Narrator:\nListen to a conversation at a university theatre department.\n\nWoman:\nHi. I'm helping with costumes for the student production next month, and our director suggested checking what the department already has before we buy anything.\n\nMan:\nThat's a good idea. We have quite a large collection, but most costumes need to be reserved at least a week before they're collected.\n\nWoman:\nThe performance isn't for another three weeks, so that should be fine. We're looking for jackets and hats that would fit a play set in the 1920s.\n\nMan:\nWe have several pieces from that period. You can look through the online catalog, although you'll need to come here for a fitting before making a final selection.\n\nWoman:\nCan we make alterations if something doesn't fit perfectly?\n\nMan:\nMinor adjustments are allowed, but nothing permanent. You can't cut the fabric or attach decorations that would damage the original costume.\n\nWoman:\nRight. Would we be responsible for cleaning everything afterward?\n\nMan:\nNo, actually. The department handles cleaning. Just return everything by the agreed date and report any damage.\n\nWoman:\nGreat. I'll check the catalog tonight and arrange a fitting with the actors.",
+        "questions": [
+          {
+            "q": "Why must the student visit the costume department before making a final selection?",
+            "options": [
+              "The actors need to try on the costumes to check their fit.",
+              "The department does not provide an online catalog.",
+              "All costumes must be purchased in person.",
+              "The student must complete a written theatre examination."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What restriction does the employee mention regarding costume alterations?",
+            "options": [
+              "All adjustments must be completed by professional designers.",
+              "Students are prohibited from adjusting costumes in any way.",
+              "Decorations must be permanently attached to the fabric.",
+              "Only minor, nonpermanent adjustments are permitted."
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-conversation",
+        "taskFamily": "Listen to a Conversation",
+        "title": "Task 16: Conflicting Historical Population Records",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-42/task-16.mp3",
+        "script": "Narrator:\nListen to a conversation between a student and his history professor.\n\nMan:\nProfessor Morgan, I'm having trouble with the population figures for my research paper. I found two reports describing the same city in the 1890s, but their numbers are quite different.\n\nWoman:\nWere the reports produced in the same year?\n\nMan:\nOnly a year apart. One is a government census, and the other was published by a local business association.\n\nWoman:\nThat might explain some of the difference. Do they define the city's boundaries in the same way?\n\nMan:\nI hadn't checked. The business report includes some neighborhoods outside the official city limits.\n\nWoman:\nThere you go. And take a look at who was counted. Historical surveys sometimes used different categories or excluded certain groups.\n\nMan:\nSo I shouldn't just choose the figure that seems more reliable?\n\nWoman:\nNot without examining the methods. You can discuss both estimates, explain how they were collected, and make clear which population each one represents.\n\nMan:\nI was worried that including two different numbers would make my paper look inconsistent.\n\nWoman:\nNot if you explain the discrepancy. In fact, recognizing the limitations of your sources can strengthen your analysis.\n\nMan:\nThat helps a lot. I'll revise the section and add a note about their methods.",
+        "questions": [
+          {
+            "q": "What helps explain the difference between the two population estimates?",
+            "options": [
+              "The government census was conducted several decades earlier.",
+              "The business association included neighborhoods outside the official city limits.",
+              "One report estimated the population of the entire country.",
+              "The student accidentally consulted figures for a different century."
+            ],
+            "correct": 1
+          },
+          {
+            "q": "How does the professor recommend handling the conflicting figures?",
+            "options": [
+              "Use only the larger estimate without further explanation.",
+              "Remove population figures from the research paper.",
+              "Discuss both estimates and explain their different methods and coverage.",
+              "Calculate the average of the two numbers and present it as the official population."
+            ],
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-announcement-updated",
+        "taskFamily": "Listen to an Announcement",
+        "title": "Task 18: Campus Shuttle Detour",
+        "instruction": "Listen and answer the question.",
+        "audioUrl": "../audio/ibt/test-42/task-18.mp3",
+        "script": "Narrator:\nListen to an announcement at a university.\n\nWoman:\nPlease note that the campus shuttle will follow a temporary route on Monday and Tuesday while repairs are completed near the engineering building. During those two days, the engineering stop will be closed. Students traveling to that area should get off at the science library stop and follow the marked pedestrian path. All other shuttle stops will remain in service, and the buses will continue operating on their usual timetable. The normal route is expected to resume Wednesday morning.",
+        "questions": [
+          {
+            "q": "Where should students get off the shuttle if they need to reach the engineering building during the repairs?",
+            "options": [
+              "At the student residence stop",
+              "At the main administration building",
+              "At the temporarily closed engineering stop",
+              "At the science library stop"
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-announcement-updated",
+        "taskFamily": "Listen to an Announcement",
+        "title": "Task 19: Environmental Science Field Notes",
+        "instruction": "Listen and answer the question.",
+        "audioUrl": "../audio/ibt/test-42/task-19.mp3",
+        "script": "Narrator:\nListen to an announcement in an environmental science class.\n\nMan:\nBefore tomorrow's field observation, I want to clarify one requirement for your notebooks. You should record the date, time, and weather conditions at each observation site, even if those details seem unimportant at the moment. Small environmental differences can help explain variations in your measurements later. You may work in pairs while collecting data, but each student must maintain an individual notebook. I'll review your notes during next week's laboratory session.",
+        "questions": [
+          {
+            "q": "Why does the professor want students to record environmental conditions at each observation site?",
+            "options": [
+              "The university requires students to submit daily weather forecasts.",
+              "Differences in conditions may help explain variations in their measurements.",
+              "Students will be graded only on the accuracy of their weather predictions.",
+              "Environmental information will replace the measurements themselves."
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-academic-talk",
+        "taskFamily": "Listen to an Academic Talk",
+        "title": "Task 20: How Glaciers Reshape Landscapes",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-42/task-20.mp3",
+        "script": "Narrator:\nListen to part of a talk about physical geography.\n\nMan:\nWhen we imagine a glacier, we might picture a huge mass of ice sitting almost motionless on a mountainside. But glaciers are not simply frozen features of the landscape.\n\nThey move, often very slowly, under the influence of gravity.\n\nAnd over long periods, that movement can dramatically reshape the land beneath them.\n\nOne important process is called abrasion.\n\nAs a glacier moves, rocks and smaller particles trapped in its base scrape against the underlying surface. These materials act somewhat like sandpaper, gradually wearing down the bedrock.\n\nAnother process is called plucking. Water can enter cracks in the rock beneath a glacier and freeze. As ice interacts with fractured rock, pieces may become loosened and incorporated into the moving glacier.\n\nTogether, these processes allow glaciers to remove and transport enormous quantities of material.\n\nFor example, a river often cuts a relatively narrow, V-shaped valley. A large valley glacier, however, can erode both the floor and the sides of an existing valley, producing a broad, U-shaped profile.\n\nGlaciers also transport material over considerable distances.\n\nWhen a glacier melts or retreats, the rocks and sediment it was carrying may be left behind. These accumulations are called glacial deposits. Some form ridges known as moraines, which can help geologists reconstruct the former extent of a glacier.\n\nInterestingly, glaciers don't always move at the same speed. Their movement depends on factors such as ice thickness, slope, temperature, and the conditions at their bases.\n\nBy examining erosion patterns and deposits, scientists can identify places where glaciers existed thousands of years ago, even when no ice remains today.\n\nSo the marks left by moving ice provide a record of how landscapes have changed over time.",
+        "questions": [
+          {
+            "q": "According to the speaker, how does glacial abrasion affect the landscape?",
+            "options": [
+              "It causes bedrock to melt into underground pools.",
+              "It prevents rocks from moving beneath the glacier.",
+              "Rocks trapped in moving ice scrape and gradually wear down the underlying surface.",
+              "It increases the height of mountains by adding new rock layers."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "What happens during glacial plucking?",
+            "options": [
+              "Fractured pieces of rock become loosened and incorporated into moving ice.",
+              "Glaciers produce large quantities of rock through chemical reactions.",
+              "Melting snow automatically transforms into solid bedrock.",
+              "Wind carries rocks upward into the glacier."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "Why do large valley glaciers often produce U-shaped valleys?",
+            "options": [
+              "They deposit sediment only at the center of a valley.",
+              "They prevent water from entering mountain valleys.",
+              "They erode only the highest peaks surrounding a valley.",
+              "They erode both the valley floor and its sides."
+            ],
+            "correct": 3
+          },
+          {
+            "q": "What can moraines help geologists determine?",
+            "options": [
+              "The exact temperature of every previous winter",
+              "The former extent of glaciers",
+              "The chemical composition of ocean water",
+              "The original height of all nearby mountains"
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "section": "Listening",
+        "type": "listen-academic-talk",
+        "taskFamily": "Listen to an Academic Talk",
+        "title": "Task 21: How Electrical Grids Balance Supply and Demand",
+        "instruction": "Listen and answer the questions.",
+        "audioUrl": "../audio/ibt/test-42/task-21.mp3",
+        "script": "Narrator:\nListen to part of a talk about electrical engineering.\n\nWoman:\nEvery time we switch on a light or charge a phone, we expect electricity to be available immediately. But behind that simple experience is a complex system that must constantly balance the amount of power being produced with the amount being used.\n\nThis system is called the electrical grid.\n\nElectricity travels from generating facilities through transmission networks and distribution lines before reaching homes and businesses.\n\nOne challenge is that demand changes throughout the day.\n\nIn many places, electricity consumption rises when people return home from work, turn on appliances, or begin heating and cooling their buildings.\n\nGrid operators must respond to these changes.\n\nIf the amount of power being supplied is significantly different from the amount being consumed, the grid's electrical frequency can deviate from its normal value. Large disturbances can threaten the stability of the system.\n\nTraditionally, operators have adjusted the output of power plants to help maintain this balance.\n\nHowever, renewable sources introduce additional challenges.\n\nSolar panels produce electricity when sunlight is available, while wind turbines depend on wind conditions. Their output can change even when consumer demand remains constant.\n\nOne way to manage these variations is through energy storage.\n\nFor example, large battery systems can absorb electricity when supply is abundant and release it when additional power is needed.\n\nAnother strategy is demand response. Instead of increasing electricity generation, operators can encourage certain consumers to shift flexible activities to times when electricity is more readily available.\n\nSmart charging systems for electric vehicles offer one example. Charging may be scheduled for periods of lower demand, provided drivers' needs can still be met.\n\nThe important point is that a reliable electrical grid doesn't depend on generating the same amount of electricity all day.\n\nIt depends on continuously coordinating supply, consumption, and increasingly, storage and flexible demand.",
+        "questions": [
+          {
+            "q": "Why must electrical grids continuously balance supply and demand?",
+            "options": [
+              "Electricity demand remains constant throughout the day.",
+              "Imbalances can affect electrical frequency and threaten system stability.",
+              "Generating facilities are designed to operate only at night.",
+              "Electricity cannot travel through transmission lines when demand increases."
+            ],
+            "correct": 1
+          },
+          {
+            "q": "Why can solar and wind power create additional challenges for grid operators?",
+            "options": [
+              "Renewable sources always generate electricity at the same rate.",
+              "Renewable electricity cannot be transmitted over long distances.",
+              "Their output can change with sunlight or wind conditions, independently of demand.",
+              "Solar and wind facilities never operate during periods of high demand."
+            ],
+            "correct": 2
+          },
+          {
+            "q": "How can battery systems support electrical-grid stability?",
+            "options": [
+              "They can store electricity when supply is abundant and release it when needed.",
+              "They permanently eliminate changes in electricity demand.",
+              "They allow grid operators to stop monitoring electricity use.",
+              "They generate unlimited electricity without an energy source."
+            ],
+            "correct": 0
+          },
+          {
+            "q": "What is the purpose of demand response?",
+            "options": [
+              "To require all consumers to use the same amount of electricity",
+              "To increase electricity consumption whenever generation decreases",
+              "To replace electrical transmission networks with individual batteries",
+              "To shift flexible electricity use toward periods when power is more readily available"
+            ],
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 1: Build a Sentence",
+        "context": "Speaker A: “When will the museum reopen?”",
+        "scaffold": "The museum ______ ______ ______ ______.",
+        "words": [
+          "repairs are",
+          "completed",
+          "will reopen",
+          "completing",
+          "after the"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "will reopen",
+          "after the",
+          "repairs are",
+          "completed"
+        ],
+        "distractor": "completing",
+        "completedSentence": "The museum will reopen after the repairs are completed."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 2: Build a Sentence",
+        "context": "Speaker A: “Did you check whether the samples were delivered?”",
+        "scaffold": "I asked ______ ______ ______ ______.",
+        "words": [
+          "arrived",
+          "whether the",
+          "did",
+          "safely",
+          "samples had"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "whether the",
+          "samples had",
+          "arrived",
+          "safely"
+        ],
+        "distractor": "did",
+        "completedSentence": "I asked whether the samples had arrived safely."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 3: Build a Sentence",
+        "context": "Speaker A: “Why didn't the team begin the survey?”",
+        "scaffold": "The team decided ______ ______ ______ ______.",
+        "words": [
+          "until conditions",
+          "improving",
+          "the survey",
+          "improved",
+          "to postpone"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "to postpone",
+          "the survey",
+          "until conditions",
+          "improved"
+        ],
+        "distractor": "improving",
+        "completedSentence": "The team decided to postpone the survey until conditions improved."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 4: Build a Sentence",
+        "context": "Speaker A: “What did the researcher explain?”",
+        "scaffold": "She explained ______ ______ ______ ______.",
+        "words": [
+          "from those",
+          "results differed",
+          "differing",
+          "reported earlier",
+          "why the"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "why the",
+          "results differed",
+          "from those",
+          "reported earlier"
+        ],
+        "distractor": "differing",
+        "completedSentence": "She explained why the results differed from those reported earlier."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 5: Build a Sentence",
+        "context": "Speaker A: “Are we allowed to borrow the equipment?”",
+        "scaffold": "We can borrow ______ ______ ______ ______.",
+        "words": [
+          "we return",
+          "provided that",
+          "returning",
+          "it tomorrow",
+          "the equipment"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "the equipment",
+          "provided that",
+          "we return",
+          "it tomorrow"
+        ],
+        "distractor": "returning",
+        "completedSentence": "We can borrow the equipment provided that we return it tomorrow."
+      },
+      {
+        "section": "Writing",
+        "type": "build-sentence",
+        "taskFamily": "Build a Sentence",
+        "title": "Writing Task 6: Build a Sentence",
+        "context": "Speaker A: “Has the committee made a decision?”",
+        "scaffold": "They confirmed ______ ______ ______ ______.",
+        "words": [
+          "approved",
+          "that the",
+          "approving",
+          "had been",
+          "revised proposal"
+        ],
+        "preserveChunkOrder": true,
+        "correctOrder": [
+          "that the",
+          "revised proposal",
+          "had been",
+          "approved"
+        ],
+        "distractor": "approving",
+        "completedSentence": "They confirmed that the revised proposal had been approved."
+      },
+      {
+        "section": "Writing",
+        "type": "writing-email",
+        "taskFamily": "Write an Email",
+        "title": "Write an Email",
+        "instruction": "Write as much as you can and in complete sentences.",
+        "time": 420,
+        "text": "<p>You attended a professional development workshop organized by your university.</p><p>The workshop coordinator explained that participants would receive a digital certificate of completion.</p><p>However, several days have passed, and your certificate is still unavailable in the university's online portal.</p><p>You need the certificate to complete an internship application.</p><p>Write an email to <strong>Ms. Patel</strong>, the workshop coordinator.</p><p>In your email:</p><ul><li>Identify the workshop you attended and explain when you participated.</li><li>Describe the problem with accessing your certificate.</li><li>Explain why you need the certificate soon.</li><li>Ask whether your attendance can be verified and how you can obtain the certificate.</li></ul>"
+      },
+      {
+        "section": "Writing",
+        "type": "academic-discussion",
+        "taskFamily": "Write for an Academic Discussion",
+        "title": "Write for an Academic Discussion",
+        "time": 600,
+        "professor": "Professor Reynolds",
+        "professorPrompt": "<p>Many universities now record lectures and make the videos available to students afterward.</p><p>Supporters argue that recorded lectures help students review difficult material, take better notes, and catch up when they cannot attend class.</p><p>Others worry that students may become less motivated to attend lectures in person, reducing opportunities for discussion and interaction.</p><p>Should universities make recordings of most lectures available to students, or should access to recordings be limited? Why?</p>",
+        "studentAName": "Emily",
+        "studentA": "I think universities should make lecture recordings available whenever possible. Some subjects are difficult to understand after hearing an explanation only once. Being able to review a lecture would help students study at their own pace. Recordings would also benefit students who miss class because of illness or other responsibilities, without necessarily replacing in-person learning.",
+        "studentBName": "Daniel",
+        "studentB": "I think recordings should be limited to certain situations. If students know they can watch everything later, they may stop attending regularly. That could make classroom discussions less productive, especially when professors want students to participate. I believe recordings are useful for students with legitimate reasons for missing class, but they shouldn't become the normal replacement for attending lectures.",
+        "studentInstruction": "Write a response to the professor's question.<br><br>In your response:<br><br>- Express and support your own opinion.<br>- Make a meaningful contribution to the discussion.<br>- Use your own words.<br><br>An effective response will contain <strong>at least 100 words</strong>."
+      },
+      {
+        "section": "Speaking",
+        "type": "listen-repeat-updated",
+        "taskFamily": "Listen and Repeat",
+        "title": "Listen and Repeat",
+        "scenario": "You are visiting a university archaeological excavation site. Listen and repeat what the guide says.",
+        "sentences": [
+          {
+            "script": "Welcome to the university archaeological excavation site.",
+            "text": "Welcome to the university archaeological excavation site.",
+            "audio": "../audio/ibt/test-42/sentence-1.mp3"
+          },
+          {
+            "script": "Please leave your personal belongings in the storage tent.",
+            "text": "Please leave your personal belongings in the storage tent.",
+            "audio": "../audio/ibt/test-42/sentence-2.mp3"
+          },
+          {
+            "script": "Each team will receive a small trowel, a soft brush, and a notebook for recording observations.",
+            "text": "Each team will receive a small trowel, a soft brush, and a notebook for recording observations.",
+            "audio": "../audio/ibt/test-42/sentence-3.mp3"
+          },
+          {
+            "script": "Before removing any object from the ground, photograph its original position and record the depth at which it was found.",
+            "text": "Before removing any object from the ground, photograph its original position and record the depth at which it was found.",
+            "audio": "../audio/ibt/test-42/sentence-4.mp3"
+          },
+          {
+            "script": "If you uncover a fragile artifact, stop digging immediately and ask the supervising archaeologist to examine it before proceeding.",
+            "text": "If you uncover a fragile artifact, stop digging immediately and ask the supervising archaeologist to examine it before proceeding.",
+            "audio": "../audio/ibt/test-42/sentence-5.mp3"
+          },
+          {
+            "script": "Because the arrangement of objects and surrounding soil layers can reveal how a site was used, every discovery must be documented carefully before anything is moved.",
+            "text": "Because the arrangement of objects and surrounding soil layers can reveal how a site was used, every discovery must be documented carefully before anything is moved.",
+            "audio": "../audio/ibt/test-42/sentence-6.mp3"
+          },
+          {
+            "script": "Students who wish to participate in the next excavation season must complete the fieldwork safety course, demonstrate proper artifact-handling techniques, and submit a short statement explaining their research interests before the application deadline.",
+            "text": "Students who wish to participate in the next excavation season must complete the fieldwork safety course, demonstrate proper artifact-handling techniques, and submit a short statement explaining their research interests before the application deadline.",
+            "audio": "../audio/ibt/test-42/sentence-7.mp3"
+          }
+        ]
+      },
+      {
+        "section": "Speaking",
+        "type": "take-interview",
+        "taskFamily": "Take an Interview",
+        "title": "Take an Interview",
+        "responseTime": 45,
+        "adaptationNote": "Self-study practice: Read each interview question and answer aloud. In a teacher-led session, your teacher may ask the questions.",
+        "introduction": "You are participating in a research interview about how people develop new skills and respond to feedback.",
+        "questions": [
+          "Describe a skill you learned outside a traditional classroom. How did you begin learning it, and what helped you improve?",
+          "Think about a time when someone gave you feedback on something you were doing. How did you respond, and did the feedback help you?",
+          "When learning a difficult skill, do you think it is more effective to receive regular feedback from an instructor or to evaluate your own progress independently? Why?",
+          "Some universities want to encourage students to experiment, make mistakes, and learn from feedback rather than focus mainly on grades. What changes could universities make to support this approach?"
+        ]
+      }
+    ];
+
     let curSet = []; let idx = 0; let results = []; let timer; let _currentTestKey = '';
     let repeatSentenceIndex = 0; let interviewQuestionIndex = 0;
     let currentAudioObjectUrl = '';
@@ -9059,6 +9818,12 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
 
         if (requiresContinuousAudioSource(ex.audioUrl)) {
             prepareContinuousAudio(cont.querySelector('audio'), ex.audioUrl, ex);
+        } else if (ex.audioUrl && ex.script && isUpdatedPractice()) {
+            const source = cont.querySelector?.('audio source');
+            source?.addEventListener('error', () => {
+                const label = source.closest('.audio-container').querySelector('p');
+                label.textContent = 'Audio unavailable. Select Show Script to read the transcript.';
+            }, { once: true });
         }
     }
 
@@ -9151,7 +9916,16 @@ Good idea. If it's available, let's use it. If not, we can move the recording to
     function playRepeatSentence(audio) {
         const button = document.getElementById('repeat-play');
         button.textContent = '↻ Replay audio';
-        new Audio(audio).play().catch(e=>console.error(e));
+        button.parentElement.querySelector('.audio-error')?.remove();
+        new Audio(audio).play().catch(() => {
+            if (!button.isConnected || button.parentElement.querySelector('.audio-error')) return;
+            button.textContent = '↻ Retry audio';
+            const message = document.createElement('span');
+            message.className = 'practice-helper audio-error';
+            message.setAttribute('role', 'status');
+            message.textContent = 'Audio unavailable. Select Show Text to read the sentence.';
+            button.parentElement.appendChild(message);
+        });
     }
 
     function nextRepeatSentence() {
