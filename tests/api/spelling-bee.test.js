@@ -124,7 +124,8 @@ test('route shell is public, exercise markup and every activity action require a
   const index = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const vercel = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
   assert.doesNotMatch(shell, /Listen and spell|id="answer"/);
-  assert.match(index, /id="new-practice-section"[^]*?class="ex-card spelling-bee-card"[^]*?🐝/);
+  const general = index.slice(index.indexOf('<h2>General English</h2>'), index.indexOf('<h2>Business</h2>'));
+  assert.match(general, /class="ex-card spelling-bee-card"[^]*?🐝/);
   assert.match(index, /id="frame-spelling-bee" src="about:blank" title="Spelling Bee"/);
   assert.ok(vercel.rewrites.some(route => route.source === '/api/spelling-bee' &&
     route.destination === '/api/toefl-dictionary?exercise=spelling-bee'));
