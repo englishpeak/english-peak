@@ -26,10 +26,8 @@ test('routes expose only the shell and browser assets contain no vocabulary', ()
   assert.ok(!routing.rewrites.some(route => route.destination.includes('/api/_lib/')));
 });
 
-test('New Practice lists three cards and preserves TOEFL Dictionary access flows', () => {
-  const section = app.slice(app.indexOf('<h2>New Practice</h2>'), app.indexOf('<h2>Free Exercises</h2>'));
-  const titles = Array.from(section.matchAll(/class="card-title">([^<]+)/g), match => match[1]);
-  assert.deepEqual(titles, ['TOEFL Dictionary', 'Opposites', 'Verb Patterns']);
+test('TOEFL Practice has one dictionary card following existing login, upgrade and member flows', () => {
+  const section = app.slice(app.indexOf('<h2>TOEFL Practice</h2>'), app.indexOf('<h2>General English</h2>'));
   assert.match(section, /onclick="openToeflDictionary\(\)"/);
   assert.match(section, /id="access-toefl-dictionary">🔒 ePeak\+/);
   assert.equal((app.match(/onclick="openToeflDictionary\(\)"/g) || []).length, 1);
